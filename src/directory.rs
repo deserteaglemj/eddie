@@ -1,5 +1,4 @@
-use crate::route::CatalogRow;
-use serde::Deserialize;
+use crate::route::{Catalog, CatalogRow, StageInfo};
 use std::collections::HashSet;
 use std::fs;
 use std::io::Write;
@@ -8,50 +7,11 @@ use std::path::{Path, PathBuf};
 const START: &str = "<!-- workflow:start -->";
 const END: &str = "<!-- workflow:end -->";
 
-// Positions are part of published workflow URLs.
-const STAGES: [&str; 9] = [
-    "research",
-    "ideation",
-    "planning",
-    "production",
-    "editing",
-    "review",
-    "publishing",
-    "performance",
-    "operations",
-];
-
-#[derive(Debug, Deserialize)]
-pub struct StageInfo {
-    title: String,
-    featured: String,
-    question: String,
-    description: String,
-    handoff: String,
-}
-
-pub fn load_stages(root: &Path) -> Result<Vec<(String, StageInfo)>, String> {
-    let text = fs::read_to_string(root.join("stages.json"))
-        .map_err(|e| format!("failed to read stages.json: {e}"))?;
-    let map: serde_json::Map<String, serde_json::Value> =
-        serde_json::from_str(&text).map_err(|e| format!("failed to parse stages.json: {e}"))?;
-    if map.keys().map(String::as_str).ne(STAGES) {
-        return Err("stages.json must preserve the published stage keys and order".into());
-    }
-    map.into_iter()
-        .map(|(slug, value)| {
-            let info =
-                serde_json::from_value(value).map_err(|e| format!("invalid stage {slug}: {e}"))?;
-            Ok((slug, info))
-        })
-        .collect()
-}
-
 fn skill_link(row: &CatalogRow, prefix: &str) -> String {
     format!("[`{}`]({}{})", row.id, prefix, row.target)
 }
 
-fn stage_page(info: &StageInfo, items: &[&CatalogRow]) -> Result<String, String> {
+fn stage_page(info: &StageInfo, items: &[&CatalogRow]) -> String {
     let mut page = vec![
         "[Eddie](../../README.md) / [Workflow](../README.md)".into(),
         format!("# {}", info.title),
@@ -66,16 +26,10 @@ fn stage_page(info: &StageInfo, items: &[&CatalogRow]) -> Result<String, String>
             .filter(|r| &r.group == group)
             .collect();
         members.sort_by_key(|r| r.order);
-
-        for (index, row) in members.iter().enumerate() {
-            if row.order != index {
-                return Err(format!("non-contiguous order for {} in {group}", row.id));
-            }
-        }
         page.push(guide_table(group, members, "../../"));
     }
     page.push(format!("## Handoff\n\n{}\n", info.handoff));
-    Ok(page.join("\n\n"))
+    page.join("\n\n")
 }
 
 fn guide_table<'a>(
@@ -151,12 +105,8 @@ fn replace_router(readme: &str, router: &str) -> Result<String, String> {
     Ok(format!("{before}{START}\n{router}\n{END}{after}"))
 }
 
-pub fn pages(root: &Path, rows: &[CatalogRow]) -> Result<Vec<(PathBuf, String)>, String> {
-    let stages = load_stages(root)?;
-    if rows.iter().any(|r| !STAGES.contains(&r.stage.as_str())) {
-        return Err("unknown catalog stage".into());
-    }
-
+pub fn pages(root: &Path, catalog: &Catalog) -> Result<Vec<(PathBuf, String)>, String> {
+    let rows = catalog.rows();
     let mut outputs = Vec::new();
     let mut index = format!(
         "**{} task skills** · `local` uses supplied inputs · `optional-mcp` also supports a connector\n\n\
@@ -164,7 +114,7 @@ pub fn pages(root: &Path, rows: &[CatalogRow]) -> Result<Vec<(PathBuf, String)>,
         rows.len()
     );
     let mut matrix = COMPATIBILITY.to_string();
-    for (idx, (slug, info)) in stages.iter().enumerate() {
+    for (idx, (slug, info)) in catalog.stages().iter().enumerate() {
         let i = idx + 1;
         let file = format!("workflow/{i:02}-{slug}/README.md");
         let items: Vec<_> = rows.iter().filter(|r| r.stage == *slug).collect();
@@ -191,7 +141,7 @@ pub fn pages(root: &Path, rows: &[CatalogRow]) -> Result<Vec<(PathBuf, String)>,
                 matrix.push_str(&format!("**`{mode}`** · {}\n\n", links.join(" · ")));
             }
         }
-        outputs.push((root.join(file), stage_page(info, &items)?));
+        outputs.push((root.join(file), stage_page(info, &items)));
     }
     outputs.push((
         root.join("docs/compatibility.md"),
@@ -215,7 +165,6 @@ pub fn pages(root: &Path, rows: &[CatalogRow]) -> Result<Vec<(PathBuf, String)>,
     ));
 
     let home = root.join("README.md");
-    check_output(root, &home)?;
     let readme = fs::read_to_string(&home).map_err(|e| format!("failed to read README.md: {e}"))?;
     outputs.push((home, replace_router(&readme, index.trim_end())?));
     Ok(outputs)
@@ -233,8 +182,9 @@ fn check_output(root: &Path, path: &Path) -> Result<(), String> {
     Ok(())
 }
 
-pub fn generate(root: &Path, rows: &[CatalogRow]) -> Result<usize, String> {
-    let generated = pages(root, rows)?;
+pub fn generate(root: &Path, catalog: &Catalog) -> Result<usize, String> {
+    check_output(root, &root.join("README.md"))?;
+    let generated = pages(root, catalog)?;
     for (path, _) in &generated {
         check_output(root, path)?;
     }
@@ -281,15 +231,13 @@ mod tests {
     #[test]
     fn directory_regenerates_consistently_and_refuses_unsafe_destinations() {
         let source = Path::new(env!("CARGO_MANIFEST_DIR"));
-        let rows = crate::route::load_catalog(source).unwrap();
+        let catalog = Catalog::load(source).unwrap();
         let dir = std::env::temp_dir().join(format!("eddie-pages-{}", std::process::id()));
         fs::create_dir(&dir).unwrap();
-        for name in ["README.md", "stages.json"] {
-            fs::copy(source.join(name), dir.join(name)).unwrap();
-        }
-        let generated = pages(&dir, &rows).unwrap();
-        generate(&dir, &rows).unwrap();
-        assert_eq!(generated, pages(&dir, &rows).unwrap());
+        fs::copy(source.join("README.md"), dir.join("README.md")).unwrap();
+        let generated = pages(&dir, &catalog).unwrap();
+        generate(&dir, &catalog).unwrap();
+        assert_eq!(generated, pages(&dir, &catalog).unwrap());
         for (path, content) in &generated {
             assert_eq!(&fs::read_to_string(path).unwrap(), content);
         }
@@ -300,17 +248,13 @@ mod tests {
             let last = dir.join("docs/creative-claw.md");
             fs::remove_file(&last).unwrap();
             std::os::unix::fs::symlink(first, &last).unwrap();
-            assert!(generate(&dir, &rows).is_err());
+            assert!(generate(&dir, &catalog).is_err());
             assert_eq!(fs::read_to_string(first).unwrap(), "keep");
             fs::remove_file(last).unwrap();
             fs::rename(dir.join("docs"), dir.join("saved")).unwrap();
             std::os::unix::fs::symlink(dir.join("saved"), dir.join("docs")).unwrap();
-            assert!(generate(&dir, &rows).is_err());
+            assert!(generate(&dir, &catalog).is_err());
         }
-        let stages = dir.join("stages.json");
-        let text = fs::read_to_string(&stages).unwrap();
-        fs::write(stages, text.replacen("research", "../../escape", 1)).unwrap();
-        assert!(load_stages(&dir).is_err());
         fs::remove_dir_all(dir).unwrap();
     }
 }

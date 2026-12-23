@@ -1,11 +1,10 @@
 mod check;
 mod directory;
 mod hooks;
-mod policy;
 mod route;
 
+use route::Catalog;
 use std::env;
-use std::fs::File;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -48,22 +47,8 @@ fn next_flag_value(args: &[String], i: &mut usize, flag: &str) -> Result<String,
 }
 
 fn run_route(root: &Path, args: &[String]) -> ExitCode {
-    let rows = match route::load_catalog(root) {
-        Ok(r) => r,
-        Err(e) => {
-            eprintln!("error: {e}");
-            return ExitCode::from(2);
-        }
-    };
-    let votes = match policy::load_votes(root) {
-        Ok(v) => v,
-        Err(e) => {
-            eprintln!("error: {e}");
-            return ExitCode::from(2);
-        }
-    };
-    let deps = match policy::load_deps(root) {
-        Ok(d) => d,
+    let catalog = match Catalog::load(root) {
+        Ok(c) => c,
         Err(e) => {
             eprintln!("error: {e}");
             return ExitCode::from(2);
@@ -74,7 +59,6 @@ fn run_route(root: &Path, args: &[String]) -> ExitCode {
     let mut browse_stage: Option<String> = None;
     let mut system: Option<String> = None;
     let mut area: Option<String> = None;
-    let mut local = false;
     let mut as_json = false;
     let mut with_deps = false;
 
@@ -94,7 +78,8 @@ fn run_route(root: &Path, args: &[String]) -> ExitCode {
                 Ok(v) => area = Some(v),
                 Err(code) => return code,
             },
-            "--local" => local = true,
+            // Every skill has a local path on disk; accepted for CLI compatibility.
+            "--local" => {}
             "--json" => as_json = true,
             "--deps" => with_deps = true,
             flag if flag.starts_with('-') => {
@@ -120,46 +105,24 @@ fn run_route(root: &Path, args: &[String]) -> ExitCode {
         return ExitCode::from(2);
     }
 
-    if system
-        .as_ref()
-        .is_some_and(|s| !rows.iter().any(|r| r.system == *s))
-        || area
-            .as_ref()
-            .is_some_and(|a| !rows.iter().any(|r| r.area == *a))
-    {
-        eprintln!("unknown system or area");
-        return ExitCode::from(2);
-    }
     if let Some(stage) = browse_stage {
-        let valid_stages = match directory::load_stages(root) {
-            Ok(s) => s,
+        let results = match catalog.browse(&stage, system.as_deref(), area.as_deref(), with_deps) {
+            Ok(r) => r,
             Err(e) => {
-                eprintln!("error: {e}");
+                eprintln!("{e}");
                 return ExitCode::from(2);
             }
         };
-        if !valid_stages.iter().any(|(s, _)| s == &stage) {
-            eprintln!("unknown stage: {stage}");
-            return ExitCode::from(2);
-        }
-        let results = route::browse(&stage, &rows, system.as_deref(), area.as_deref(), local);
         if as_json || with_deps {
-            let values: Vec<serde_json::Value> = results
-                .iter()
-                .map(|r| {
-                    let mut v = serde_json::to_value(r).unwrap();
-                    if with_deps && let Some(d) = deps.get(&r.source) {
-                        v["dependencies"] = serde_json::to_value(d).unwrap();
-                    }
-                    v
-                })
-                .collect();
-            println!("{}", serde_json::to_string_pretty(&values).unwrap());
+            println!("{}", serde_json::to_string_pretty(&results).unwrap());
         } else if results.is_empty() {
             println!("No skills match these filters.");
         } else {
             for r in &results {
-                println!("{} | {} | {} | {}", r.group, r.job, r.id, r.area);
+                println!(
+                    "{} | {} | {} | {}",
+                    r.row.group, r.row.job, r.row.id, r.row.area
+                );
             }
         }
         return if results.is_empty() {
@@ -169,21 +132,19 @@ fn run_route(root: &Path, args: &[String]) -> ExitCode {
         };
     }
 
-    let mut results = route::plan(
+    let results = match catalog.plan(
         task.as_deref().unwrap(),
-        &rows,
-        &votes,
-        &deps,
         system.as_deref(),
         area.as_deref(),
-        local,
-    );
-    if as_json || with_deps {
-        if with_deps {
-            for r in &mut results {
-                r.dependencies = deps.get(&r.row.source).cloned();
-            }
+        with_deps,
+    ) {
+        Ok(r) => r,
+        Err(e) => {
+            eprintln!("{e}");
+            return ExitCode::from(2);
         }
+    };
+    if as_json || with_deps {
         println!("{}", serde_json::to_string_pretty(&results).unwrap());
     } else if results.is_empty() {
         println!("No direct match. Try a catalog ID or split the request into tasks.");
@@ -235,26 +196,7 @@ fn run_hooks(args: &[String]) -> ExitCode {
         usage();
         return ExitCode::from(2);
     };
-    // Opening a named pipe can block before file.metadata() gets a chance to reject it.
-    if !Path::new(&path).is_file() {
-        eprintln!("Expected an existing regular CSV file");
-        return ExitCode::from(2);
-    }
-    let file = match File::open(&path) {
-        Ok(f) => f,
-        Err(e) => {
-            eprintln!("error opening {path}: {e}");
-            return ExitCode::from(2);
-        }
-    };
-    if !file
-        .metadata()
-        .is_ok_and(|m| m.is_file() && m.len() <= 32 * 1024 * 1024)
-    {
-        eprintln!("Expected a regular CSV up to 32 MiB");
-        return ExitCode::from(2);
-    }
-    match hooks::analyze(file, &text, &metric) {
+    match hooks::analyze_path(Path::new(&path), &text, &metric) {
         Ok(rows) => {
             println!("{}", serde_json::to_string_pretty(&rows).unwrap());
             ExitCode::SUCCESS
@@ -291,14 +233,14 @@ fn main() -> ExitCode {
             }
         },
         Some("directory") if args.len() == 1 && Path::new("catalog.json").is_file() => {
-            let rows = match route::load_catalog(&root) {
-                Ok(r) => r,
+            let catalog = match Catalog::load(&root) {
+                Ok(c) => c,
                 Err(e) => {
                     eprintln!("error: {e}");
                     return ExitCode::from(2);
                 }
             };
-            match directory::generate(&root, &rows) {
+            match directory::generate(&root, &catalog) {
                 Ok(n) => {
                     println!("Generated {n} workflow files.");
                     ExitCode::SUCCESS
@@ -326,15 +268,5 @@ mod tests {
         let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
         let report = check::run_all(&root).expect("integrity suite should pass");
         assert_eq!(report.len(), 4);
-    }
-
-    #[test]
-    fn hook_classifier_matches_expected_patterns() {
-        assert_eq!(hooks::pattern_of("You're using Claude wrong"), "contrarian");
-        assert_eq!(hooks::pattern_of("5 skills nobody is using"), "listicle");
-        assert_eq!(
-            hooks::power_words("5 skills nobody is using"),
-            vec!["nobody".to_string()]
-        );
     }
 }
