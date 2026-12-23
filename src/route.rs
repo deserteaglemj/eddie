@@ -108,22 +108,45 @@ fn split_task(task: &str, rows: &[CatalogRow]) -> Vec<String> {
     });
     static BREAK: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r"(?i)[,;+]|\s+(?:and then|after that|then|also)\s+").unwrap());
-    static AND: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\s+and\s+").unwrap());
     let mut parts = vec![];
-    for chunk in BREAK.split(task).map(str::trim) {
-        if rows.iter().any(|r| {
-            r.job.eq_ignore_ascii_case(chunk)
-                || r.terms.iter().any(|term| term.eq_ignore_ascii_case(chunk))
-        }) {
-            parts.push(chunk.to_lowercase());
-        } else {
-            let protected = TAGS.replace_all(chunk, "caption with tags");
-            parts.extend(
-                AND.split(&protected)
-                    .filter(|s| !s.is_empty())
-                    .map(str::to_lowercase),
-            );
+    for chunk in BREAK.split(task) {
+        let chunk = chunk
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
+            .to_lowercase();
+        if chunk.is_empty() {
+            continue;
         }
+        if !chunk.contains(" and ") {
+            parts.push(chunk);
+            continue;
+        }
+        // A job such as "plan scenes and shots" can occur anywhere in a chain.
+        let mut protected: Vec<_> = TAGS.find_iter(&chunk).map(|m| m.range()).collect();
+        for phrase in rows.iter().flat_map(|r| r.terms.iter().chain([&r.job])) {
+            let phrase = phrase.to_lowercase();
+            if phrase.contains(" and ") {
+                protected.extend(
+                    chunk
+                        .match_indices(&phrase)
+                        .map(|(i, _)| i..i + phrase.len()),
+                );
+            }
+        }
+        // A suffix of an explicit skill ID is never the start of a phrase.
+        let in_word = |c: char| c.is_alphanumeric() || matches!(c, '-' | '_');
+        protected.retain(|span| {
+            !chunk[..span.start].ends_with(in_word) && !chunk[span.end..].starts_with(in_word)
+        });
+        let mut start = 0;
+        for (i, sep) in chunk.match_indices(" and ") {
+            if !protected.iter().any(|span| span.contains(&i)) {
+                parts.push(chunk[start..i].to_owned());
+                start = i + sep.len();
+            }
+        }
+        parts.push(chunk[start..].to_owned());
     }
     parts
 }
