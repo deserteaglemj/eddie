@@ -8,10 +8,11 @@
       "creative claw overview"
     ],
     "source": "creativeclaw",
-    "target": "vendor/creative-claw/skills/creativeclaw/SKILL.md",
+    "target": "skills/eddie-claw-creativeclaw/SKILL.md",
     "stage": "operations",
     "group": "Workspace and brand",
-    "order": 1
+    "order": 1,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-ad-copy",
@@ -23,10 +24,11 @@
       "ad headlines"
     ],
     "source": "creativeclaw-ad-copy",
-    "target": "creative-claw:creativeclaw-ad-copy",
+    "target": "skills/eddie-claw-ad-copy/SKILL.md",
     "stage": "planning",
     "group": "Creative briefs and ad copy",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-claw-ad-variations",
@@ -38,10 +40,11 @@
       "ad variants"
     ],
     "source": "creativeclaw-ad-variations",
-    "target": "vendor/creative-claw/skills/creativeclaw-ad-variations/SKILL.md",
+    "target": "skills/eddie-claw-ad-variations/SKILL.md",
     "stage": "performance",
     "group": "Experiment design and variants",
-    "order": 2
+    "order": 2,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-adapt-ad",
@@ -53,10 +56,11 @@
       "adapt an ad"
     ],
     "source": "creativeclaw-adapt-ad",
-    "target": "vendor/creative-claw/skills/creativeclaw-adapt-ad/SKILL.md",
+    "target": "skills/eddie-claw-adapt-ad/SKILL.md",
     "stage": "planning",
     "group": "Creative briefs and ad copy",
-    "order": 4
+    "order": 4,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-brand-kit",
@@ -67,10 +71,11 @@
       "brand kit"
     ],
     "source": "creativeclaw-brand-kit",
-    "target": "vendor/creative-claw/skills/creativeclaw-brand-kit/SKILL.md",
+    "target": "skills/eddie-claw-brand-kit/SKILL.md",
     "stage": "operations",
     "group": "Workspace and brand",
-    "order": 2
+    "order": 2,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-budget-projects",
@@ -82,10 +87,11 @@
       "budget projects"
     ],
     "source": "creativeclaw-budget-projects",
-    "target": "vendor/creative-claw/skills/creativeclaw-budget-projects/SKILL.md",
+    "target": "skills/eddie-claw-budget-projects/SKILL.md",
     "stage": "operations",
     "group": "Production management and automation",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-build-film",
@@ -97,10 +103,11 @@
       "build a film"
     ],
     "source": "creativeclaw-build-film",
-    "target": "vendor/creative-claw/skills/creativeclaw-build-film/SKILL.md",
+    "target": "skills/eddie-claw-build-film/SKILL.md",
     "stage": "production",
     "group": "Video and product shoots",
-    "order": 3
+    "order": 3,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-captions",
@@ -113,10 +120,11 @@
       "burn in captions"
     ],
     "source": "creativeclaw-captions",
-    "target": "vendor/creative-claw/skills/creativeclaw-captions/SKILL.md",
+    "target": "skills/eddie-claw-captions/SKILL.md",
     "stage": "editing",
     "group": "Captions and localization",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-client-production",
@@ -127,10 +135,11 @@
       "client production"
     ],
     "source": "creativeclaw-client-production",
-    "target": "creative-claw:creativeclaw-client-production",
+    "target": "skills/eddie-claw-client-production/SKILL.md",
     "stage": "operations",
     "group": "Production management and automation",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-claw-clone-voice",
@@ -142,24 +151,26 @@
       "voice cloning"
     ],
     "source": "creativeclaw-clone-voice",
-    "target": "vendor/creative-claw/skills/creativeclaw-clone-voice/SKILL.md",
+    "target": "skills/eddie-claw-clone-voice/SKILL.md",
     "stage": "production",
     "group": "Voice and sound",
-    "order": 3
+    "order": 3,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-content-calendar",
     "system": "creative-claw",
     "area": "Organic",
-    "job": "Plan a social publishing calendar",
+    "job": "Plan a production calendar",
     "terms": [
       "posting calendar"
     ],
     "source": "creativeclaw-content-calendar",
-    "target": "creative-claw:creativeclaw-content-calendar",
+    "target": "skills/eddie-claw-content-calendar/SKILL.md",
     "stage": "planning",
     "group": "Post layouts and calendar",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-claw-content-review",
@@ -171,10 +182,11 @@
       "review a draft"
     ],
     "source": "creativeclaw-content-review",
-    "target": "creative-claw:creativeclaw-content-review",
+    "target": "skills/eddie-claw-content-review/SKILL.md",
     "stage": "review",
     "group": "Draft quality and watchability",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-claw-create-3d-model",
@@ -185,10 +197,11 @@
       "3d model"
     ],
     "source": "creativeclaw-create-3d-model",
-    "target": "vendor/creative-claw/skills/creativeclaw-create-3d-model/SKILL.md",
+    "target": "skills/eddie-claw-create-3d-model/SKILL.md",
     "stage": "production",
     "group": "Stills and design",
-    "order": 4
+    "order": 4,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-create-avatar",
@@ -199,10 +212,11 @@
       "avatar"
     ],
     "source": "creativeclaw-create-avatar",
-    "target": "vendor/creative-claw/skills/creativeclaw-create-avatar/SKILL.md",
+    "target": "skills/eddie-claw-create-avatar/SKILL.md",
     "stage": "production",
     "group": "Characters and animation",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-create-character",
@@ -213,10 +227,11 @@
       "create character"
     ],
     "source": "creativeclaw-create-character",
-    "target": "vendor/creative-claw/skills/creativeclaw-create-character/SKILL.md",
+    "target": "skills/eddie-claw-create-character/SKILL.md",
     "stage": "production",
     "group": "Characters and animation",
-    "order": 1
+    "order": 1,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-create-reels",
@@ -228,10 +243,11 @@
       "clip long footage"
     ],
     "source": "creativeclaw-create-reels",
-    "target": "vendor/creative-claw/skills/creativeclaw-create-reels/SKILL.md",
+    "target": "skills/eddie-claw-create-reels/SKILL.md",
     "stage": "editing",
     "group": "Cutting and assembly",
-    "order": 1
+    "order": 1,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-create-ugc-ad",
@@ -242,10 +258,11 @@
       "ugc ad"
     ],
     "source": "creativeclaw-create-ugc-ad",
-    "target": "vendor/creative-claw/skills/creativeclaw-create-ugc-ad/SKILL.md",
+    "target": "skills/eddie-claw-create-ugc-ad/SKILL.md",
     "stage": "production",
     "group": "Video and product shoots",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-creative-test-planner",
@@ -257,10 +274,11 @@
       "ad test"
     ],
     "source": "creativeclaw-creative-test-planner",
-    "target": "creative-claw:creativeclaw-creative-test-planner",
+    "target": "skills/eddie-claw-creative-test-planner/SKILL.md",
     "stage": "performance",
     "group": "Experiment design and variants",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-claw-depth-graphics",
@@ -271,10 +289,11 @@
       "depth graphics"
     ],
     "source": "creativeclaw-depth-graphics",
-    "target": "vendor/creative-claw/skills/creativeclaw-depth-graphics/SKILL.md",
+    "target": "skills/eddie-claw-depth-graphics/SKILL.md",
     "stage": "editing",
     "group": "Effects and transformations",
-    "order": 1
+    "order": 1,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-dub-video",
@@ -286,10 +305,11 @@
       "dubbing"
     ],
     "source": "creativeclaw-dub-video",
-    "target": "vendor/creative-claw/skills/creativeclaw-dub-video/SKILL.md",
+    "target": "skills/eddie-claw-dub-video/SKILL.md",
     "stage": "editing",
     "group": "Captions and localization",
-    "order": 2
+    "order": 2,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-edit-media",
@@ -303,10 +323,11 @@
       "trim video"
     ],
     "source": "creativeclaw-edit-media",
-    "target": "vendor/creative-claw/skills/creativeclaw-edit-media/SKILL.md",
+    "target": "skills/eddie-claw-edit-media/SKILL.md",
     "stage": "editing",
     "group": "Cutting and assembly",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-faceless-video",
@@ -317,10 +338,11 @@
       "faceless video"
     ],
     "source": "creativeclaw-faceless-video",
-    "target": "vendor/creative-claw/skills/creativeclaw-faceless-video/SKILL.md",
+    "target": "skills/eddie-claw-faceless-video/SKILL.md",
     "stage": "production",
     "group": "Video and product shoots",
-    "order": 5
+    "order": 5,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-generate-image",
@@ -332,10 +354,11 @@
       "generate an image"
     ],
     "source": "creativeclaw-generate-image",
-    "target": "vendor/creative-claw/skills/creativeclaw-generate-image/SKILL.md",
+    "target": "skills/eddie-claw-generate-image/SKILL.md",
     "stage": "production",
     "group": "Stills and design",
-    "order": 2
+    "order": 2,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-generate-music",
@@ -346,10 +369,11 @@
       "generate music"
     ],
     "source": "creativeclaw-generate-music",
-    "target": "vendor/creative-claw/skills/creativeclaw-generate-music/SKILL.md",
+    "target": "skills/eddie-claw-generate-music/SKILL.md",
     "stage": "production",
     "group": "Voice and sound",
-    "order": 2
+    "order": 2,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-generate-sound-effects",
@@ -360,10 +384,11 @@
       "sound effects"
     ],
     "source": "creativeclaw-generate-sound-effects",
-    "target": "vendor/creative-claw/skills/creativeclaw-generate-sound-effects/SKILL.md",
+    "target": "skills/eddie-claw-generate-sound-effects/SKILL.md",
     "stage": "production",
     "group": "Voice and sound",
-    "order": 1
+    "order": 1,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-generate-video",
@@ -374,10 +399,11 @@
       "generate video"
     ],
     "source": "creativeclaw-generate-video",
-    "target": "vendor/creative-claw/skills/creativeclaw-generate-video/SKILL.md",
+    "target": "skills/eddie-claw-generate-video/SKILL.md",
     "stage": "production",
     "group": "Video and product shoots",
-    "order": 2
+    "order": 2,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-generate-voiceover",
@@ -388,10 +414,11 @@
       "voiceover"
     ],
     "source": "creativeclaw-generate-voiceover",
-    "target": "vendor/creative-claw/skills/creativeclaw-generate-voiceover/SKILL.md",
+    "target": "skills/eddie-claw-generate-voiceover/SKILL.md",
     "stage": "production",
     "group": "Voice and sound",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-meta-ads-analyst",
@@ -405,10 +432,11 @@
       "roas"
     ],
     "source": "creativeclaw-meta-ads-analyst",
-    "target": "creative-claw:creativeclaw-meta-ads-analyst",
+    "target": "skills/eddie-claw-meta-ads-analyst/SKILL.md",
     "stage": "performance",
     "group": "Paid performance",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-claw-motion-transfer",
@@ -419,10 +447,11 @@
       "motion transfer"
     ],
     "source": "creativeclaw-motion-transfer",
-    "target": "vendor/creative-claw/skills/creativeclaw-motion-transfer/SKILL.md",
+    "target": "skills/eddie-claw-motion-transfer/SKILL.md",
     "stage": "editing",
     "group": "Effects and transformations",
-    "order": 3
+    "order": 3,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-music-video",
@@ -433,10 +462,11 @@
       "music video"
     ],
     "source": "creativeclaw-music-video",
-    "target": "vendor/creative-claw/skills/creativeclaw-music-video/SKILL.md",
+    "target": "skills/eddie-claw-music-video/SKILL.md",
     "stage": "production",
     "group": "Video and product shoots",
-    "order": 6
+    "order": 6,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-photo-effects",
@@ -447,10 +477,11 @@
       "photo effects"
     ],
     "source": "creativeclaw-photo-effects",
-    "target": "vendor/creative-claw/skills/creativeclaw-photo-effects/SKILL.md",
+    "target": "skills/eddie-claw-photo-effects/SKILL.md",
     "stage": "editing",
     "group": "Effects and transformations",
-    "order": 5
+    "order": 5,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-plan-video",
@@ -463,10 +494,11 @@
       "shot plan"
     ],
     "source": "creativeclaw-plan-video",
-    "target": "vendor/creative-claw/skills/creativeclaw-plan-video/SKILL.md",
+    "target": "skills/eddie-claw-plan-video/SKILL.md",
     "stage": "planning",
     "group": "Scripts and storyboards",
-    "order": 1
+    "order": 1,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-post-copy",
@@ -478,10 +510,11 @@
       "post caption"
     ],
     "source": "creativeclaw-post-copy",
-    "target": "creative-claw:creativeclaw-post-copy",
+    "target": "skills/eddie-claw-post-copy/SKILL.md",
     "stage": "publishing",
     "group": "Post copy and packaging",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-claw-product-photoshoot",
@@ -493,10 +526,11 @@
       "product photography"
     ],
     "source": "creativeclaw-product-photoshoot",
-    "target": "vendor/creative-claw/skills/creativeclaw-product-photoshoot/SKILL.md",
+    "target": "skills/eddie-claw-product-photoshoot/SKILL.md",
     "stage": "production",
     "group": "Stills and design",
-    "order": 1
+    "order": 1,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-product-video",
@@ -507,10 +541,11 @@
       "product video"
     ],
     "source": "creativeclaw-product-video",
-    "target": "vendor/creative-claw/skills/creativeclaw-product-video/SKILL.md",
+    "target": "skills/eddie-claw-product-video/SKILL.md",
     "stage": "production",
     "group": "Video and product shoots",
-    "order": 1
+    "order": 1,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-render-html",
@@ -521,10 +556,11 @@
       "render html"
     ],
     "source": "creativeclaw-render-html",
-    "target": "vendor/creative-claw/skills/creativeclaw-render-html/SKILL.md",
+    "target": "skills/eddie-claw-render-html/SKILL.md",
     "stage": "production",
     "group": "Characters and animation",
-    "order": 2
+    "order": 2,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-restyle-video",
@@ -535,10 +571,11 @@
       "restyle video"
     ],
     "source": "creativeclaw-restyle-video",
-    "target": "vendor/creative-claw/skills/creativeclaw-restyle-video/SKILL.md",
+    "target": "skills/eddie-claw-restyle-video/SKILL.md",
     "stage": "editing",
     "group": "Effects and transformations",
-    "order": 2
+    "order": 2,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-setup",
@@ -549,10 +586,11 @@
       "creative claw setup"
     ],
     "source": "creativeclaw-setup",
-    "target": "vendor/creative-claw/skills/creativeclaw-setup/SKILL.md",
+    "target": "skills/eddie-claw-setup/SKILL.md",
     "stage": "operations",
     "group": "Workspace and brand",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-static-ads",
@@ -564,10 +602,11 @@
       "static ad"
     ],
     "source": "creativeclaw-static-ads",
-    "target": "vendor/creative-claw/skills/creativeclaw-static-ads/SKILL.md",
+    "target": "skills/eddie-claw-static-ads/SKILL.md",
     "stage": "production",
     "group": "Stills and design",
-    "order": 3
+    "order": 3,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-submit-feedback",
@@ -578,10 +617,11 @@
       "submit feedback"
     ],
     "source": "creativeclaw-submit-feedback",
-    "target": "vendor/creative-claw/skills/creativeclaw-submit-feedback/SKILL.md",
+    "target": "skills/eddie-claw-submit-feedback/SKILL.md",
     "stage": "operations",
     "group": "Production management and automation",
-    "order": 3
+    "order": 3,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-swap-characters",
@@ -592,10 +632,11 @@
       "swap characters"
     ],
     "source": "creativeclaw-swap-characters",
-    "target": "vendor/creative-claw/skills/creativeclaw-swap-characters/SKILL.md",
+    "target": "skills/eddie-claw-swap-characters/SKILL.md",
     "stage": "editing",
     "group": "Effects and transformations",
-    "order": 4
+    "order": 4,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-talking-head-effects",
@@ -606,10 +647,11 @@
       "talking head effects"
     ],
     "source": "creativeclaw-talking-head-effects",
-    "target": "vendor/creative-claw/skills/creativeclaw-talking-head-effects/SKILL.md",
+    "target": "skills/eddie-claw-talking-head-effects/SKILL.md",
     "stage": "editing",
     "group": "Effects and transformations",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-talking-head-reel",
@@ -620,10 +662,11 @@
       "talking head reel"
     ],
     "source": "creativeclaw-talking-head-reel",
-    "target": "vendor/creative-claw/skills/creativeclaw-talking-head-reel/SKILL.md",
+    "target": "skills/eddie-claw-talking-head-reel/SKILL.md",
     "stage": "production",
     "group": "Video and product shoots",
-    "order": 4
+    "order": 4,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-thumbnail",
@@ -631,28 +674,30 @@
     "area": "Shared creative",
     "job": "Create a finished cover",
     "terms": [
-      "thumbnail",
-      "make a cover"
+      "thumbnail"
     ],
     "source": "creativeclaw-thumbnail",
-    "target": "vendor/creative-claw/skills/creativeclaw-thumbnail/SKILL.md",
+    "target": "skills/eddie-claw-thumbnail/SKILL.md",
     "stage": "production",
     "group": "Stills and design",
-    "order": 0
+    "order": 0,
+    "mode": "optional-mcp"
   },
   {
     "id": "eddie-claw-video-box",
     "system": "creative-claw",
     "area": "Specialized",
-    "job": "Work in the hosted editor",
+    "job": "Plan a layered timeline",
     "terms": [
-      "video box"
+      "video box",
+      "layered timeline"
     ],
     "source": "creativeclaw-video-box",
-    "target": "creative-claw:creativeclaw-video-box",
+    "target": "skills/eddie-claw-video-box/SKILL.md",
     "stage": "editing",
     "group": "Cutting and assembly",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-claw-weekly-ad-optimizer",
@@ -664,10 +709,11 @@
       "weekly optimization"
     ],
     "source": "creativeclaw-weekly-ad-optimizer",
-    "target": "creative-claw:creativeclaw-weekly-ad-optimizer",
+    "target": "skills/eddie-claw-weekly-ad-optimizer/SKILL.md",
     "stage": "performance",
     "group": "Paid performance",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-ab-hook-tester",
@@ -680,10 +726,11 @@
       "test two hooks"
     ],
     "source": "ab-hook-tester",
-    "target": "vendor/ootto/skills/ab-hook-tester/SKILL.md",
+    "target": "skills/eddie-ootto-ab-hook-tester/SKILL.md",
     "stage": "performance",
     "group": "Experiment design and variants",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-agent-reach",
@@ -694,10 +741,11 @@
       "agent reach"
     ],
     "source": "agent-reach",
-    "target": "vendor/ootto/skills/agent-reach/SKILL.md",
+    "target": "skills/eddie-ootto-agent-reach/SKILL.md",
     "stage": "research",
     "group": "Trends and reference videos",
-    "order": 4
+    "order": 4,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-ai-brain",
@@ -708,10 +756,11 @@
       "obsidian"
     ],
     "source": "ai-brain",
-    "target": "vendor/ootto/skills/ai-brain/SKILL.md",
+    "target": "skills/eddie-ootto-ai-brain/SKILL.md",
     "stage": "operations",
     "group": "Workspace and brand",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-analytics-readout",
@@ -725,10 +774,11 @@
       "retention"
     ],
     "source": "analytics-readout",
-    "target": "vendor/ootto/skills/analytics-readout/SKILL.md",
+    "target": "skills/eddie-ootto-analytics-readout/SKILL.md",
     "stage": "performance",
     "group": "Organic results and historical hooks",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-audience-personas",
@@ -739,10 +789,11 @@
       "audience personas"
     ],
     "source": "audience-personas",
-    "target": "vendor/ootto/skills/audience-personas/SKILL.md",
+    "target": "skills/eddie-ootto-audience-personas/SKILL.md",
     "stage": "research",
     "group": "Audience signals",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-b-roll-shot-list",
@@ -753,10 +804,11 @@
       "b roll"
     ],
     "source": "b-roll-shot-list",
-    "target": "vendor/ootto/skills/b-roll-shot-list/SKILL.md",
+    "target": "skills/eddie-ootto-b-roll-shot-list/SKILL.md",
     "stage": "planning",
     "group": "Scripts and storyboards",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-best-time-scheduler",
@@ -768,10 +820,11 @@
       "posting time"
     ],
     "source": "best-time-scheduler",
-    "target": "vendor/ootto/skills/best-time-scheduler/SKILL.md",
+    "target": "skills/eddie-ootto-best-time-scheduler/SKILL.md",
     "stage": "publishing",
     "group": "Distribution and timing",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-bio-profile-optimizer",
@@ -783,10 +836,11 @@
       "bio rewrite"
     ],
     "source": "bio-profile-optimizer",
-    "target": "vendor/ootto/skills/bio-profile-optimizer/SKILL.md",
+    "target": "skills/eddie-ootto-bio-profile-optimizer/SKILL.md",
     "stage": "publishing",
     "group": "Post copy and packaging",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-campaign-brief",
@@ -797,10 +851,11 @@
       "campaign brief"
     ],
     "source": "campaign-brief",
-    "target": "vendor/ootto/skills/campaign-brief/SKILL.md",
+    "target": "skills/eddie-ootto-campaign-brief/SKILL.md",
     "stage": "planning",
     "group": "Creative briefs and ad copy",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-caption-and-hashtags",
@@ -812,10 +867,11 @@
       "captions and hashtags"
     ],
     "source": "caption-and-hashtags",
-    "target": "vendor/ootto/skills/caption-and-hashtags/SKILL.md",
+    "target": "skills/eddie-ootto-caption-and-hashtags/SKILL.md",
     "stage": "publishing",
     "group": "Post copy and packaging",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-carousel-builder",
@@ -826,10 +882,11 @@
       "carousel"
     ],
     "source": "carousel-builder",
-    "target": "vendor/ootto/skills/carousel-builder/SKILL.md",
+    "target": "skills/eddie-ootto-carousel-builder/SKILL.md",
     "stage": "planning",
     "group": "Post layouts and calendar",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-collab-outreach",
@@ -840,10 +897,11 @@
       "collab outreach"
     ],
     "source": "collab-outreach",
-    "target": "vendor/ootto/skills/collab-outreach/SKILL.md",
+    "target": "skills/eddie-ootto-collab-outreach/SKILL.md",
     "stage": "publishing",
     "group": "Community and partnerships",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-comment-mining",
@@ -857,10 +915,11 @@
       "ideas from comments"
     ],
     "source": "comment-mining",
-    "target": "vendor/ootto/skills/comment-mining/SKILL.md",
+    "target": "skills/eddie-ootto-comment-mining/SKILL.md",
     "stage": "research",
     "group": "Audience signals",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-comment-responder",
@@ -870,13 +929,15 @@
     "terms": [
       "reply to comments",
       "comment replies",
-      "respond to comments"
+      "respond to comments",
+      "reply to a pinned comment"
     ],
     "source": "comment-responder",
-    "target": "vendor/ootto/skills/comment-responder/SKILL.md",
+    "target": "skills/eddie-ootto-comment-responder/SKILL.md",
     "stage": "publishing",
     "group": "Community and partnerships",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-community-engagement-plan",
@@ -887,10 +948,11 @@
       "community engagement"
     ],
     "source": "community-engagement-plan",
-    "target": "vendor/ootto/skills/community-engagement-plan/SKILL.md",
+    "target": "skills/eddie-ootto-community-engagement-plan/SKILL.md",
     "stage": "publishing",
     "group": "Community and partnerships",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-competitor-positioning",
@@ -901,10 +963,11 @@
       "competitor positioning"
     ],
     "source": "competitor-positioning",
-    "target": "vendor/ootto/skills/competitor-positioning/SKILL.md",
+    "target": "skills/eddie-ootto-competitor-positioning/SKILL.md",
     "stage": "research",
     "group": "Competitors",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-competitor-teardown",
@@ -915,10 +978,11 @@
       "competitor teardown"
     ],
     "source": "competitor-teardown",
-    "target": "vendor/ootto/skills/competitor-teardown/SKILL.md",
+    "target": "skills/eddie-ootto-competitor-teardown/SKILL.md",
     "stage": "research",
     "group": "Competitors",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-content-audit",
@@ -929,10 +993,11 @@
       "content audit"
     ],
     "source": "content-audit",
-    "target": "vendor/ootto/skills/content-audit/SKILL.md",
+    "target": "skills/eddie-ootto-content-audit/SKILL.md",
     "stage": "performance",
     "group": "Organic results and historical hooks",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-content-calendar",
@@ -943,10 +1008,11 @@
       "content calendar"
     ],
     "source": "content-calendar",
-    "target": "vendor/ootto/skills/content-calendar/SKILL.md",
+    "target": "skills/eddie-ootto-content-calendar/SKILL.md",
     "stage": "planning",
     "group": "Post layouts and calendar",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-content-factory",
@@ -957,10 +1023,11 @@
       "content factory"
     ],
     "source": "content-factory",
-    "target": "vendor/ootto/skills/content-factory/SKILL.md",
+    "target": "skills/eddie-ootto-content-factory/SKILL.md",
     "stage": "operations",
     "group": "Production management and automation",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-content-pillar-builder",
@@ -971,10 +1038,11 @@
       "content pillars"
     ],
     "source": "content-pillar-builder",
-    "target": "vendor/ootto/skills/content-pillar-builder/SKILL.md",
+    "target": "skills/eddie-ootto-content-pillar-builder/SKILL.md",
     "stage": "ideation",
     "group": "Angles and hooks",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-content-repurposer",
@@ -985,10 +1053,11 @@
       "repurpose"
     ],
     "source": "content-repurposer",
-    "target": "vendor/ootto/skills/content-repurposer/SKILL.md",
+    "target": "skills/eddie-ootto-content-repurposer/SKILL.md",
     "stage": "ideation",
     "group": "Series and formats",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-content-research",
@@ -999,10 +1068,11 @@
       "content research"
     ],
     "source": "content-research",
-    "target": "vendor/ootto/skills/content-research/SKILL.md",
+    "target": "skills/eddie-ootto-content-research/SKILL.md",
     "stage": "research",
     "group": "Trends and reference videos",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-cover-thumbnail-brief",
@@ -1014,10 +1084,11 @@
       "cover brief"
     ],
     "source": "cover-thumbnail-brief",
-    "target": "vendor/ootto/skills/cover-thumbnail-brief/SKILL.md",
+    "target": "skills/eddie-ootto-cover-thumbnail-brief/SKILL.md",
     "stage": "planning",
     "group": "Post layouts and calendar",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-creator-outreach",
@@ -1028,10 +1099,11 @@
       "creator outreach"
     ],
     "source": "creator-outreach",
-    "target": "vendor/ootto/skills/creator-outreach/SKILL.md",
+    "target": "skills/eddie-ootto-creator-outreach/SKILL.md",
     "stage": "publishing",
     "group": "Community and partnerships",
-    "order": 4
+    "order": 4,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-cross-platform-distribution",
@@ -1042,10 +1114,11 @@
       "cross platform distribution"
     ],
     "source": "cross-platform-distribution",
-    "target": "vendor/ootto/skills/cross-platform-distribution/SKILL.md",
+    "target": "skills/eddie-ootto-cross-platform-distribution/SKILL.md",
     "stage": "publishing",
     "group": "Distribution and timing",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-cross-platform-reformatter",
@@ -1056,10 +1129,11 @@
       "cross platform reformatter"
     ],
     "source": "cross-platform-reformatter",
-    "target": "vendor/ootto/skills/cross-platform-reformatter/SKILL.md",
+    "target": "skills/eddie-ootto-cross-platform-reformatter/SKILL.md",
     "stage": "editing",
     "group": "Cutting and assembly",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-cta-writer",
@@ -1071,10 +1145,11 @@
       "call to action"
     ],
     "source": "cta-writer",
-    "target": "vendor/ootto/skills/cta-writer/SKILL.md",
+    "target": "skills/eddie-ootto-cta-writer/SKILL.md",
     "stage": "planning",
     "group": "Scripts and storyboards",
-    "order": 4
+    "order": 4,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-dm-script-writer",
@@ -1085,10 +1160,11 @@
       "dm script"
     ],
     "source": "dm-script-writer",
-    "target": "vendor/ootto/skills/dm-script-writer/SKILL.md",
+    "target": "skills/eddie-ootto-dm-script-writer/SKILL.md",
     "stage": "publishing",
     "group": "Community and partnerships",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-going-viral",
@@ -1099,10 +1175,11 @@
       "going viral"
     ],
     "source": "going-viral",
-    "target": "vendor/ootto/skills/going-viral/SKILL.md",
+    "target": "skills/eddie-ootto-going-viral/SKILL.md",
     "stage": "ideation",
     "group": "Angles and hooks",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-hashtag-keyword-research",
@@ -1114,10 +1191,11 @@
       "keyword research"
     ],
     "source": "hashtag-keyword-research",
-    "target": "vendor/ootto/skills/hashtag-keyword-research/SKILL.md",
+    "target": "skills/eddie-ootto-hashtag-keyword-research/SKILL.md",
     "stage": "research",
     "group": "Trends and reference videos",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-hook-mining",
@@ -1132,10 +1210,11 @@
       "hook history"
     ],
     "source": "hook-mining",
-    "target": "vendor/ootto/skills/hook-mining/SKILL.md",
+    "target": "skills/eddie-ootto-hook-mining/SKILL.md",
     "stage": "performance",
     "group": "Organic results and historical hooks",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-humanizer",
@@ -1146,10 +1225,11 @@
       "humanize"
     ],
     "source": "humanizer",
-    "target": "vendor/ootto/skills/humanizer/SKILL.md",
+    "target": "skills/eddie-ootto-humanizer/SKILL.md",
     "stage": "review",
     "group": "Draft quality and watchability",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-influencer-partnerships",
@@ -1160,10 +1240,11 @@
       "influencer partnerships"
     ],
     "source": "influencer-partnerships",
-    "target": "vendor/ootto/skills/influencer-partnerships/SKILL.md",
+    "target": "skills/eddie-ootto-influencer-partnerships/SKILL.md",
     "stage": "publishing",
     "group": "Community and partnerships",
-    "order": 5
+    "order": 5,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-launch-retrospective",
@@ -1174,10 +1255,11 @@
       "launch retrospective"
     ],
     "source": "launch-retrospective",
-    "target": "vendor/ootto/skills/launch-retrospective/SKILL.md",
+    "target": "skills/eddie-ootto-launch-retrospective/SKILL.md",
     "stage": "performance",
     "group": "Organic results and historical hooks",
-    "order": 4
+    "order": 4,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-linkedin-thought-leadership",
@@ -1188,10 +1270,11 @@
       "linkedin"
     ],
     "source": "linkedin-thought-leadership",
-    "target": "vendor/ootto/skills/linkedin-thought-leadership/SKILL.md",
+    "target": "skills/eddie-ootto-linkedin-thought-leadership/SKILL.md",
     "stage": "publishing",
     "group": "Post copy and packaging",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-on-screen-text-writer",
@@ -1204,10 +1287,11 @@
       "opening titles"
     ],
     "source": "on-screen-text-writer",
-    "target": "vendor/ootto/skills/on-screen-text-writer/SKILL.md",
+    "target": "skills/eddie-ootto-on-screen-text-writer/SKILL.md",
     "stage": "editing",
     "group": "Captions and localization",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-paid-social-brief",
@@ -1219,10 +1303,11 @@
       "paid creative brief"
     ],
     "source": "paid-social-brief",
-    "target": "vendor/ootto/skills/paid-social-brief/SKILL.md",
+    "target": "skills/eddie-ootto-paid-social-brief/SKILL.md",
     "stage": "planning",
     "group": "Creative briefs and ad copy",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-positioning-audit",
@@ -1233,10 +1318,11 @@
       "positioning audit"
     ],
     "source": "positioning-audit",
-    "target": "vendor/ootto/skills/positioning-audit/SKILL.md",
+    "target": "skills/eddie-ootto-positioning-audit/SKILL.md",
     "stage": "review",
     "group": "Brand and profile checks",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-profile-conversion-audit",
@@ -1247,10 +1333,11 @@
       "profile conversion"
     ],
     "source": "profile-conversion-audit",
-    "target": "vendor/ootto/skills/profile-conversion-audit/SKILL.md",
+    "target": "skills/eddie-ootto-profile-conversion-audit/SKILL.md",
     "stage": "review",
     "group": "Brand and profile checks",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-reel-analyzer",
@@ -1262,10 +1349,11 @@
       "analyze a reel"
     ],
     "source": "reel-analyzer",
-    "target": "vendor/ootto/skills/reel-analyzer/SKILL.md",
+    "target": "skills/eddie-ootto-reel-analyzer/SKILL.md",
     "stage": "research",
     "group": "Trends and reference videos",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-reel-builder",
@@ -1277,10 +1365,11 @@
       "reel builder"
     ],
     "source": "reel-builder",
-    "target": "vendor/ootto/skills/reel-builder/SKILL.md",
+    "target": "skills/eddie-ootto-reel-builder/SKILL.md",
     "stage": "planning",
     "group": "Scripts and storyboards",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-reel-scripter",
@@ -1292,10 +1381,11 @@
       "script a reel"
     ],
     "source": "reel-scripter",
-    "target": "vendor/ootto/skills/reel-scripter/SKILL.md",
+    "target": "skills/eddie-ootto-reel-scripter/SKILL.md",
     "stage": "planning",
     "group": "Scripts and storyboards",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-series-planner",
@@ -1306,10 +1396,11 @@
       "series plan"
     ],
     "source": "series-planner",
-    "target": "vendor/ootto/skills/series-planner/SKILL.md",
+    "target": "skills/eddie-ootto-series-planner/SKILL.md",
     "stage": "ideation",
     "group": "Series and formats",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-social-analytics-report",
@@ -1321,10 +1412,11 @@
       "organic report"
     ],
     "source": "social-analytics-report",
-    "target": "vendor/ootto/skills/social-analytics-report/SKILL.md",
+    "target": "skills/eddie-ootto-social-analytics-report/SKILL.md",
     "stage": "performance",
     "group": "Organic results and historical hooks",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-social-listening",
@@ -1335,10 +1427,11 @@
       "social listening"
     ],
     "source": "social-listening",
-    "target": "vendor/ootto/skills/social-listening/SKILL.md",
+    "target": "skills/eddie-ootto-social-listening/SKILL.md",
     "stage": "research",
     "group": "Audience signals",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-social-proof-mining",
@@ -1349,10 +1442,11 @@
       "social proof"
     ],
     "source": "social-proof-mining",
-    "target": "vendor/ootto/skills/social-proof-mining/SKILL.md",
+    "target": "skills/eddie-ootto-social-proof-mining/SKILL.md",
     "stage": "research",
     "group": "Audience signals",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-story-sequencer",
@@ -1363,10 +1457,11 @@
       "story sequence"
     ],
     "source": "story-sequencer",
-    "target": "vendor/ootto/skills/story-sequencer/SKILL.md",
+    "target": "skills/eddie-ootto-story-sequencer/SKILL.md",
     "stage": "ideation",
     "group": "Series and formats",
-    "order": 3
+    "order": 3,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-trend-spotter",
@@ -1378,10 +1473,11 @@
       "trends"
     ],
     "source": "trend-spotter",
-    "target": "vendor/ootto/skills/trend-spotter/SKILL.md",
+    "target": "skills/eddie-ootto-trend-spotter/SKILL.md",
     "stage": "research",
     "group": "Trends and reference videos",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-ugc-creator-brief",
@@ -1393,10 +1489,11 @@
       "creator brief"
     ],
     "source": "ugc-creator-brief",
-    "target": "vendor/ootto/skills/ugc-creator-brief/SKILL.md",
+    "target": "skills/eddie-ootto-ugc-creator-brief/SKILL.md",
     "stage": "planning",
     "group": "Creative briefs and ad copy",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-utm-campaign-plan",
@@ -1407,10 +1504,11 @@
       "utm"
     ],
     "source": "utm-campaign-plan",
-    "target": "vendor/ootto/skills/utm-campaign-plan/SKILL.md",
+    "target": "skills/eddie-ootto-utm-campaign-plan/SKILL.md",
     "stage": "publishing",
     "group": "Distribution and timing",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-viral-carousel",
@@ -1421,10 +1519,11 @@
       "viral carousel"
     ],
     "source": "viral-carousel",
-    "target": "vendor/ootto/skills/viral-carousel/SKILL.md",
+    "target": "skills/eddie-ootto-viral-carousel/SKILL.md",
     "stage": "ideation",
     "group": "Series and formats",
-    "order": 2
+    "order": 2,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-viral-hook-writer",
@@ -1438,10 +1537,11 @@
       "hooks"
     ],
     "source": "viral-hook-writer",
-    "target": "vendor/ootto/skills/viral-hook-writer/SKILL.md",
+    "target": "skills/eddie-ootto-viral-hook-writer/SKILL.md",
     "stage": "ideation",
     "group": "Angles and hooks",
-    "order": 0
+    "order": 0,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-virality",
@@ -1453,10 +1553,11 @@
       "watchability"
     ],
     "source": "virality",
-    "target": "vendor/ootto/skills/virality/SKILL.md",
+    "target": "skills/eddie-ootto-virality/SKILL.md",
     "stage": "review",
     "group": "Draft quality and watchability",
-    "order": 1
+    "order": 1,
+    "mode": "local"
   },
   {
     "id": "eddie-ootto-x-thread-strategy",
@@ -1467,9 +1568,78 @@
       "x thread"
     ],
     "source": "x-thread-strategy",
-    "target": "vendor/ootto/skills/x-thread-strategy/SKILL.md",
+    "target": "skills/eddie-ootto-x-thread-strategy/SKILL.md",
     "stage": "publishing",
     "group": "Post copy and packaging",
-    "order": 4
+    "order": 4,
+    "mode": "local"
+  },
+  {
+    "id": "eddie-ffmpeg-timeline",
+    "system": "eddie",
+    "area": "Shared creative",
+    "job": "Cut a local timeline",
+    "terms": [
+      "ffmpeg",
+      "timeline cutting",
+      "cut a video",
+      "trim a video",
+      "cut a timeline",
+      "local cut",
+      "cut footage",
+      "timeline cut",
+      "cut a local timeline"
+    ],
+    "source": "eddie-ffmpeg-timeline",
+    "target": "skills/eddie-ffmpeg-timeline/SKILL.md",
+    "stage": "editing",
+    "group": "Local video",
+    "order": 0,
+    "mode": "local"
+  },
+  {
+    "id": "eddie-rendered-video-qc",
+    "system": "eddie",
+    "area": "Shared creative",
+    "job": "Check a rendered video",
+    "terms": [
+      "rendered video qc",
+      "check the render",
+      "review the render",
+      "loudness",
+      "safe zones",
+      "video qc",
+      "check a rendered video",
+      "render qc",
+      "review rendered video"
+    ],
+    "source": "eddie-rendered-video-qc",
+    "target": "skills/eddie-rendered-video-qc/SKILL.md",
+    "stage": "review",
+    "group": "Local video",
+    "order": 0,
+    "mode": "local"
+  },
+  {
+    "id": "eddie-platform-export",
+    "system": "eddie",
+    "area": "Shared creative",
+    "job": "Package vertical exports",
+    "terms": [
+      "platform export",
+      "export for",
+      "package for",
+      "export video",
+      "export a video",
+      "platform packaging",
+      "export and packaging",
+      "package vertical exports"
+    ],
+    "source": "eddie-platform-export",
+    "target": "skills/eddie-platform-export/SKILL.md",
+    "stage": "publishing",
+    "group": "Local video",
+    "order": 0,
+    "mode": "local"
   }
 ]

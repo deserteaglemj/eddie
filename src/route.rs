@@ -1,9 +1,10 @@
-use crate::policy::{aliases, evidence, DepEntry, Vote};
+use crate::policy::{DepEntry, Vote, aliases, decide};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::Path;
+use std::sync::LazyLock;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CatalogRow {
@@ -14,6 +15,7 @@ pub struct CatalogRow {
     pub terms: Vec<String>,
     pub source: String,
     pub target: String,
+    pub mode: String,
     pub stage: String,
     pub group: String,
     pub order: usize,
@@ -35,7 +37,26 @@ pub struct RouteResult {
 pub fn load_catalog(root: &Path) -> Result<Vec<CatalogRow>, String> {
     let text = fs::read_to_string(root.join("catalog.json"))
         .map_err(|e| format!("failed to read catalog.json: {e}"))?;
-    serde_json::from_str(&text).map_err(|e| format!("failed to parse catalog.json: {e}"))
+    let rows: Vec<CatalogRow> =
+        serde_json::from_str(&text).map_err(|e| format!("failed to parse catalog.json: {e}"))?;
+    let id = Regex::new(r"^eddie-[a-z0-9]+(-[a-z0-9]+)*$").unwrap();
+    for row in &rows {
+        if !id.is_match(&row.id)
+            || row.id.len() > 64
+            || row.target != format!("skills/{}/SKILL.md", row.id)
+            || !matches!(row.mode.as_str(), "local" | "optional-mcp")
+            || !matches!(
+                row.area.as_str(),
+                "Organic" | "Paid ads" | "Shared creative" | "Specialized"
+            )
+        {
+            return Err(format!(
+                "invalid native target, mode or area for {}",
+                row.id
+            ));
+        }
+    }
+    Ok(rows)
 }
 
 pub fn normalize(s: &str) -> String {
@@ -50,20 +71,19 @@ pub fn normalize(s: &str) -> String {
 fn candidates<'a>(query: &str, rows: &'a [&CatalogRow]) -> Vec<&'a CatalogRow> {
     let mut hits: Vec<(String, &'a CatalogRow)> = Vec::new();
     for row in rows {
-        let mut terms: Vec<String> = row.terms.clone();
-        terms.push(row.job.clone());
-        terms.push(
-            row.source
-                .strip_prefix("creativeclaw-")
-                .unwrap_or(&row.source)
-                .to_string(),
-        );
-        for a in aliases(&row.source) {
-            terms.push((*a).to_string());
-        }
+        let name = row
+            .source
+            .strip_prefix("creativeclaw-")
+            .unwrap_or(&row.source);
+        let terms = row
+            .terms
+            .iter()
+            .map(String::as_str)
+            .chain([row.job.as_str(), name])
+            .chain(aliases(&row.source).iter().copied());
         for phrase in terms {
-            let key = normalize(&phrase);
-            if query.contains(&key) {
+            let key = normalize(phrase);
+            if !key.trim().is_empty() && query.contains(&key) {
                 hits.push((key, *row));
             }
         }
@@ -81,19 +101,28 @@ fn candidates<'a>(query: &str, rows: &'a [&CatalogRow]) -> Vec<&'a CatalogRow> {
     matches
 }
 
-fn split_task(task: &str) -> Vec<String> {
-    let protect = Regex::new(r"(?i)\band hashtags\b").unwrap();
-    let protected = protect.replace_all(task, "with hashtags");
-    let punct_re = Regex::new(r"\s*[,;+]\s*").unwrap();
-    let conn_re = Regex::new(r"(?i)\s+(?:and then|after that|then|and|also)\s+").unwrap();
-
-    let mut parts = Vec::new();
-    for chunk in punct_re.split(&protected) {
-        for sub in conn_re.split(chunk) {
-            let trimmed = sub.trim();
-            if !trimmed.is_empty() {
-                parts.push(trimmed.to_string());
-            }
+fn split_task(task: &str, rows: &[CatalogRow]) -> Vec<String> {
+    static TAGS: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)\b(?:captions? and (?:hashtags|tags)|(?:hashtags|tags) and captions?)\b")
+            .unwrap()
+    });
+    static BREAK: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)[,;+]|\s+(?:and then|after that|then|also)\s+").unwrap());
+    static AND: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)\s+and\s+").unwrap());
+    let mut parts = vec![];
+    for chunk in BREAK.split(task).map(str::trim) {
+        if rows.iter().any(|r| {
+            r.job.eq_ignore_ascii_case(chunk)
+                || r.terms.iter().any(|term| term.eq_ignore_ascii_case(chunk))
+        }) {
+            parts.push(chunk.to_lowercase());
+        } else {
+            let protected = TAGS.replace_all(chunk, "caption with tags");
+            parts.extend(
+                AND.split(&protected)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_lowercase),
+            );
         }
     }
     parts
@@ -106,15 +135,11 @@ pub fn plan(
     deps: &HashMap<String, DepEntry>,
     system: Option<&str>,
     area: Option<&str>,
-    local: bool,
+    _local: bool,
 ) -> Vec<RouteResult> {
     let allowed: Vec<&CatalogRow> = rows
         .iter()
-        .filter(|r| {
-            system.is_none_or(|s| r.system == s)
-                && area.is_none_or(|a| r.area == a)
-                && (!local || r.target.starts_with("vendor/"))
-        })
+        .filter(|r| system.is_none_or(|s| r.system == s) && area.is_none_or(|a| r.area == a))
         .collect();
 
     let mut out: Vec<RouteResult> = Vec::new();
@@ -122,17 +147,13 @@ pub fn plan(
         if out.iter().any(|item| item.row.id == row.id) {
             return;
         }
-        let mut target = row.target.clone();
-        if !cases.is_empty() && row.system == "creative-claw" && !local {
-            target = format!("creative-claw:{}", row.source);
-        }
         let needs = deps
             .get(&row.source)
             .map(|d| d.needs.clone())
             .unwrap_or_default();
         out.push(RouteResult {
             row: row.clone(),
-            selected: target,
+            selected: row.target.clone(),
             reason,
             evidence: cases,
             note,
@@ -141,115 +162,39 @@ pub fn plan(
         });
     };
 
-    let task_lower = task.trim().to_lowercase();
-    if task_lower.contains(" and ")
-        && let Some(whole) = allowed.iter().find(|r| r.job.to_lowercase() == task_lower)
-    {
-        add(whole, "catalog job".to_string(), vec![], String::new());
-        return out;
-    }
-
-    for part in split_task(task) {
-        let part_lower = part.to_lowercase();
-        let explicit = rows.iter().find(|r| {
-            part_lower == r.id
-                || part_lower == r.source
-                || part_lower.eq_ignore_ascii_case(&r.target)
-        });
-        let looks_explicit = part_lower.starts_with("eddie-")
-            || part_lower.starts_with("creativeclaw")
-            || part_lower.starts_with("creative-claw:")
-            || part_lower.starts_with("vendor/")
-            || part_lower.contains('-')
-            || part_lower.contains('/')
-            || part_lower == "virality";
-
-        if let Some(row) = explicit
-            && looks_explicit
+    for part in split_task(task, rows) {
+        if let Some(row) = rows
+            .iter()
+            .find(|r| part == r.id || part == r.source || part.eq_ignore_ascii_case(&r.target))
         {
-            if allowed.iter().any(|a| a.id == row.id) {
-                add(row, "explicit".to_string(), vec![], String::new());
+            if allowed.contains(&row) {
+                add(row, "explicit".into(), vec![], String::new());
             }
             continue;
         }
-
-        let restored = part.replace("with hashtags", "and hashtags");
-        let query = normalize(&restored);
-
-        if let Some((label, name, case_ids)) = evidence(&query, votes) {
-            if let Some(selected) = allowed.iter().find(|r| r.source == name) {
-                let mut note = match label.as_str() {
-                    "hook-set" => "Three comparisons on one brief, including one hybrid. Sales preference comes from LAB-001.",
-                    "game" => "Single opening. Earlier five-option sets favored Creative Claw.",
-                    "script" => "Script only. Preserve unscripted reactions.",
-                    "storyboard" => "Use the game hook when requested. Keep the selected close.",
-                    "carousel" => "Design only. No generation or paid campaign implied.",
-                    "experiment" => "Plan the next test. Require actual data to assess results.",
-                    _ => "",
-                }
-                .to_string();
-                if local && selected.system == "creative-claw" {
-                    if !note.is_empty() {
-                        note.push(' ');
-                    }
-                    note.push_str("Local guide differs from connected version.");
-                }
-                add(selected, format!("preference/{label}"), case_ids, note);
-                continue;
-            }
-            let case_set: HashSet<&str> = case_ids.iter().map(String::as_str).collect();
-            let others: HashSet<&str> = votes
-                .iter()
-                .filter(|v| case_set.contains(v.case.as_str()))
-                .map(|v| v.other.as_str())
-                .collect();
-            if let Some(alt) = allowed.iter().find(|r| {
-                others.contains(r.source.as_str())
-                    && (label != "hook-set" || r.source == "viral-hook-writer")
-            }) {
-                add(
-                    alt,
-                    "filtered alternative".to_string(),
-                    vec![],
-                    "Preferred route excluded. Check deliverable fit.".to_string(),
-                );
+        if part.starts_with("eddie-") || part.starts_with("skills/") {
+            continue;
+        }
+        if let Some(row) = rows.iter().find(|r| r.job.eq_ignore_ascii_case(&part)) {
+            if allowed.contains(&row) {
+                add(row, "catalog job".into(), vec![], String::new());
             }
             continue;
         }
-
-        let mut choices = candidates(&query, &allowed);
-        let source_set: HashSet<&str> = choices.iter().map(|r| r.source.as_str()).collect();
-        if source_set.len() == 2
-            && source_set.contains("content-calendar")
-            && source_set.contains("creativeclaw-content-calendar")
-        {
-            let target_sys = if query.contains(" production ") {
-                "creative-claw"
-            } else {
-                "ootto"
-            };
-            choices.retain(|r| r.system == target_sys);
+        let query = normalize(&part);
+        if let Some(choice) = decide(&query, votes, |name| {
+            allowed.iter().any(|r| r.source == name)
+        }) {
+            if let Some(row) = allowed.iter().find(|r| r.source == choice.source) {
+                add(row, choice.reason, choice.cases, choice.note.into());
+            }
+            continue;
         }
-        for row in choices {
-            add(row, "task fit".to_string(), vec![], String::new());
+        for row in candidates(&query, &allowed) {
+            add(row, "task fit".into(), vec![], String::new());
         }
     }
-
     out
-}
-
-pub fn lookup(
-    task: &str,
-    rows: &[CatalogRow],
-    votes: &[Vote],
-    deps: &HashMap<String, DepEntry>,
-    system: Option<&str>,
-    area: Option<&str>,
-) -> Vec<CatalogRow> {
-    plan(task, rows, votes, deps, system, area, false)
-        .into_iter()
-        .map(|r| r.row)
-        .collect()
 }
 
 pub fn browse(
@@ -257,7 +202,7 @@ pub fn browse(
     rows: &[CatalogRow],
     system: Option<&str>,
     area: Option<&str>,
-    local: bool,
+    _local: bool,
 ) -> Vec<CatalogRow> {
     let mut results: Vec<CatalogRow> = rows
         .iter()
@@ -265,10 +210,119 @@ pub fn browse(
             r.stage == stage
                 && system.is_none_or(|s| r.system == s)
                 && area.is_none_or(|a| r.area == a)
-                && (!local || r.target.starts_with("vendor/"))
         })
         .cloned()
         .collect();
     results.sort_by(|a, b| a.group.cmp(&b.group).then_with(|| a.order.cmp(&b.order)));
     results
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Case {
+    query: String,
+    expected: Vec<String>,
+    evidence: Option<Vec<String>>,
+    reason: Option<String>,
+    system: Option<String>,
+    area: Option<String>,
+    #[serde(default)]
+    local: bool,
+}
+
+pub fn run_evals(
+    root: &Path,
+    rows: &[CatalogRow],
+    votes: &[Vote],
+    deps: &HashMap<String, DepEntry>,
+) -> Result<String, String> {
+    let text = fs::read_to_string(root.join("evals/routing.json"))
+        .map_err(|e| format!("cannot read routing fixtures: {e}"))?;
+    let cases: Vec<Case> =
+        serde_json::from_str(&text).map_err(|e| format!("invalid routing fixture: {e}"))?;
+    let mut covered = HashSet::new();
+    for case in &cases {
+        let results = plan(
+            &case.query,
+            rows,
+            votes,
+            deps,
+            case.system.as_deref(),
+            case.area.as_deref(),
+            case.local,
+        );
+        let actual: Vec<_> = results.iter().map(|r| r.row.source.as_str()).collect();
+        if actual != case.expected
+            || results.iter().any(|r| r.selected != r.row.target)
+            || case
+                .reason
+                .as_ref()
+                .is_some_and(|reason| results.first().is_none_or(|r| &r.reason != reason))
+        {
+            return Err(format!(
+                "route {:?}: expected {:?} ({:?}), got {actual:?}",
+                case.query, case.expected, case.reason
+            ));
+        }
+        if let Some(ids) = &case.evidence {
+            let returned: Vec<_> = results
+                .iter()
+                .flat_map(|r| r.evidence.iter().cloned())
+                .collect();
+            if returned != *ids {
+                return Err(format!(
+                    "evidence for {:?}: expected {ids:?}, got {returned:?}",
+                    case.query
+                ));
+            }
+            covered.extend(returned);
+        }
+    }
+    if cases.is_empty()
+        || votes.iter().any(|v| {
+            !covered.contains(&v.case)
+                || !deps.contains_key(&v.winner)
+                || !v.other.split(" + ").all(|s| deps.contains_key(s))
+        })
+    {
+        return Err("empty routing suite or untested preference or missing source".into());
+    }
+    Ok(format!(
+        "PASS: {} routing cases and {} preference votes",
+        cases.len(),
+        votes.len()
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn routing_fixtures_and_browse_filters() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let rows = load_catalog(root).unwrap();
+        let votes = crate::policy::load_votes(root).unwrap();
+        let deps = crate::policy::load_deps(root).unwrap();
+        run_evals(root, &rows, &votes, &deps).unwrap();
+        let editing = browse("editing", &rows, Some("creative-claw"), None, true);
+        assert!(!editing.is_empty());
+        assert!(
+            editing
+                .iter()
+                .all(|r| r.system == "creative-claw" && r.target.starts_with("skills/"))
+        );
+        let paid = browse("performance", &rows, None, Some("Paid ads"), false);
+        assert_eq!(
+            paid.iter()
+                .map(|r| r.source.as_str())
+                .collect::<HashSet<_>>(),
+            HashSet::from([
+                "creativeclaw-creative-test-planner",
+                "creativeclaw-ad-variations",
+                "creativeclaw-meta-ads-analyst",
+                "creativeclaw-weekly-ad-optimizer"
+            ])
+        );
+    }
 }

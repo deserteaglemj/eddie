@@ -1,56 +1,65 @@
 {
   "research": {
     "title": "Research",
+    "featured": "eddie-ootto-comment-mining",
     "question": "What are viewers asking for?",
-    "description": "Mine audience questions and study reference videos. Save examples, sources and unanswered questions.",
-    "handoff": "Turn recurring questions into concepts in [Ideation](../02-ideation/). For your own post results, use [Performance and testing](../08-performance/)."
+    "description": "Group recurring questions and objections. Keep examples anonymous, count repetitions and distinguish observations from guesses.",
+    "handoff": "Turn repeated questions into [ideas](../02-ideation/README.md). For your own post results, start with [performance](../08-performance/README.md)."
   },
   "ideation": {
     "title": "Ideation",
-    "question": "What is the idea and why would someone watch?",
-    "description": "Choose a premise, a reason to keep watching and a payoff. For blind comparisons or taste tests, let viewers pick a winner before the reveal.",
-    "handoff": "For a single game opening start with Ootto. For five alternatives try [Creative Claw ad copy](../03-planning/). See [your votes](../../docs/audit.md)."
+    "featured": "eddie-ootto-viral-hook-writer",
+    "question": "Why would someone keep watching?",
+    "description": "Pick a premise, a reason to stay and a payoff. For a blind taste test, give viewers a chance to guess the winner before the reveal.",
+    "handoff": "Try [one game opening](../../skills/eddie-ootto-viral-hook-writer/SKILL.md) or [five alternatives](../../skills/eddie-claw-ad-copy/SKILL.md). Take the selected idea into [planning](../03-planning/README.md)."
   },
   "planning": {
     "title": "Scripting and planning",
+    "featured": "eddie-claw-plan-video",
     "question": "What do I say, shoot and prepare?",
     "description": "Write the host lines, plan shots and agree on the order of the reveal. Leave genuine reactions unscripted.",
-    "handoff": "Take an approved shot list into [Production](../04-production/). If the footage exists, go straight to [Editing](../05-editing/)."
+    "handoff": "Take the approved shot list into [production](../04-production/README.md). If the footage exists, start [editing](../05-editing/README.md)."
   },
   "production": {
     "title": "Production",
-    "question": "What assets do I need to create?",
-    "description": "Create the missing footage, stills or audio. Check rights, cost and the approved brief before using a generation service.",
-    "handoff": "To cut a recording, use [Editing](../05-editing/). For a cover concept, use [Scripting and planning](../03-planning/)."
+    "featured": "eddie-claw-product-photoshoot",
+    "question": "Which assets do I still need?",
+    "description": "Start with the missing footage, stills or audio. Check rights and cost before using a generation service. Identify which assets exist and which are still plans.",
+    "handoff": "Take recorded material to [editing](../05-editing/README.md). Return to [planning](../03-planning/README.md) for a revised brief."
   },
   "editing": {
     "title": "Editing",
-    "question": "How do I turn existing footage into a finished cut?",
-    "description": "Start with the source and timeline. Preserve real reactions, lead the next shot with audio and keep on-screen cues high-contrast and readable on mobile. Get the timecoded cut plan approved before export.",
-    "handoff": "Use subtitles for exact speech and on-screen cues for extra context. For written post captions use [Publishing and community](../07-publishing/). Check the render in [Review](../06-review/)."
+    "featured": "eddie-ffmpeg-timeline",
+    "question": "How do I turn recordings into a finished cut?",
+    "description": "Start with the source and a timecoded cut plan. Preserve real reactions and keep on-screen cues readable on a phone. Get the edit approved before export.",
+    "handoff": "Use [subtitles](../../skills/eddie-claw-captions/SKILL.md) for speech and [post copy](../../skills/eddie-claw-post-copy/SKILL.md) for social captions. Check the finished cut in [review](../06-review/README.md)."
   },
   "review": {
     "title": "Review",
-    "question": "Is the draft ready to post?",
-    "description": "Watch the actual render at phone size, with sound and muted. Check the first two seconds, caption timing, contrast, safe areas, pacing and reveal. Record fixes with timestamps.",
-    "handoff": "For shop content check product match, disclosures, claims and authentic reactions. Return fixes to [Editing](../05-editing/). Approval to review never authorizes publishing. For posted results use [Performance and testing](../08-performance/)."
+    "featured": "eddie-rendered-video-qc",
+    "question": "Is this draft ready for delivery?",
+    "description": "Watch the actual render at phone size with sound and muted. Check the first two seconds, caption timing, contrast, safe areas, pacing and reveal. Record fixes with timestamps.",
+    "handoff": "Return fixes to [editing](../05-editing/README.md). If the cut passes, [prepare the package](../07-publishing/README.md). Review does not authorize publication."
   },
   "publishing": {
     "title": "Publishing and community",
-    "question": "How do I package the post and engage viewers?",
-    "description": "Prepare the post copy, distribution plan and replies. Keep these as drafts until posting or outreach is authorized.",
-    "handoff": "For a pinned comment use the [CTA writer](../../vendor/ootto/skills/cta-writer/SKILL.md). Send recurring questions back to [Research](../01-research/)."
+    "featured": "eddie-platform-export",
+    "question": "What goes with the finished post?",
+    "description": "Prepare delivery files, post copy and replies. Keep drafts private until the user authorizes distribution or outreach.",
+    "handoff": "Recheck final exports in [review](../06-review/README.md). Send recurring questions to [research](../01-research/README.md) and posted results to [performance](../08-performance/README.md)."
   },
   "performance": {
     "title": "Performance and testing",
+    "featured": "eddie-ootto-hook-mining",
     "question": "What worked and what should I test next?",
     "description": "Separate organic and paid traffic. Match reporting windows and compare retention, clicks and orders separately. Change one variable at a time.",
-    "handoff": "Use actual opening text for hook analysis. See the [CSV safeguards](../../docs/audit.md). Feed observations into [Ideation](../02-ideation/) and keep creative preferences separate from sales outcomes."
+    "handoff": "Bring your [opening lines and metrics](../../skills/eddie-ootto-hook-mining/SKILL.md) back to [ideation](../02-ideation/README.md). Keep taste preferences separate from posted results."
   },
   "operations": {
     "title": "Operations",
-    "question": "How do I set up and maintain the system?",
-    "description": "Manage tools, production budgets, brand assets and automation separately from active creative work. Check access before running connected tools.",
-    "handoff": "See [dependencies](../../dependencies.json) for external requirements and [the audit](../../docs/audit.md) for verified limits."
+    "featured": "eddie-claw-brand-kit",
+    "question": "What does the team need to start?",
+    "description": "Keep production costs, brand assets and access decisions visible. Check account scope and approval before connecting any tools.",
+    "handoff": "Check [tool requirements](../../docs/compatibility.md), then give the approved assets to [production](../04-production/README.md)."
   }
 }

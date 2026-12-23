@@ -1,4 +1,4 @@
-[Eddie](../../README.md) / [All sections](../README.md)
+[Eddie](../../README.md) / [Workflow](../README.md)
 
 # Performance and testing
 
@@ -6,33 +6,33 @@
 
 Separate organic and paid traffic. Match reporting windows and compare retention, clicks and orders separately. Change one variable at a time.
 
+Every skill starts locally. [Check tools and optional connections](../../docs/compatibility.md).
+
 ## Experiment design and variants
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| Plan a controlled ad test · plugin | Creative Claw | Paid ads | `eddie-claw-creative-test-planner` |
-| [Compare two reel openings](../../vendor/ootto/skills/ab-hook-tester/SKILL.md) | Ootto | Organic | `eddie-ootto-ab-hook-tester` |
-| [Make ad variants](../../vendor/creative-claw/skills/creativeclaw-ad-variations/SKILL.md) | Creative Claw | Paid ads | `eddie-claw-ad-variations` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Plan a controlled ad test | [`eddie-claw-creative-test-planner`](../../skills/eddie-claw-creative-test-planner/SKILL.md) | `local` |
+| Compare two reel openings | [`eddie-ootto-ab-hook-tester`](../../skills/eddie-ootto-ab-hook-tester/SKILL.md) | `local` |
+| Make ad variants | [`eddie-claw-ad-variations`](../../skills/eddie-claw-ad-variations/SKILL.md) | `optional-mcp` |
 
 ## Paid performance
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| Diagnose Meta ad results · plugin | Creative Claw | Paid ads | `eddie-claw-meta-ads-analyst` |
-| Review weekly ad results and priorities · plugin | Creative Claw | Paid ads | `eddie-claw-weekly-ad-optimizer` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Diagnose Meta ad results | [`eddie-claw-meta-ads-analyst`](../../skills/eddie-claw-meta-ads-analyst/SKILL.md) | `local` |
+| Review weekly ad results and priorities | [`eddie-claw-weekly-ad-optimizer`](../../skills/eddie-claw-weekly-ad-optimizer/SKILL.md) | `local` |
 
 ## Organic results and historical hooks
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Read individual reel insights](../../vendor/ootto/skills/analytics-readout/SKILL.md) | Ootto | Organic | `eddie-ootto-analytics-readout` |
-| [Report across posts](../../vendor/ootto/skills/social-analytics-report/SKILL.md) | Ootto | Organic | `eddie-ootto-social-analytics-report` |
-| [Analyze past opening lines](../../vendor/ootto/skills/hook-mining/SKILL.md) | Ootto | Organic | `eddie-ootto-hook-mining` |
-| [Audit the back catalog](../../vendor/ootto/skills/content-audit/SKILL.md) | Ootto | Organic | `eddie-ootto-content-audit` |
-| [Review a campaign launch](../../vendor/ootto/skills/launch-retrospective/SKILL.md) | Ootto | Shared creative | `eddie-ootto-launch-retrospective` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Read individual reel insights | [`eddie-ootto-analytics-readout`](../../skills/eddie-ootto-analytics-readout/SKILL.md) | `local` |
+| Report across posts | [`eddie-ootto-social-analytics-report`](../../skills/eddie-ootto-social-analytics-report/SKILL.md) | `local` |
+| Analyze past opening lines | [`eddie-ootto-hook-mining`](../../skills/eddie-ootto-hook-mining/SKILL.md) | `local` |
+| Audit the back catalog | [`eddie-ootto-content-audit`](../../skills/eddie-ootto-content-audit/SKILL.md) | `local` |
+| Review a campaign launch | [`eddie-ootto-launch-retrospective`](../../skills/eddie-ootto-launch-retrospective/SKILL.md) | `local` |
 
 ## Handoff
 
-Use actual opening text for hook analysis. See the [CSV safeguards](../../docs/audit.md). Feed observations into [Ideation](../02-ideation/README.md) and keep creative preferences separate from sales outcomes.
-
-Use the exact ID to select a guide. Plugin entries require a connected installation. For a recommendation, describe the task to the [router](../../skills/eddie-router/SKILL.md).
+Bring your [opening lines and metrics](../../skills/eddie-ootto-hook-mining/SKILL.md) back to [ideation](../02-ideation/README.md). Keep taste preferences separate from posted results.

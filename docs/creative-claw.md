@@ -1,73 +1,71 @@
-[Eddie](../README.md) / Creative Claw
+[Eddie](../README.md) / [Sources](sources.md)
 
 # Creative Claw
 
-46 routes · [Organic](#organic) · [Paid ads](#paid-ads) · [Shared creative](#shared-creative) · [Specialized](#specialized)
-
-Use the ID for an exact match. A linked source opens the local instructions. Plugin entries require a connected installation.
+46 Eddie guides grouped by primary use. Open a skill to work locally, or check [tool requirements](compatibility.md).
 
 ## Organic
 
-Task | Eddie ID | Source
----|---|---
-Plan a social publishing calendar | `eddie-claw-content-calendar` | Plugin · `creative-claw:creativeclaw-content-calendar`
-Cut long footage into reels | `eddie-claw-create-reels` | [creativeclaw-create-reels](../vendor/creative-claw/skills/creativeclaw-create-reels/SKILL.md)
-Write the social post | `eddie-claw-post-copy` | Plugin · `creative-claw:creativeclaw-post-copy`
-Build a talking-head reel | `eddie-claw-talking-head-reel` | [creativeclaw-talking-head-reel](../vendor/creative-claw/skills/creativeclaw-talking-head-reel/SKILL.md)
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Plan a production calendar | [`eddie-claw-content-calendar`](../skills/eddie-claw-content-calendar/SKILL.md) | `local` |
+| Cut long footage into reels | [`eddie-claw-create-reels`](../skills/eddie-claw-create-reels/SKILL.md) | `optional-mcp` |
+| Write the social post | [`eddie-claw-post-copy`](../skills/eddie-claw-post-copy/SKILL.md) | `local` |
+| Build a talking-head reel | [`eddie-claw-talking-head-reel`](../skills/eddie-claw-talking-head-reel/SKILL.md) | `optional-mcp` |
 
 ## Paid ads
 
-Task | Eddie ID | Source
----|---|---
-Write ad headlines and body copy | `eddie-claw-ad-copy` | Plugin · `creative-claw:creativeclaw-ad-copy`
-Make ad variants | `eddie-claw-ad-variations` | [creativeclaw-ad-variations](../vendor/creative-claw/skills/creativeclaw-ad-variations/SKILL.md)
-Adapt a reference ad | `eddie-claw-adapt-ad` | [creativeclaw-adapt-ad](../vendor/creative-claw/skills/creativeclaw-adapt-ad/SKILL.md)
-Produce a creator-style ad | `eddie-claw-create-ugc-ad` | [creativeclaw-create-ugc-ad](../vendor/creative-claw/skills/creativeclaw-create-ugc-ad/SKILL.md)
-Plan a controlled ad test | `eddie-claw-creative-test-planner` | Plugin · `creative-claw:creativeclaw-creative-test-planner`
-Diagnose Meta ad results | `eddie-claw-meta-ads-analyst` | Plugin · `creative-claw:creativeclaw-meta-ads-analyst`
-Design static ads | `eddie-claw-static-ads` | [creativeclaw-static-ads](../vendor/creative-claw/skills/creativeclaw-static-ads/SKILL.md)
-Review weekly ad results and priorities | `eddie-claw-weekly-ad-optimizer` | Plugin · `creative-claw:creativeclaw-weekly-ad-optimizer`
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Write ad headlines and body copy | [`eddie-claw-ad-copy`](../skills/eddie-claw-ad-copy/SKILL.md) | `local` |
+| Make ad variants | [`eddie-claw-ad-variations`](../skills/eddie-claw-ad-variations/SKILL.md) | `optional-mcp` |
+| Adapt a reference ad | [`eddie-claw-adapt-ad`](../skills/eddie-claw-adapt-ad/SKILL.md) | `optional-mcp` |
+| Produce a creator-style ad | [`eddie-claw-create-ugc-ad`](../skills/eddie-claw-create-ugc-ad/SKILL.md) | `optional-mcp` |
+| Plan a controlled ad test | [`eddie-claw-creative-test-planner`](../skills/eddie-claw-creative-test-planner/SKILL.md) | `local` |
+| Diagnose Meta ad results | [`eddie-claw-meta-ads-analyst`](../skills/eddie-claw-meta-ads-analyst/SKILL.md) | `local` |
+| Design static ads | [`eddie-claw-static-ads`](../skills/eddie-claw-static-ads/SKILL.md) | `optional-mcp` |
+| Review weekly ad results and priorities | [`eddie-claw-weekly-ad-optimizer`](../skills/eddie-claw-weekly-ad-optimizer/SKILL.md) | `local` |
 
 ## Shared creative
 
-Task | Eddie ID | Source
----|---|---
-Assemble a film | `eddie-claw-build-film` | [creativeclaw-build-film](../vendor/creative-claw/skills/creativeclaw-build-film/SKILL.md)
-Time and style subtitles | `eddie-claw-captions` | [creativeclaw-captions](../vendor/creative-claw/skills/creativeclaw-captions/SKILL.md)
-Review a draft before release | `eddie-claw-content-review` | Plugin · `creative-claw:creativeclaw-content-review`
-Edit existing footage | `eddie-claw-edit-media` | [creativeclaw-edit-media](../vendor/creative-claw/skills/creativeclaw-edit-media/SKILL.md)
-Produce a faceless video | `eddie-claw-faceless-video` | [creativeclaw-faceless-video](../vendor/creative-claw/skills/creativeclaw-faceless-video/SKILL.md)
-Generate a still | `eddie-claw-generate-image` | [creativeclaw-generate-image](../vendor/creative-claw/skills/creativeclaw-generate-image/SKILL.md)
-Make a music track | `eddie-claw-generate-music` | [creativeclaw-generate-music](../vendor/creative-claw/skills/creativeclaw-generate-music/SKILL.md)
-Create audio effects | `eddie-claw-generate-sound-effects` | [creativeclaw-generate-sound-effects](../vendor/creative-claw/skills/creativeclaw-generate-sound-effects/SKILL.md)
-Generate video from a prompt | `eddie-claw-generate-video` | [creativeclaw-generate-video](../vendor/creative-claw/skills/creativeclaw-generate-video/SKILL.md)
-Record synthetic narration | `eddie-claw-generate-voiceover` | [creativeclaw-generate-voiceover](../vendor/creative-claw/skills/creativeclaw-generate-voiceover/SKILL.md)
-Plan scenes and shots | `eddie-claw-plan-video` | [creativeclaw-plan-video](../vendor/creative-claw/skills/creativeclaw-plan-video/SKILL.md)
-Stage product stills | `eddie-claw-product-photoshoot` | [creativeclaw-product-photoshoot](../vendor/creative-claw/skills/creativeclaw-product-photoshoot/SKILL.md)
-Animate a product image | `eddie-claw-product-video` | [creativeclaw-product-video](../vendor/creative-claw/skills/creativeclaw-product-video/SKILL.md)
-Polish talking-head footage | `eddie-claw-talking-head-effects` | [creativeclaw-talking-head-effects](../vendor/creative-claw/skills/creativeclaw-talking-head-effects/SKILL.md)
-Create a finished cover | `eddie-claw-thumbnail` | [creativeclaw-thumbnail](../vendor/creative-claw/skills/creativeclaw-thumbnail/SKILL.md)
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Assemble a film | [`eddie-claw-build-film`](../skills/eddie-claw-build-film/SKILL.md) | `optional-mcp` |
+| Time and style subtitles | [`eddie-claw-captions`](../skills/eddie-claw-captions/SKILL.md) | `optional-mcp` |
+| Review a draft before release | [`eddie-claw-content-review`](../skills/eddie-claw-content-review/SKILL.md) | `local` |
+| Edit existing footage | [`eddie-claw-edit-media`](../skills/eddie-claw-edit-media/SKILL.md) | `optional-mcp` |
+| Produce a faceless video | [`eddie-claw-faceless-video`](../skills/eddie-claw-faceless-video/SKILL.md) | `optional-mcp` |
+| Generate a still | [`eddie-claw-generate-image`](../skills/eddie-claw-generate-image/SKILL.md) | `optional-mcp` |
+| Make a music track | [`eddie-claw-generate-music`](../skills/eddie-claw-generate-music/SKILL.md) | `optional-mcp` |
+| Create audio effects | [`eddie-claw-generate-sound-effects`](../skills/eddie-claw-generate-sound-effects/SKILL.md) | `optional-mcp` |
+| Generate video from a prompt | [`eddie-claw-generate-video`](../skills/eddie-claw-generate-video/SKILL.md) | `optional-mcp` |
+| Record synthetic narration | [`eddie-claw-generate-voiceover`](../skills/eddie-claw-generate-voiceover/SKILL.md) | `optional-mcp` |
+| Plan scenes and shots | [`eddie-claw-plan-video`](../skills/eddie-claw-plan-video/SKILL.md) | `optional-mcp` |
+| Stage product stills | [`eddie-claw-product-photoshoot`](../skills/eddie-claw-product-photoshoot/SKILL.md) | `optional-mcp` |
+| Animate a product image | [`eddie-claw-product-video`](../skills/eddie-claw-product-video/SKILL.md) | `optional-mcp` |
+| Polish talking-head footage | [`eddie-claw-talking-head-effects`](../skills/eddie-claw-talking-head-effects/SKILL.md) | `optional-mcp` |
+| Create a finished cover | [`eddie-claw-thumbnail`](../skills/eddie-claw-thumbnail/SKILL.md) | `optional-mcp` |
 
 ## Specialized
 
-Task | Eddie ID | Source
----|---|---
-Choose a production tool | `eddie-claw-creativeclaw` | [creativeclaw](../vendor/creative-claw/skills/creativeclaw/SKILL.md)
-Define brand assets | `eddie-claw-brand-kit` | [creativeclaw-brand-kit](../vendor/creative-claw/skills/creativeclaw-brand-kit/SKILL.md)
-Track production costs | `eddie-claw-budget-projects` | [creativeclaw-budget-projects](../vendor/creative-claw/skills/creativeclaw-budget-projects/SKILL.md)
-Manage client deliverables | `eddie-claw-client-production` | Plugin · `creative-claw:creativeclaw-client-production`
-Clone an authorized voice | `eddie-claw-clone-voice` | [creativeclaw-clone-voice](../vendor/creative-claw/skills/creativeclaw-clone-voice/SKILL.md)
-Make a 3D asset | `eddie-claw-create-3d-model` | [creativeclaw-create-3d-model](../vendor/creative-claw/skills/creativeclaw-create-3d-model/SKILL.md)
-Create a presenter avatar | `eddie-claw-create-avatar` | [creativeclaw-create-avatar](../vendor/creative-claw/skills/creativeclaw-create-avatar/SKILL.md)
-Design a recurring character | `eddie-claw-create-character` | [creativeclaw-create-character](../vendor/creative-claw/skills/creativeclaw-create-character/SKILL.md)
-Add depth to graphics | `eddie-claw-depth-graphics` | [creativeclaw-depth-graphics](../vendor/creative-claw/skills/creativeclaw-depth-graphics/SKILL.md)
-Localize dialogue | `eddie-claw-dub-video` | [creativeclaw-dub-video](../vendor/creative-claw/skills/creativeclaw-dub-video/SKILL.md)
-Transfer motion | `eddie-claw-motion-transfer` | [creativeclaw-motion-transfer](../vendor/creative-claw/skills/creativeclaw-motion-transfer/SKILL.md)
-Produce a music video | `eddie-claw-music-video` | [creativeclaw-music-video](../vendor/creative-claw/skills/creativeclaw-music-video/SKILL.md)
-Apply photo effects | `eddie-claw-photo-effects` | [creativeclaw-photo-effects](../vendor/creative-claw/skills/creativeclaw-photo-effects/SKILL.md)
-Render HTML motion graphics | `eddie-claw-render-html` | [creativeclaw-render-html](../vendor/creative-claw/skills/creativeclaw-render-html/SKILL.md)
-Restyle a clip | `eddie-claw-restyle-video` | [creativeclaw-restyle-video](../vendor/creative-claw/skills/creativeclaw-restyle-video/SKILL.md)
-Connect production tools | `eddie-claw-setup` | [creativeclaw-setup](../vendor/creative-claw/skills/creativeclaw-setup/SKILL.md)
-Prepare product feedback | `eddie-claw-submit-feedback` | [creativeclaw-submit-feedback](../vendor/creative-claw/skills/creativeclaw-submit-feedback/SKILL.md)
-Replace a character | `eddie-claw-swap-characters` | [creativeclaw-swap-characters](../vendor/creative-claw/skills/creativeclaw-swap-characters/SKILL.md)
-Work in the hosted editor | `eddie-claw-video-box` | Plugin · `creative-claw:creativeclaw-video-box`
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Choose a production tool | [`eddie-claw-creativeclaw`](../skills/eddie-claw-creativeclaw/SKILL.md) | `optional-mcp` |
+| Define brand assets | [`eddie-claw-brand-kit`](../skills/eddie-claw-brand-kit/SKILL.md) | `optional-mcp` |
+| Track production costs | [`eddie-claw-budget-projects`](../skills/eddie-claw-budget-projects/SKILL.md) | `optional-mcp` |
+| Manage client deliverables | [`eddie-claw-client-production`](../skills/eddie-claw-client-production/SKILL.md) | `local` |
+| Clone an authorized voice | [`eddie-claw-clone-voice`](../skills/eddie-claw-clone-voice/SKILL.md) | `optional-mcp` |
+| Make a 3D asset | [`eddie-claw-create-3d-model`](../skills/eddie-claw-create-3d-model/SKILL.md) | `optional-mcp` |
+| Create a presenter avatar | [`eddie-claw-create-avatar`](../skills/eddie-claw-create-avatar/SKILL.md) | `optional-mcp` |
+| Design a recurring character | [`eddie-claw-create-character`](../skills/eddie-claw-create-character/SKILL.md) | `optional-mcp` |
+| Add depth to graphics | [`eddie-claw-depth-graphics`](../skills/eddie-claw-depth-graphics/SKILL.md) | `optional-mcp` |
+| Localize dialogue | [`eddie-claw-dub-video`](../skills/eddie-claw-dub-video/SKILL.md) | `optional-mcp` |
+| Transfer motion | [`eddie-claw-motion-transfer`](../skills/eddie-claw-motion-transfer/SKILL.md) | `optional-mcp` |
+| Produce a music video | [`eddie-claw-music-video`](../skills/eddie-claw-music-video/SKILL.md) | `optional-mcp` |
+| Apply photo effects | [`eddie-claw-photo-effects`](../skills/eddie-claw-photo-effects/SKILL.md) | `optional-mcp` |
+| Render HTML motion graphics | [`eddie-claw-render-html`](../skills/eddie-claw-render-html/SKILL.md) | `optional-mcp` |
+| Restyle a clip | [`eddie-claw-restyle-video`](../skills/eddie-claw-restyle-video/SKILL.md) | `optional-mcp` |
+| Connect production tools | [`eddie-claw-setup`](../skills/eddie-claw-setup/SKILL.md) | `optional-mcp` |
+| Prepare product feedback | [`eddie-claw-submit-feedback`](../skills/eddie-claw-submit-feedback/SKILL.md) | `optional-mcp` |
+| Replace a character | [`eddie-claw-swap-characters`](../skills/eddie-claw-swap-characters/SKILL.md) | `optional-mcp` |
+| Plan a layered timeline | [`eddie-claw-video-box`](../skills/eddie-claw-video-box/SKILL.md) | `local` |

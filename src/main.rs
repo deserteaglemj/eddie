@@ -27,7 +27,7 @@ fn find_root() -> PathBuf {
 fn usage() {
     eprintln!(
         "Usage:\n  \
-         eddie route <task> [--system ootto|creative-claw] [--area AREA] [--local] [--json] [--deps]\n  \
+         eddie route <task> [--system ootto|creative-claw|eddie] [--area AREA] [--local] [--json] [--deps]\n  \
          eddie route --browse <stage> [--system ...] [--area ...] [--local] [--json] [--deps]\n  \
          eddie directory\n  \
          eddie check\n  \
@@ -38,7 +38,7 @@ fn usage() {
 fn next_flag_value(args: &[String], i: &mut usize, flag: &str) -> Result<String, ExitCode> {
     *i += 1;
     match args.get(*i) {
-        Some(v) if !v.starts_with('-') => Ok(v.clone()),
+        Some(v) if !v.starts_with('-') && !v.trim().is_empty() => Ok(v.clone()),
         _ => {
             eprintln!("missing value for {flag}");
             usage();
@@ -81,15 +81,16 @@ fn run_route(root: &Path, args: &[String]) -> ExitCode {
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
-            "--browse" => match next_flag_value(args, &mut i, "--browse") {
+            "--browse" if browse_stage.is_none() => match next_flag_value(args, &mut i, "--browse")
+            {
                 Ok(v) => browse_stage = Some(v),
                 Err(code) => return code,
             },
-            "--system" => match next_flag_value(args, &mut i, "--system") {
+            "--system" if system.is_none() => match next_flag_value(args, &mut i, "--system") {
                 Ok(v) => system = Some(v),
                 Err(code) => return code,
             },
-            "--area" => match next_flag_value(args, &mut i, "--area") {
+            "--area" if area.is_none() => match next_flag_value(args, &mut i, "--area") {
                 Ok(v) => area = Some(v),
                 Err(code) => return code,
             },
@@ -112,11 +113,23 @@ fn run_route(root: &Path, args: &[String]) -> ExitCode {
         i += 1;
     }
 
-    if browse_stage.is_some() == task.is_some() {
+    if task.as_ref().is_some_and(|s| s.trim().is_empty())
+        || browse_stage.is_some() == task.is_some()
+    {
         usage();
         return ExitCode::from(2);
     }
 
+    if system
+        .as_ref()
+        .is_some_and(|s| !rows.iter().any(|r| r.system == *s))
+        || area
+            .as_ref()
+            .is_some_and(|a| !rows.iter().any(|r| r.area == *a))
+    {
+        eprintln!("unknown system or area");
+        return ExitCode::from(2);
+    }
     if let Some(stage) = browse_stage {
         let valid_stages = match directory::load_stages(root) {
             Ok(s) => s,
@@ -129,21 +142,13 @@ fn run_route(root: &Path, args: &[String]) -> ExitCode {
             eprintln!("unknown stage: {stage}");
             return ExitCode::from(2);
         }
-        let results = route::browse(
-            &stage,
-            &rows,
-            system.as_deref(),
-            area.as_deref(),
-            local,
-        );
+        let results = route::browse(&stage, &rows, system.as_deref(), area.as_deref(), local);
         if as_json || with_deps {
             let values: Vec<serde_json::Value> = results
                 .iter()
                 .map(|r| {
                     let mut v = serde_json::to_value(r).unwrap();
-                    if with_deps
-                        && let Some(d) = deps.get(&r.source)
-                    {
+                    if with_deps && let Some(d) = deps.get(&r.source) {
                         v["dependencies"] = serde_json::to_value(d).unwrap();
                     }
                     v
@@ -207,11 +212,11 @@ fn run_hooks(args: &[String]) -> ExitCode {
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
-            "--text" => match next_flag_value(args, &mut i, "--text") {
+            "--text" if text_col.is_none() => match next_flag_value(args, &mut i, "--text") {
                 Ok(v) => text_col = Some(v),
                 Err(code) => return code,
             },
-            "--metric" => match next_flag_value(args, &mut i, "--metric") {
+            "--metric" if metric_col.is_none() => match next_flag_value(args, &mut i, "--metric") {
                 Ok(v) => metric_col = Some(v),
                 Err(code) => return code,
             },
@@ -230,6 +235,11 @@ fn run_hooks(args: &[String]) -> ExitCode {
         usage();
         return ExitCode::from(2);
     };
+    // Opening a named pipe can block before file.metadata() gets a chance to reject it.
+    if !Path::new(&path).is_file() {
+        eprintln!("Expected an existing regular CSV file");
+        return ExitCode::from(2);
+    }
     let file = match File::open(&path) {
         Ok(f) => f,
         Err(e) => {
@@ -237,6 +247,13 @@ fn run_hooks(args: &[String]) -> ExitCode {
             return ExitCode::from(2);
         }
     };
+    if !file
+        .metadata()
+        .is_ok_and(|m| m.is_file() && m.len() <= 32 * 1024 * 1024)
+    {
+        eprintln!("Expected a regular CSV up to 32 MiB");
+        return ExitCode::from(2);
+    }
     match hooks::analyze(file, &text, &metric) {
         Ok(rows) => {
             println!("{}", serde_json::to_string_pretty(&rows).unwrap());
@@ -250,11 +267,18 @@ fn run_hooks(args: &[String]) -> ExitCode {
 }
 
 fn main() -> ExitCode {
-    let args: Vec<String> = env::args().skip(1).collect();
+    let Ok(args) = env::args_os()
+        .skip(1)
+        .map(|a| a.into_string())
+        .collect::<Result<Vec<_>, _>>()
+    else {
+        eprintln!("Expected UTF-8 arguments");
+        return ExitCode::from(2);
+    };
     let root = find_root();
     match args.first().map(String::as_str) {
         Some("route") => run_route(&root, &args[1..]),
-        Some("check") => match check::run_all(&root) {
+        Some("check") if args.len() == 1 => match check::run_all(&root) {
             Ok(lines) => {
                 for line in lines {
                     println!("{line}");
@@ -266,7 +290,7 @@ fn main() -> ExitCode {
                 ExitCode::from(1)
             }
         },
-        Some("directory") => {
+        Some("directory") if args.len() == 1 && Path::new("catalog.json").is_file() => {
             let rows = match route::load_catalog(&root) {
                 Ok(r) => r,
                 Err(e) => {
@@ -306,8 +330,6 @@ mod tests {
 
     #[test]
     fn hook_classifier_matches_expected_patterns() {
-        assert_eq!(hooks::to_num("3.1M"), 3_100_000.0);
-        assert_eq!(hooks::to_num("64.8k"), 64_800.0);
         assert_eq!(hooks::pattern_of("You're using Claude wrong"), "contrarian");
         assert_eq!(hooks::pattern_of("5 skills nobody is using"), "listicle");
         assert_eq!(

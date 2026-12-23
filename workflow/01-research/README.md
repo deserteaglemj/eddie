@@ -1,39 +1,39 @@
-[Eddie](../../README.md) / [All sections](../README.md)
+[Eddie](../../README.md) / [Workflow](../README.md)
 
 # Research
 
 **What are viewers asking for?**
 
-Mine audience questions and study reference videos. Save examples, sources and unanswered questions.
+Group recurring questions and objections. Keep examples anonymous, count repetitions and distinguish observations from guesses.
+
+Every skill starts locally. [Check tools and optional connections](../../docs/compatibility.md).
 
 ## Trends and reference videos
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Find emerging formats](../../vendor/ootto/skills/trend-spotter/SKILL.md) | Ootto | Organic | `eddie-ootto-trend-spotter` |
-| [Analyze a reference reel](../../vendor/ootto/skills/reel-analyzer/SKILL.md) | Ootto | Organic | `eddie-ootto-reel-analyzer` |
-| [Research a topic](../../vendor/ootto/skills/content-research/SKILL.md) | Ootto | Shared creative | `eddie-ootto-content-research` |
-| [Find searchable terms](../../vendor/ootto/skills/hashtag-keyword-research/SKILL.md) | Ootto | Organic | `eddie-ootto-hashtag-keyword-research` |
-| [Research online sources](../../vendor/ootto/skills/agent-reach/SKILL.md) | Ootto | Specialized | `eddie-ootto-agent-reach` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Find emerging formats | [`eddie-ootto-trend-spotter`](../../skills/eddie-ootto-trend-spotter/SKILL.md) | `local` |
+| Analyze a reference reel | [`eddie-ootto-reel-analyzer`](../../skills/eddie-ootto-reel-analyzer/SKILL.md) | `local` |
+| Research a topic | [`eddie-ootto-content-research`](../../skills/eddie-ootto-content-research/SKILL.md) | `local` |
+| Find searchable terms | [`eddie-ootto-hashtag-keyword-research`](../../skills/eddie-ootto-hashtag-keyword-research/SKILL.md) | `local` |
+| Research online sources | [`eddie-ootto-agent-reach`](../../skills/eddie-ootto-agent-reach/SKILL.md) | `local` |
 
 ## Audience signals
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Turn comments into ideas](../../vendor/ootto/skills/comment-mining/SKILL.md) | Ootto | Organic | `eddie-ootto-comment-mining` |
-| [Identify audience conversations](../../vendor/ootto/skills/social-listening/SKILL.md) | Ootto | Organic | `eddie-ootto-social-listening` |
-| [Find credible audience quotes](../../vendor/ootto/skills/social-proof-mining/SKILL.md) | Ootto | Shared creative | `eddie-ootto-social-proof-mining` |
-| [Define audience segments](../../vendor/ootto/skills/audience-personas/SKILL.md) | Ootto | Shared creative | `eddie-ootto-audience-personas` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Turn comments into ideas | [`eddie-ootto-comment-mining`](../../skills/eddie-ootto-comment-mining/SKILL.md) | `local` |
+| Identify audience conversations | [`eddie-ootto-social-listening`](../../skills/eddie-ootto-social-listening/SKILL.md) | `local` |
+| Find credible audience quotes | [`eddie-ootto-social-proof-mining`](../../skills/eddie-ootto-social-proof-mining/SKILL.md) | `local` |
+| Define audience segments | [`eddie-ootto-audience-personas`](../../skills/eddie-ootto-audience-personas/SKILL.md) | `local` |
 
 ## Competitors
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Break down competitor content](../../vendor/ootto/skills/competitor-teardown/SKILL.md) | Ootto | Shared creative | `eddie-ootto-competitor-teardown` |
-| [Map competitor positioning](../../vendor/ootto/skills/competitor-positioning/SKILL.md) | Ootto | Shared creative | `eddie-ootto-competitor-positioning` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Break down competitor content | [`eddie-ootto-competitor-teardown`](../../skills/eddie-ootto-competitor-teardown/SKILL.md) | `local` |
+| Map competitor positioning | [`eddie-ootto-competitor-positioning`](../../skills/eddie-ootto-competitor-positioning/SKILL.md) | `local` |
 
 ## Handoff
 
-Turn recurring questions into concepts in [Ideation](../02-ideation/README.md). For your own post results, use [Performance and testing](../08-performance/README.md).
-
-Use the exact ID to select a guide. Plugin entries require a connected installation. For a recommendation, describe the task to the [router](../../skills/eddie-router/SKILL.md).
+Turn repeated questions into [ideas](../02-ideation/README.md). For your own post results, start with [performance](../08-performance/README.md).

@@ -1,31 +1,31 @@
-[Eddie](../../README.md) / [All sections](../README.md)
+[Eddie](../../README.md) / [Workflow](../README.md)
 
 # Operations
 
-**How do I set up and maintain the system?**
+**What does the team need to start?**
 
-Manage tools, production budgets, brand assets and automation separately from active creative work. Check access before running connected tools.
+Keep production costs, brand assets and access decisions visible. Check account scope and approval before connecting any tools.
+
+Every skill starts locally. [Check tools and optional connections](../../docs/compatibility.md).
 
 ## Workspace and brand
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Connect production tools](../../vendor/creative-claw/skills/creativeclaw-setup/SKILL.md) | Creative Claw | Specialized | `eddie-claw-setup` |
-| [Choose a production tool](../../vendor/creative-claw/skills/creativeclaw/SKILL.md) | Creative Claw | Specialized | `eddie-claw-creativeclaw` |
-| [Define brand assets](../../vendor/creative-claw/skills/creativeclaw-brand-kit/SKILL.md) | Creative Claw | Specialized | `eddie-claw-brand-kit` |
-| [Organize an Obsidian knowledge base](../../vendor/ootto/skills/ai-brain/SKILL.md) | Ootto | Specialized | `eddie-ootto-ai-brain` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Connect production tools | [`eddie-claw-setup`](../../skills/eddie-claw-setup/SKILL.md) | `optional-mcp` |
+| Choose a production tool | [`eddie-claw-creativeclaw`](../../skills/eddie-claw-creativeclaw/SKILL.md) | `optional-mcp` |
+| Define brand assets | [`eddie-claw-brand-kit`](../../skills/eddie-claw-brand-kit/SKILL.md) | `optional-mcp` |
+| Organize an Obsidian knowledge base | [`eddie-ootto-ai-brain`](../../skills/eddie-ootto-ai-brain/SKILL.md) | `local` |
 
 ## Production management and automation
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Track production costs](../../vendor/creative-claw/skills/creativeclaw-budget-projects/SKILL.md) | Creative Claw | Specialized | `eddie-claw-budget-projects` |
-| Manage client deliverables · plugin | Creative Claw | Specialized | `eddie-claw-client-production` |
-| [Plan a reel from a reference](../../vendor/ootto/skills/content-factory/SKILL.md) | Ootto | Organic | `eddie-ootto-content-factory` |
-| [Prepare product feedback](../../vendor/creative-claw/skills/creativeclaw-submit-feedback/SKILL.md) | Creative Claw | Specialized | `eddie-claw-submit-feedback` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Track production costs | [`eddie-claw-budget-projects`](../../skills/eddie-claw-budget-projects/SKILL.md) | `optional-mcp` |
+| Manage client deliverables | [`eddie-claw-client-production`](../../skills/eddie-claw-client-production/SKILL.md) | `local` |
+| Plan a reel from a reference | [`eddie-ootto-content-factory`](../../skills/eddie-ootto-content-factory/SKILL.md) | `local` |
+| Prepare product feedback | [`eddie-claw-submit-feedback`](../../skills/eddie-claw-submit-feedback/SKILL.md) | `optional-mcp` |
 
 ## Handoff
 
-See [dependencies](../../dependencies.json) for external requirements and [the audit](../../docs/audit.md) for verified limits.
-
-Use the exact ID to select a guide. Plugin entries require a connected installation. For a recommendation, describe the task to the [router](../../skills/eddie-router/SKILL.md).
+Check [tool requirements](../../docs/compatibility.md), then give the approved assets to [production](../04-production/README.md).

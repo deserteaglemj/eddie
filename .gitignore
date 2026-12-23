@@ -3,3 +3,12 @@
 .env
 .env.*
 *.log
+.worktrees/
+.scratch/
+TODO.md
+*.csv
+*.mov
+*.mp4
+*.wav
+*.pem
+*.key

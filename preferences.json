@@ -4,104 +4,119 @@
     "task": "hook-set",
     "winner": "creativeclaw-ad-copy",
     "other": "viral-hook-writer",
-    "margin": "slightly"
+    "margin": "slightly",
+    "scope": "Batch or sales openings, not a single game prompt"
   },
   {
     "case": "LAB-29ce3b67",
     "task": "hook-set",
     "winner": "creativeclaw-ad-copy",
     "other": "creativeclaw-ad-copy + viral-hook-writer",
-    "margin": "significantly"
+    "margin": "significantly",
+    "scope": "Batch or sales openings, not a single game prompt"
   },
   {
     "case": "LAB-R03",
     "task": "hook-set",
     "winner": "creativeclaw-ad-copy",
     "other": "virality",
-    "margin": "significantly"
+    "margin": "significantly",
+    "scope": "Batch or sales openings, not a single game prompt"
   },
   {
     "case": "LAB-PLAY-01",
     "task": "cover",
     "winner": "cover-thumbnail-brief",
     "other": "creativeclaw-thumbnail",
-    "margin": "significantly"
+    "margin": "significantly",
+    "scope": "Cover brief and headline before image production"
   },
   {
     "case": "LAB-PLAY-02",
     "task": "captions",
     "winner": "creativeclaw-captions",
     "other": "on-screen-text-writer",
-    "margin": "slightly"
+    "margin": "slightly",
+    "scope": "Spoken subtitles, separate from editorial overlays"
   },
   {
     "case": "TEN-01",
     "task": "cover",
     "winner": "cover-thumbnail-brief",
     "other": "creativeclaw-thumbnail",
-    "margin": "slightly"
+    "margin": "slightly",
+    "scope": "Cover brief and headline before image production"
   },
   {
     "case": "TEN-02",
     "task": "game",
     "winner": "viral-hook-writer",
     "other": "creativeclaw-ad-copy",
-    "margin": "slightly"
+    "margin": "slightly",
+    "scope": "One guessing-game opening"
   },
   {
     "case": "TEN-03",
     "task": "captions",
     "winner": "creativeclaw-captions",
     "other": "on-screen-text-writer",
-    "margin": "slightly"
+    "margin": "slightly",
+    "scope": "Spoken subtitles, separate from editorial overlays"
   },
   {
     "case": "TEN-04",
     "task": "carousel",
     "winner": "creativeclaw-static-ads",
     "other": "carousel-builder",
-    "margin": "significantly"
+    "margin": "significantly",
+    "scope": "Slide design after the outline"
   },
   {
     "case": "TEN-05",
     "task": "story",
     "winner": "story-sequencer",
     "other": "creativeclaw-plan-video",
-    "margin": "slightly"
+    "margin": "slightly",
+    "scope": "Tap-through story sequence"
   },
   {
     "case": "TEN-06",
     "task": "post",
     "winner": "creativeclaw-post-copy",
     "other": "caption-and-hashtags",
-    "margin": "significantly"
+    "margin": "significantly",
+    "scope": "Post text without a tag set"
   },
   {
     "case": "TEN-07",
     "task": "pinned",
     "winner": "cta-writer",
     "other": "creativeclaw-ad-copy",
-    "margin": "significantly"
+    "margin": "significantly",
+    "scope": "New pinned prompt, separate from replies"
   },
   {
     "case": "TEN-08",
     "task": "storyboard",
     "winner": "creativeclaw-plan-video",
     "other": "reel-scripter",
-    "margin": "slightly"
+    "margin": "slightly",
+    "scope": "Shot-by-shot visual plan"
   },
   {
     "case": "TEN-09",
     "task": "script",
     "winner": "creativeclaw-create-ugc-ad",
     "other": "ugc-creator-brief",
-    "margin": "significantly"
+    "margin": "significantly",
+    "scope": "Creator shoot script after briefing"
   },
   {
     "case": "TEN-10",
     "task": "experiment",
     "winner": "creativeclaw-creative-test-planner",
     "other": "analytics-readout",
-    "margin": "significantly"
+    "margin": "significantly",
+    "scope": "Next test decision after reading results"
   }
 ]

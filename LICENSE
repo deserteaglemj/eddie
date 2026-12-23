@@ -20,5 +20,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Note: Vendored skill collections under `vendor/` retain their original upstream
-licenses (see `docs/sources.md` and each vendor directory's LICENSE file).
+Third-party notices
+
+Eddie's adaptations retain their upstream terms. Ootto (Copyright (c) 2026
+Ootto), Agent Eyes and Humanizer are covered by their respective MIT notices
+in vendor/ootto/LICENSE, vendor/ootto/AGENT-EYES-LICENSE and
+vendor/ootto/skills/humanizer/LICENSE. Creative Claw adaptations retain
+Apache License, Version 2.0, reproduced in vendor/creative-claw/LICENSE.
+See docs/sources.md for the affected files and modifications.

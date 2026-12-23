@@ -1,30 +1,30 @@
-[Eddie](../../README.md) / [All sections](../README.md)
+[Eddie](../../README.md) / [Workflow](../README.md)
 
 # Ideation
 
-**What is the idea and why would someone watch?**
+**Why would someone keep watching?**
 
-Choose a premise, a reason to keep watching and a payoff. For blind comparisons or taste tests, let viewers pick a winner before the reveal.
+Pick a premise, a reason to stay and a payoff. For a blind taste test, give viewers a chance to guess the winner before the reveal.
+
+Every skill starts locally. [Check tools and optional connections](../../docs/compatibility.md).
 
 ## Angles and hooks
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Write new hooks](../../vendor/ootto/skills/viral-hook-writer/SKILL.md) | Ootto | Organic | `eddie-ootto-viral-hook-writer` |
-| [Choose the emotion and payoff](../../vendor/ootto/skills/going-viral/SKILL.md) | Ootto | Organic | `eddie-ootto-going-viral` |
-| [Define repeatable themes](../../vendor/ootto/skills/content-pillar-builder/SKILL.md) | Ootto | Organic | `eddie-ootto-content-pillar-builder` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Write new hooks | [`eddie-ootto-viral-hook-writer`](../../skills/eddie-ootto-viral-hook-writer/SKILL.md) | `local` |
+| Choose the emotion and payoff | [`eddie-ootto-going-viral`](../../skills/eddie-ootto-going-viral/SKILL.md) | `local` |
+| Define repeatable themes | [`eddie-ootto-content-pillar-builder`](../../skills/eddie-ootto-content-pillar-builder/SKILL.md) | `local` |
 
 ## Series and formats
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Plan recurring episodes](../../vendor/ootto/skills/series-planner/SKILL.md) | Ootto | Organic | `eddie-ootto-series-planner` |
-| [Reuse a post in new formats](../../vendor/ootto/skills/content-repurposer/SKILL.md) | Ootto | Organic | `eddie-ootto-content-repurposer` |
-| [Design a shareable carousel](../../vendor/ootto/skills/viral-carousel/SKILL.md) | Ootto | Organic | `eddie-ootto-viral-carousel` |
-| [Sequence stories](../../vendor/ootto/skills/story-sequencer/SKILL.md) | Ootto | Organic | `eddie-ootto-story-sequencer` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Plan recurring episodes | [`eddie-ootto-series-planner`](../../skills/eddie-ootto-series-planner/SKILL.md) | `local` |
+| Reuse a post in new formats | [`eddie-ootto-content-repurposer`](../../skills/eddie-ootto-content-repurposer/SKILL.md) | `local` |
+| Design a shareable carousel | [`eddie-ootto-viral-carousel`](../../skills/eddie-ootto-viral-carousel/SKILL.md) | `local` |
+| Sequence stories | [`eddie-ootto-story-sequencer`](../../skills/eddie-ootto-story-sequencer/SKILL.md) | `local` |
 
 ## Handoff
 
-For a single game opening start with Ootto. For five alternatives try [Creative Claw ad copy](../03-planning/README.md). See [your votes](../../docs/audit.md).
-
-Use the exact ID to select a guide. Plugin entries require a connected installation. For a recommendation, describe the task to the [router](../../skills/eddie-router/SKILL.md).
+Try [one game opening](../../skills/eddie-ootto-viral-hook-writer/SKILL.md) or [five alternatives](../../skills/eddie-claw-ad-copy/SKILL.md). Take the selected idea into [planning](../03-planning/README.md).

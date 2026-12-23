@@ -8,8 +8,8 @@ The [snapshot](../preferences.json) stores the decision, margin and alternatives
 
 | Deliverable | Preferred source | Evidence | Limits |
 | --- | --- | --- | --- |
-| Five opening options | Creative Claw ad copy | LAB-001, LAB-29ce3b67, LAB-R03 | Same product brief, including one hybrid opponent. Sales emphasis comes from the first review. |
-| One guessing-game opening | Ootto viral hook writer | TEN-02 | Slight preference. LAB-001 also rated Ootto higher on attention. |
+| Five opening titles | Creative Claw ad copy | LAB-001, LAB-29ce3b67, LAB-R03 | Same product brief, including one hybrid opponent. Sales emphasis comes from the first review. |
+| One guessing-game hook | Ootto viral hook writer | TEN-02 | Slight preference. LAB-001 also rated Ootto higher on attention. |
 | Cover concept and headline | Ootto cover brief | LAB-PLAY-01, TEN-01 | Use Creative Claw for the finished image. |
 | Readable dialogue on mute | Creative Claw captions | LAB-PLAY-02, TEN-03 | Use Ootto for new editorial cues. |
 | Carousel design | Creative Claw static ads | TEN-04 | Use Ootto for outlines. No paid distribution implied. |
@@ -22,24 +22,20 @@ The [snapshot](../preferences.json) stores the decision, margin and alternatives
 
 For other overlaps, choose by deliverable and available inputs. Match editorial calendars to Ootto, production calendars to Claw, existing footage to Claw editing and supplied historical performance to Ootto. No vote supports a universal system ranking. Labels in the CLI show whether a preference, task fit or override was used. The matcher uses English phrases and can miss paraphrases. Split complex requests into stages and check the selected skill before proceeding.
 
-## Dependency audit
 
-[Per-skill manifest](../dependencies.json) · [Source boundaries](sources.md) · [Checks](../src/check.rs)
+## Applying these results
 
-- All 92 local guides and their bundled files match the original checksums. All 55 Ootto entries resolve, including 171 related-skill links. These are optional handoffs, not a chain to execute. The upstream competitor teardown splits the agent-reach link across lines. Use [this target](../vendor/ootto/skills/agent-reach/SKILL.md).
-- All 46 connected Creative Claw entries and their actual companion documents were readable. The feedback guide's example workflow-basics filename is illustrative. All 92 distinct referenced tool names were available. The 38 named workflows including conditional singing voice and 204 unique guide paths were checked through read-only retrieval. Tool discovery proves availability of instructions, not authorization or successful rendering.
-- Eight connected skills use worksheets. For ad copy, client production, content calendar, content review and post copy, the service returns a directory instead of a named workflow. Use the plugin worksheet directly. For Meta analysis, weekly optimization and test planning, an additional named workflow exists. Video Box needs its hosted editor. The connected and public guides can differ.
-- External CLIs such as FFmpeg, FFprobe, Node, Agent Reach, yt-dlp or a local Remotion package are host-dependent and not bundled. Supply sources, screenshots, transcripts or exports for manual analysis. The full content factory additionally needs the selected vault, retrieval provider, renderer, Instagram connection, schedule and action approvals. No external account, schedule, auto-response monitor, paid model, production render or publication is activated or tested by Eddie.
-- The upstream hook helper can select a long post ID when it cannot find opening text. The Rust [hooks adapter](../src/hooks.rs) requires explicit columns, rejects suspect text and missing metrics, and prints JSON without writing a sidecar file. Inspect source lines, reporting windows and metric direction. It sorts numeric values high to low.
+These December 2026 reviews compared the original workflows. Eddie maps them to native guides for similar deliverables. None of the rewritten guides has a measured performance advantage. The decision table records the initial comparison, while [current votes](../preferences.json) determine live preferences.
 
-## Reproduce and maintain
+An editorial calendar covers topics and cadence. A production calendar tracks assets, reviews and delivery dates. Use a carousel outline for words, design for layouts and the viral carousel guide for adapting a reference. A rendered-file check needs playback, while a draft review uses the brief. For more examples see the [routing fixtures](../evals/README.md).
+
+## Reproduce
 
 ```sh
 cargo run -q -- check
 cargo run -q -- route "write five opening titles" --deps
-cargo run -q -- route "write a game hook then storyboard the cut"
 cargo run -q -- route "write a TikTok caption" --local
-cargo run -q -- hooks /path/to/export.csv --text "Opening line" --metric "Views"
+cargo run -q -- hooks ../hooks.csv --text Opening --metric Views
 ```
 
-The tests are deterministic regression cases written with knowledge of the reviews. They check routing, files and evidence without running historical prompts through production tools. For new reviews, join the evaluation log by ID, verify the actual deliverable, exclude unvoted or ambiguous rows, and update `preferences.json` and the expected fixtures together. No automatic tracker sync runs. Recheck connected dependencies whenever versions change.
+Use a private UTF-8 CSV up to 32 MiB with distinct headers. The [Rust adapter](../src/hooks.rs) ranks nonnegative numeric metrics high to low, including grouped thousands and K or M suffixes. Supply a metric where higher is better. Verify the opening text and denominator. Output includes verbatim text on standard output, so keep it out of shared logs.

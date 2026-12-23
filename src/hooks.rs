@@ -2,6 +2,7 @@ use regex::Regex;
 use serde::Serialize;
 use std::collections::BTreeSet;
 use std::io::Read;
+use std::sync::LazyLock;
 
 const PATTERNS: &[(&str, &str)] = &[
     (
@@ -21,7 +22,10 @@ const PATTERNS: &[(&str, &str)] = &[
         r"\b(?:nobody|no one|99%|most people)\b.*\b(?:knows?|talks?|realiz)|\bsecret\b|\bhidden\b|\bnever\s+told\b",
     ),
     ("listicle", r"^\d+\s+\w+|\b(?:these|top)\s+\d+\b"),
-    ("how-to", r"^\bhow\s+(?:to|i)\b|\bthis is how\b|\bhere'?s how\b"),
+    (
+        "how-to",
+        r"^\bhow\s+(?:to|i)\b|\bthis is how\b|\bhere'?s how\b",
+    ),
     (
         "warning-fear",
         r"\b(?:don'?t|never|stop|avoid|warning|mistake|killing|ruining|before you)\b",
@@ -30,20 +34,65 @@ const PATTERNS: &[(&str, &str)] = &[
         "newsjack",
         r"\bjust\s+(?:shipped|dropped|launched|released|announced)\b|\bnew\b.*\b(?:update|feature|model)\b",
     ),
-    ("comparison", r"\bvs\.?\b|\bversus\b|\binstead of\b|\bbetter than\b"),
+    (
+        "comparison",
+        r"\bvs\.?\b|\bversus\b|\binstead of\b|\bbetter than\b",
+    ),
     (
         "question",
         r"^\b(?:what|why|how|who|when|can|do|did|is|are|should)\b.*\?",
     ),
-    ("curiosity-tease", r"\bthis\s+(?:one|is)\b|\bwatch\s+this\b|\bwait\b|\buntil\b"),
+    (
+        "curiosity-tease",
+        r"\bthis\s+(?:one|is)\b|\bwatch\s+this\b|\bwait\b|\buntil\b",
+    ),
 ];
 
 const POWER_WORDS: &[&str] = &[
-    "free", "secret", "hidden", "proven", "instantly", "instant", "actually", "literally",
-    "nobody", "everyone", "crazy", "insane", "illegal", "hack", "ultimate", "brutal", "exact",
-    "stop", "never", "always", "worst", "best", "broken", "dead", "killing", "ruining", "genius",
-    "stupid", "obsessed", "addictive", "unfair", "weird", "dirty", "banned", "forbidden",
-    "shocking", "wild", "real", "truth", "lie", "mistake", "fastest", "easiest", "only",
+    "free",
+    "secret",
+    "hidden",
+    "proven",
+    "instantly",
+    "instant",
+    "actually",
+    "literally",
+    "nobody",
+    "everyone",
+    "crazy",
+    "insane",
+    "illegal",
+    "hack",
+    "ultimate",
+    "brutal",
+    "exact",
+    "stop",
+    "never",
+    "always",
+    "worst",
+    "best",
+    "broken",
+    "dead",
+    "killing",
+    "ruining",
+    "genius",
+    "stupid",
+    "obsessed",
+    "addictive",
+    "unfair",
+    "weird",
+    "dirty",
+    "banned",
+    "forbidden",
+    "shocking",
+    "wild",
+    "real",
+    "truth",
+    "lie",
+    "mistake",
+    "fastest",
+    "easiest",
+    "only",
 ];
 
 #[derive(Debug, Clone, Serialize)]
@@ -54,30 +103,32 @@ pub struct HookRow {
     pub power_words: Vec<String>,
 }
 
-pub fn to_num(raw: &str) -> f64 {
-    let cleaned: String = raw
-        .chars()
-        .filter(|c| c.is_ascii_digit() || matches!(c, '.' | 'k' | 'K' | 'm' | 'M'))
-        .collect();
-    if cleaned.is_empty() {
-        return 0.0;
+fn to_num(raw: &str) -> Option<f64> {
+    static SCORE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?[kKmM]?$").unwrap()
+    });
+    if !SCORE.is_match(raw) {
+        return None;
     }
-    let mult = match cleaned.chars().last() {
-        Some('m' | 'M') => 1_000_000.0,
-        Some('k' | 'K') => 1_000.0,
-        _ => 1.0,
+    let (s, mult) = match raw.as_bytes().last() {
+        Some(b'm' | b'M') => (&raw[..raw.len() - 1], 1_000_000.0),
+        Some(b'k' | b'K') => (&raw[..raw.len() - 1], 1_000.0),
+        _ => (raw, 1.0),
     };
-    let num_part: String = cleaned
-        .chars()
-        .filter(|c| !matches!(c, 'k' | 'K' | 'm' | 'M'))
-        .collect();
-    num_part.parse::<f64>().unwrap_or(0.0) * mult
+    let value = s.replace(',', "").parse::<f64>().ok()? * mult;
+    value.is_finite().then_some(value)
 }
 
 pub fn pattern_of(hook: &str) -> &'static str {
     let lower = hook.to_lowercase();
-    for (name, rx) in PATTERNS {
-        if Regex::new(rx).unwrap().is_match(&lower) {
+    static CLASSIFIERS: LazyLock<Vec<(&str, Regex)>> = LazyLock::new(|| {
+        PATTERNS
+            .iter()
+            .map(|(name, rx)| (*name, Regex::new(rx).unwrap()))
+            .collect()
+    });
+    for (name, rx) in CLASSIFIERS.iter() {
+        if rx.is_match(&lower) {
             return name;
         }
     }
@@ -85,10 +136,10 @@ pub fn pattern_of(hook: &str) -> &'static str {
 }
 
 pub fn power_words(hook: &str) -> Vec<String> {
-    let re = Regex::new(r"[a-z']+").unwrap();
+    static WORDS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[a-z']+").unwrap());
     let lower = hook.to_lowercase();
     let mut set = BTreeSet::new();
-    for m in re.find_iter(&lower) {
+    for m in WORDS.find_iter(&lower) {
         if POWER_WORDS.contains(&m.as_str()) {
             set.insert(m.as_str().to_string());
         }
@@ -96,7 +147,11 @@ pub fn power_words(hook: &str) -> Vec<String> {
     set.into_iter().collect()
 }
 
-pub fn analyze<R: Read>(reader: R, text_col: &str, metric_col: &str) -> Result<Vec<HookRow>, String> {
+pub fn analyze<R: Read>(
+    reader: R,
+    text_col: &str,
+    metric_col: &str,
+) -> Result<Vec<HookRow>, String> {
     let mut rdr = csv::ReaderBuilder::new().from_reader(reader);
     let headers = rdr
         .headers()
@@ -116,7 +171,12 @@ pub fn analyze<R: Read>(reader: R, text_col: &str, metric_col: &str) -> Result<V
         .map(|(i, _)| i)
         .collect();
 
-    if text_col == metric_col || text_matches.len() != 1 || metric_matches.len() != 1 {
+    if text_col.trim().is_empty()
+        || metric_col.trim().is_empty()
+        || text_col == metric_col
+        || text_matches.len() != 1
+        || metric_matches.len() != 1
+    {
         return Err("Choose distinct, unique text and metric columns".to_string());
     }
 
@@ -127,8 +187,8 @@ pub fn analyze<R: Read>(reader: R, text_col: &str, metric_col: &str) -> Result<V
 
     let text_idx = text_matches[0];
     let metric_idx = metric_matches[0];
-    let bad_hook_re = Regex::new(r"(?i)^(?:https?://|\S{14,})$").unwrap();
-    let score_re = Regex::new(r"^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?[kKmM]?$").unwrap();
+    let bad_hook_re =
+        Regex::new(r"(?i)https?://|www\.|^[a-z0-9_-]*[0-9]{10,}[a-z0-9_-]*$").unwrap();
 
     let mut out = Vec::new();
     for (idx, record) in rdr.records().enumerate() {
@@ -140,13 +200,12 @@ pub fn analyze<R: Read>(reader: R, text_col: &str, metric_col: &str) -> Result<V
         if !hook.chars().any(char::is_alphabetic) || bad_hook_re.is_match(hook) {
             return Err(format!("Check opening text at row {row_num}"));
         }
-        if !score_re.is_match(score) {
-            return Err(format!("Expected a numeric metric at row {row_num}"));
-        }
+        let value = to_num(score)
+            .ok_or_else(|| format!("Expected a finite numeric metric at row {row_num}"))?;
 
         out.push(HookRow {
             hook: hook.to_string(),
-            value: to_num(score),
+            value,
             pattern: pattern_of(hook).to_string(),
             power_words: power_words(hook),
         });
@@ -158,4 +217,56 @@ pub fn analyze<R: Read>(reader: R, text_col: &str, metric_col: &str) -> Result<V
 
     out.sort_by(|a, b| b.value.total_cmp(&a.value));
     Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ranks_export_with_bom_thousands_and_stable_ties() {
+        let rows = analyze(
+            "\u{feff}Line,Views\nTea?,0\nWhich wins?,1.2K\nOther?,\"1,200\"\nFinal?,3.1M"
+                .as_bytes(),
+            "Line",
+            "Views",
+        )
+        .unwrap();
+        assert_eq!(
+            rows.iter().map(|r| r.hook.as_str()).collect::<Vec<_>>(),
+            ["Final?", "Which wins?", "Other?", "Tea?"]
+        );
+        assert_eq!(rows[0].value, 3100000.0);
+        assert_eq!(rows[1].value, 1200.0);
+        assert_eq!(to_num("64.8k"), Some(64800.0));
+    }
+
+    #[test]
+    fn rejects_invalid_rows_and_headers() {
+        assert!(analyze("Line,Views\nUnbelievable!!!,1".as_bytes(), "Line", "Views").is_ok());
+        assert!(
+            analyze(
+                "Line,Views\npost_123456789012,1".as_bytes(),
+                "Line",
+                "Views"
+            )
+            .is_err()
+        );
+        for csv in [
+            "Line,Views\n",
+            "Line,Line,Views\nTea?,Coffee?,1",
+            "Line,Views\nhttps://a.b,1",
+            "Line,Views\n12345678901234567,40",
+            "Line,Views\nTea?,",
+            "Line,Views\nTea?,unknown",
+            "Line,Views\nTea?,٣",
+            "Line,Views\nTea?,\"1,20\"",
+            "Line,Views\nTea?,1,2",
+            "Line,Views\nTea?,NaN",
+        ] {
+            assert!(analyze(csv.as_bytes(), "Line", "Views").is_err(), "{csv}");
+        }
+        assert!(analyze("Post ID,Views\nexample,1".as_bytes(), "Post ID", "Views").is_err());
+        assert!(to_num(&"9".repeat(400)).is_none());
+    }
 }

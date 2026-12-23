@@ -1,42 +1,48 @@
-[Eddie](../../README.md) / [All sections](../README.md)
+[Eddie](../../README.md) / [Workflow](../README.md)
 
 # Publishing and community
 
-**How do I package the post and engage viewers?**
+**What goes with the finished post?**
 
-Prepare the post copy, distribution plan and replies. Keep these as drafts until posting or outreach is authorized.
+Prepare delivery files, post copy and replies. Keep drafts private until the user authorizes distribution or outreach.
+
+Every skill starts locally. [Check tools and optional connections](../../docs/compatibility.md).
 
 ## Post copy and packaging
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| Write the social post · plugin | Creative Claw | Organic | `eddie-claw-post-copy` |
-| [Draft post captions and tags](../../vendor/ootto/skills/caption-and-hashtags/SKILL.md) | Ootto | Organic | `eddie-ootto-caption-and-hashtags` |
-| [Improve a profile bio](../../vendor/ootto/skills/bio-profile-optimizer/SKILL.md) | Ootto | Organic | `eddie-ootto-bio-profile-optimizer` |
-| [Draft a LinkedIn perspective](../../vendor/ootto/skills/linkedin-thought-leadership/SKILL.md) | Ootto | Specialized | `eddie-ootto-linkedin-thought-leadership` |
-| [Plan a thread on X](../../vendor/ootto/skills/x-thread-strategy/SKILL.md) | Ootto | Specialized | `eddie-ootto-x-thread-strategy` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Write the social post | [`eddie-claw-post-copy`](../../skills/eddie-claw-post-copy/SKILL.md) | `local` |
+| Draft post captions and tags | [`eddie-ootto-caption-and-hashtags`](../../skills/eddie-ootto-caption-and-hashtags/SKILL.md) | `local` |
+| Improve a profile bio | [`eddie-ootto-bio-profile-optimizer`](../../skills/eddie-ootto-bio-profile-optimizer/SKILL.md) | `local` |
+| Draft a LinkedIn perspective | [`eddie-ootto-linkedin-thought-leadership`](../../skills/eddie-ootto-linkedin-thought-leadership/SKILL.md) | `local` |
+| Plan a thread on X | [`eddie-ootto-x-thread-strategy`](../../skills/eddie-ootto-x-thread-strategy/SKILL.md) | `local` |
 
 ## Distribution and timing
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Choose a posting time](../../vendor/ootto/skills/best-time-scheduler/SKILL.md) | Ootto | Organic | `eddie-ootto-best-time-scheduler` |
-| [Plan channel distribution](../../vendor/ootto/skills/cross-platform-distribution/SKILL.md) | Ootto | Organic | `eddie-ootto-cross-platform-distribution` |
-| [Plan attribution links](../../vendor/ootto/skills/utm-campaign-plan/SKILL.md) | Ootto | Shared creative | `eddie-ootto-utm-campaign-plan` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Choose a posting time | [`eddie-ootto-best-time-scheduler`](../../skills/eddie-ootto-best-time-scheduler/SKILL.md) | `local` |
+| Plan channel distribution | [`eddie-ootto-cross-platform-distribution`](../../skills/eddie-ootto-cross-platform-distribution/SKILL.md) | `local` |
+| Plan attribution links | [`eddie-ootto-utm-campaign-plan`](../../skills/eddie-ootto-utm-campaign-plan/SKILL.md) | `local` |
 
 ## Community and partnerships
 
-| Task | System | Primary use | Eddie ID |
-| --- | --- | --- | --- |
-| [Draft comment replies](../../vendor/ootto/skills/comment-responder/SKILL.md) | Ootto | Organic | `eddie-ootto-comment-responder` |
-| [Plan community engagement](../../vendor/ootto/skills/community-engagement-plan/SKILL.md) | Ootto | Organic | `eddie-ootto-community-engagement-plan` |
-| [Draft direct messages](../../vendor/ootto/skills/dm-script-writer/SKILL.md) | Ootto | Specialized | `eddie-ootto-dm-script-writer` |
-| [Draft a collaboration pitch](../../vendor/ootto/skills/collab-outreach/SKILL.md) | Ootto | Specialized | `eddie-ootto-collab-outreach` |
-| [Draft a creator pitch](../../vendor/ootto/skills/creator-outreach/SKILL.md) | Ootto | Specialized | `eddie-ootto-creator-outreach` |
-| [Plan influencer partnerships](../../vendor/ootto/skills/influencer-partnerships/SKILL.md) | Ootto | Specialized | `eddie-ootto-influencer-partnerships` |
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Draft comment replies | [`eddie-ootto-comment-responder`](../../skills/eddie-ootto-comment-responder/SKILL.md) | `local` |
+| Plan community engagement | [`eddie-ootto-community-engagement-plan`](../../skills/eddie-ootto-community-engagement-plan/SKILL.md) | `local` |
+| Draft direct messages | [`eddie-ootto-dm-script-writer`](../../skills/eddie-ootto-dm-script-writer/SKILL.md) | `local` |
+| Draft a collaboration pitch | [`eddie-ootto-collab-outreach`](../../skills/eddie-ootto-collab-outreach/SKILL.md) | `local` |
+| Draft a creator pitch | [`eddie-ootto-creator-outreach`](../../skills/eddie-ootto-creator-outreach/SKILL.md) | `local` |
+| Plan influencer partnerships | [`eddie-ootto-influencer-partnerships`](../../skills/eddie-ootto-influencer-partnerships/SKILL.md) | `local` |
+
+## Local video
+
+| Deliverable | Eddie skill | Mode |
+| --- | --- | --- |
+| Package vertical exports | [`eddie-platform-export`](../../skills/eddie-platform-export/SKILL.md) | `local` |
 
 ## Handoff
 
-For a pinned comment use the [CTA writer](../../vendor/ootto/skills/cta-writer/SKILL.md). Send recurring questions back to [Research](../01-research/README.md).
-
-Use the exact ID to select a guide. Plugin entries require a connected installation. For a recommendation, describe the task to the [router](../../skills/eddie-router/SKILL.md).
+Recheck final exports in [review](../06-review/README.md). Send recurring questions to [research](../01-research/README.md) and posted results to [performance](../08-performance/README.md).

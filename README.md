@@ -1,82 +1,68 @@
 # Eddie
 
-**A content and video editing skill router for finding the next idea, making the cut and learning from the result.**
+**Video editing and content skills for AI agents.** Turn viewer questions into a shoot plan, cut footage with FFmpeg, then check what viewers will see and hear on a phone.
 
-[Start here](#quick-start) · [Ootto](docs/ootto.md) · [Creative Claw](docs/creative-claw.md) · [Workflows](docs/workflows.md) · [Router](skills/eddie-router/SKILL.md) · [Sources](docs/sources.md)
+[Find a skill](#find-a-skill-by-task) · [Quick start](#quick-start) · [Example workflows](docs/workflows.md) · [Compatibility](docs/compatibility.md) · [Contribute](CONTRIBUTING.md)
 
 ## Find a skill by task
 
-Start at the section that matches what you need today. Each skill has one home. The [system comparison](#choose-a-system) keeps organic, paid and shared use visible across the workflow.
+Choose a [workflow stage](workflow/README.md) to see every deliverable, or open a skill directly. The [Eddie router](skills/eddie-router/SKILL.md) can also assemble a sequence from a brief.
 
 <!-- workflow:start -->
-| Section | Start here when you’re asking… | Skills |
-| --- | --- | ---: |
-| [01 · Research](workflow/01-research/README.md) | What are viewers asking for? | 11 |
-| [02 · Ideation](workflow/02-ideation/README.md) | What is the idea and why would someone watch? | 7 |
-| [03 · Scripting and planning](workflow/03-planning/README.md) | What do I say, shoot and prepare? | 14 |
-| [04 · Production](workflow/04-production/README.md) | What assets do I need to create? | 19 |
-| [05 · Editing](workflow/05-editing/README.md) | How do I turn existing footage into a finished cut? | 13 |
-| [06 · Review](workflow/06-review/README.md) | Is the draft ready to post? | 5 |
-| [07 · Publishing and community](workflow/07-publishing/README.md) | How do I package the post and engage viewers? | 14 |
-| [08 · Performance and testing](workflow/08-performance/README.md) | What worked and what should I test next? | 10 |
-| [Operations](workflow/09-operations/README.md) | How do I set up and maintain the system? | 8 |
+**104 task skills** · `local` uses supplied inputs · `optional-mcp` also supports a connector
+
+| Stage | Try this first | Eddie skill | Mode |
+| --- | --- | --- | --- |
+| [01 · Research](workflow/01-research/README.md) (11) | Turn comments into ideas | [`eddie-ootto-comment-mining`](skills/eddie-ootto-comment-mining/SKILL.md) | `local` |
+| [02 · Ideation](workflow/02-ideation/README.md) (7) | Write new hooks | [`eddie-ootto-viral-hook-writer`](skills/eddie-ootto-viral-hook-writer/SKILL.md) | `local` |
+| [03 · Scripting and planning](workflow/03-planning/README.md) (14) | Plan scenes and shots | [`eddie-claw-plan-video`](skills/eddie-claw-plan-video/SKILL.md) | `optional-mcp` |
+| [04 · Production](workflow/04-production/README.md) (19) | Stage product stills | [`eddie-claw-product-photoshoot`](skills/eddie-claw-product-photoshoot/SKILL.md) | `optional-mcp` |
+| [05 · Editing](workflow/05-editing/README.md) (14) | Cut a local timeline | [`eddie-ffmpeg-timeline`](skills/eddie-ffmpeg-timeline/SKILL.md) | `local` |
+| [06 · Review](workflow/06-review/README.md) (6) | Check a rendered video | [`eddie-rendered-video-qc`](skills/eddie-rendered-video-qc/SKILL.md) | `local` |
+| [07 · Publishing and community](workflow/07-publishing/README.md) (15) | Package vertical exports | [`eddie-platform-export`](skills/eddie-platform-export/SKILL.md) | `local` |
+| [08 · Performance and testing](workflow/08-performance/README.md) (10) | Analyze past opening lines | [`eddie-ootto-hook-mining`](skills/eddie-ootto-hook-mining/SKILL.md) | `local` |
+| [09 · Operations](workflow/09-operations/README.md) (8) | Define brand assets | [`eddie-claw-brand-kit`](skills/eddie-claw-brand-kit/SKILL.md) | `optional-mcp` |
 <!-- workflow:end -->
-
-**Working on your next cut?** Start with [Editing](workflow/05-editing/README.md) for the timeline and captions. Use [Review](workflow/06-review/README.md) to check the exported video. After posting, use [Performance and testing](workflow/08-performance/README.md) to decide which opening to try next.
-
-## Benchmark Lab picks
-
-[See all 15 decisions](docs/audit.md) · [Dependency checks](dependencies.json) · [Preference data](preferences.json)
-
-For short-form taste-test or product-demo clips, use **Creative Claw** for a set of five openings and **Ootto** for a single guessing-game line. For a storyboard, try Ootto’s opening with Creative Claw’s close. The combined cut still needs a test.
-
-```sh
-cargo run -q -- route "mine comments then write a game hook then storyboard the cut"
-cargo run -q -- route "write a TikTok caption" --deps
-```
-
-The router reads a reviewed snapshot dated December 23, 2026. It shows experiment IDs for measured preferences and marks unscored tasks. Use `--local` to restrict instruction sources or an exact Eddie ID to override a preference. Connected services may still be needed.
-
-## Choose a system
-
-| System | Organic | Paid ads | Shared creative | Specialized | Total |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [Ootto](docs/ootto.md) | [31](docs/ootto.md#organic) | [1](docs/ootto.md#paid-ads) | [15](docs/ootto.md#shared-creative) | [8](docs/ootto.md#specialized) | **55** |
-| [Creative Claw](docs/creative-claw.md) | [4](docs/creative-claw.md#organic) | [8](docs/creative-claw.md#paid-ads) | [15](docs/creative-claw.md#shared-creative) | [19](docs/creative-claw.md#specialized) | **46** |
-
-Each entry has one primary use. Shared creative covers work that travels between organic and paid, including scripts, briefings, production and measurement. Specialized covers workflows such as dubbing, 3D, outreach and tool setup. Counts describe the catalog. They do not measure quality or sales lift.
 
 ## Quick start
 
-Open the repository in your agent and ask **“Use Eddie to mine my comments for three new video ideas, then give me a shot plan for the strongest one.”** Supply anonymized comments separately. Agents can follow [AGENTS.md](AGENTS.md) or open the [router](skills/eddie-router/SKILL.md) directly.
+Open the repository in Claude Code, Codex or Antigravity and give the agent a file to start from.
 
-The CLI is built in Rust (`cargo`).
+> Read `skills/eddie-router/SKILL.md`. From these anonymized comments, find three recurring questions. Turn the strongest one into a 15-second storyboard. Leave the reveal until the last shot.
+
+For a deterministic lookup, use [Rust and Cargo](https://www.rust-lang.org/tools/install) from your terminal.
 
 ```sh
 git clone https://github.com/deserteaglemj/eddie.git
 cd eddie
+cargo run -q -- route "mine comments then write a game hook then storyboard the cut"
 cargo run -q -- route --browse editing
-cargo run -q -- route --browse performance --system ootto
-cargo run -q -- route "mine comments and analyze historical hooks"
-cargo run -q -- route "edit existing footage and add subtitles"
-cargo run -q -- route "meta ads" --system creative-claw --json
+cargo run -q -- route eddie-ffmpeg-timeline --deps
 cargo run -q -- check
 ```
 
-Lookup matches task rules, phrases and exact IDs. It prints candidate instructions without running them. Use one request per stage for complex briefs. An empty match exits with status 1. For a precise choice, use the ID in either index.
+`route` prints instructions to open. It leaves files, accounts and budgets alone. Use an exact ID to pick one guide, `--json` for structured results or `--deps` to include requirements. No match returns exit code 1. For ambiguous requests, try one deliverable at a time.
 
-## Start with a job
+## From first cut to delivery
 
-| I want to… | Start here | Next deliverable |
-| --- | --- | --- |
-| Turn questions into episodes | [Mine comments](vendor/ootto/skills/comment-mining/SKILL.md) | [Series plan](vendor/ootto/skills/series-planner/SKILL.md) |
-| Learn which openings worked | [Mine hooks](vendor/ootto/skills/hook-mining/SKILL.md) | [Two new variants](vendor/ootto/skills/ab-hook-tester/SKILL.md) |
-| Edit a short-form product clip | [Plan on-screen cues](vendor/ootto/skills/on-screen-text-writer/SKILL.md) | [Edit footage](vendor/creative-claw/skills/creativeclaw-edit-media/SKILL.md) and [caption speech](vendor/creative-claw/skills/creativeclaw-captions/SKILL.md) |
-| Decide what to film again | [Read a reel](vendor/ootto/skills/analytics-readout/SKILL.md) | [Compare posts](vendor/ootto/skills/social-analytics-report/SKILL.md) |
-| Prepare a paid test | [Paid brief](vendor/ootto/skills/paid-social-brief/SKILL.md) | [Ad variations](vendor/creative-claw/skills/creativeclaw-ad-variations/SKILL.md) and [paid review](docs/creative-claw.md#paid-ads) |
+```mermaid
+flowchart LR
+    A[Footage] --> B[Timeline] --> C[Review]
+    C -->|Fix a cut| B
+    C -->|Approved| D[Export]
+    D --> E[Final playback]
+    E -->|Issue found| B
+```
 
-## What ships
+1. **Build the cut.** Bring a timecoded plan and approved footage to the [FFmpeg timeline](skills/eddie-ffmpeg-timeline/SKILL.md). Add [dialogue captions](skills/eddie-claw-captions/SKILL.md) and [editorial cues](skills/eddie-ootto-on-screen-text-writer/SKILL.md) separately.
+2. **Check the file.** Watch the [rendered video](skills/eddie-rendered-video-qc/SKILL.md) with sound and muted. Fix issues before [packaging for TikTok, Reels or Shorts](skills/eddie-platform-export/SKILL.md). Recheck every delivery file.
+3. **Learn from the post.** After publication, compare [retention](skills/eddie-ootto-analytics-readout/SKILL.md) with the intended payoff. Use [one controlled test](skills/eddie-claw-creative-test-planner/SKILL.md) for the next cut. [Routing preferences](docs/audit.md) describe creative taste. Measure actual outcomes separately.
 
-**101 routes** · 92 local skill guides · 9 plugin references · 1 Eddie router · Rust CLI
+## Project guide
 
-[Catalog](catalog.json) holds the aliases and targets. The original names and instructions stay intact. Connected tools, paid credits, hosted editors and live account access are separate. See [sources and limits](docs/sources.md) before producing media.
+| Explore | Read |
+| --- | --- |
+| How Eddie works | [Project brief](PROJECT-BRIEF.md) · [Glossary](GLOSSARY.md) · [Architecture decisions](docs/adr/README.md) |
+| Browse by source | [Ootto](docs/ootto.md) · [Creative Claw](docs/creative-claw.md) · [Catalog](catalog.json) |
+| Maintain the collection | [Agent instructions](AGENTS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) |
+| Reuse and attribution | [License](LICENSE) · [Sources and changes](docs/sources.md) |
