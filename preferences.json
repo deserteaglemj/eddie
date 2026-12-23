@@ -1,0 +1,107 @@
+[
+  {
+    "case": "LAB-001",
+    "task": "hook-set",
+    "winner": "creativeclaw-ad-copy",
+    "other": "viral-hook-writer",
+    "margin": "slightly"
+  },
+  {
+    "case": "LAB-29ce3b67",
+    "task": "hook-set",
+    "winner": "creativeclaw-ad-copy",
+    "other": "creativeclaw-ad-copy + viral-hook-writer",
+    "margin": "significantly"
+  },
+  {
+    "case": "LAB-R03",
+    "task": "hook-set",
+    "winner": "creativeclaw-ad-copy",
+    "other": "virality",
+    "margin": "significantly"
+  },
+  {
+    "case": "LAB-PLAY-01",
+    "task": "cover",
+    "winner": "cover-thumbnail-brief",
+    "other": "creativeclaw-thumbnail",
+    "margin": "significantly"
+  },
+  {
+    "case": "LAB-PLAY-02",
+    "task": "captions",
+    "winner": "creativeclaw-captions",
+    "other": "on-screen-text-writer",
+    "margin": "slightly"
+  },
+  {
+    "case": "TEN-01",
+    "task": "cover",
+    "winner": "cover-thumbnail-brief",
+    "other": "creativeclaw-thumbnail",
+    "margin": "slightly"
+  },
+  {
+    "case": "TEN-02",
+    "task": "game",
+    "winner": "viral-hook-writer",
+    "other": "creativeclaw-ad-copy",
+    "margin": "slightly"
+  },
+  {
+    "case": "TEN-03",
+    "task": "captions",
+    "winner": "creativeclaw-captions",
+    "other": "on-screen-text-writer",
+    "margin": "slightly"
+  },
+  {
+    "case": "TEN-04",
+    "task": "carousel",
+    "winner": "creativeclaw-static-ads",
+    "other": "carousel-builder",
+    "margin": "significantly"
+  },
+  {
+    "case": "TEN-05",
+    "task": "story",
+    "winner": "story-sequencer",
+    "other": "creativeclaw-plan-video",
+    "margin": "slightly"
+  },
+  {
+    "case": "TEN-06",
+    "task": "post",
+    "winner": "creativeclaw-post-copy",
+    "other": "caption-and-hashtags",
+    "margin": "significantly"
+  },
+  {
+    "case": "TEN-07",
+    "task": "pinned",
+    "winner": "cta-writer",
+    "other": "creativeclaw-ad-copy",
+    "margin": "significantly"
+  },
+  {
+    "case": "TEN-08",
+    "task": "storyboard",
+    "winner": "creativeclaw-plan-video",
+    "other": "reel-scripter",
+    "margin": "slightly"
+  },
+  {
+    "case": "TEN-09",
+    "task": "script",
+    "winner": "creativeclaw-create-ugc-ad",
+    "other": "ugc-creator-brief",
+    "margin": "significantly"
+  },
+  {
+    "case": "TEN-10",
+    "task": "experiment",
+    "winner": "creativeclaw-creative-test-planner",
+    "other": "analytics-readout",
+    "margin": "significantly"
+  }
+]

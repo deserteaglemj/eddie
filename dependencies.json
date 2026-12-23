@@ -1,0 +1,2171 @@
+{
+  "creativeclaw": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "list_themes",
+      "manage_account",
+      "open_studio",
+      "search_assets",
+      "search_examples",
+      "upload_asset"
+    ]
+  },
+  "creativeclaw-ad-copy": {
+    "needs": "Connected worksheet + supplied brief or evidence",
+    "plugin_refs": [
+      "references/worksheet.md"
+    ],
+    "tools": []
+  },
+  "creativeclaw-ad-variations": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "check_job",
+      "confirm_upload",
+      "cut_and_reframe_video",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "isolate_audio",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "overlay_images",
+      "search_assets",
+      "search_voices",
+      "stitch_clips",
+      "submit_feedback",
+      "swap_video_characters",
+      "swap_video_objects",
+      "transcribe",
+      "trim_video",
+      "update_asset",
+      "update_video_workflow",
+      "upload_asset"
+    ],
+    "workflow": "ad-variations",
+    "guides": [
+      "ad-variations/guides/edit-prompt.md",
+      "ad-variations/guides/modes/edit.md",
+      "ad-variations/guides/modes/new-hook.md",
+      "ad-variations/guides/modes/new-version.md",
+      "ad-variations/guides/modes/same-footage.md"
+    ]
+  },
+  "creativeclaw-adapt-ad": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "submit_feedback",
+      "transcribe",
+      "upload_asset"
+    ],
+    "workflow": "adapt-ad",
+    "guides": [
+      "adapt-ad/guides/beat-breakdown.md",
+      "adapt-ad/guides/map-to-ugc-ad.md"
+    ]
+  },
+  "creativeclaw-brand-kit": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "list_themes",
+      "load_image",
+      "open_studio",
+      "search_images",
+      "show_media",
+      "submit_feedback",
+      "update_theme",
+      "upload_asset"
+    ],
+    "workflow": "brand-kit",
+    "guides": [
+      "brand-kit/guides/what-to-collect.md"
+    ]
+  },
+  "creativeclaw-budget-projects": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "assign_to_budget_project",
+      "check_job",
+      "confirm_upload",
+      "create_budget_project",
+      "create_film_project",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_budget_projects",
+      "list_characters",
+      "list_models",
+      "open_studio",
+      "run_video_box_agent",
+      "search_assets",
+      "show_budget_project",
+      "submit_feedback",
+      "swap_video_characters",
+      "swap_video_objects",
+      "update_budget_project",
+      "update_film_project",
+      "upload_asset"
+    ],
+    "workflow": "budget-projects"
+  },
+  "creativeclaw-build-film": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "assemble_film",
+      "check_job",
+      "confirm_upload",
+      "create_film_project",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_sound_effect",
+      "generate_speech",
+      "generate_video",
+      "get_film_project",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "inspect_film",
+      "lip_sync_video",
+      "list_characters",
+      "list_film_projects",
+      "list_models",
+      "load_image",
+      "merge_media",
+      "open_studio",
+      "render_film_shots",
+      "render_html_video",
+      "search_images",
+      "search_voices",
+      "show_film",
+      "submit_feedback",
+      "transcribe",
+      "update_asset",
+      "update_character",
+      "update_film_project",
+      "upload_asset"
+    ],
+    "workflow": "film",
+    "guides": [
+      "film/guides/cast-and-sets.md",
+      "film/guides/film-project.md",
+      "film/guides/music-video.md",
+      "film/guides/plan.md",
+      "film/guides/sound.md",
+      "film/guides/storyboard-board.md",
+      "film/guides/voices-and-lines.md"
+    ]
+  },
+  "creativeclaw-captions": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_subtitles",
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "isolate_audio",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "run_video_box_agent",
+      "submit_feedback",
+      "transcribe",
+      "upload_asset"
+    ],
+    "workflow": "captions",
+    "guides": [
+      "captions/guides/designed-captions.md"
+    ]
+  },
+  "creativeclaw-client-production": {
+    "needs": "Connected worksheet + supplied brief or evidence",
+    "plugin_refs": [
+      "references/worksheet.md"
+    ],
+    "tools": []
+  },
+  "creativeclaw-clone-voice": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "clone_voice",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "open_studio",
+      "submit_feedback",
+      "upload_asset"
+    ],
+    "workflow": "voice-clone",
+    "guides": [
+      "voice-clone/guides/cloning.md",
+      "voice-clone/guides/recording-and-upload.md",
+      "voice-clone/guides/test-and-reuse.md"
+    ],
+    "if_singing": "singing-voice"
+  },
+  "creativeclaw-content-calendar": {
+    "needs": "Connected worksheet + supplied brief or evidence",
+    "plugin_refs": [
+      "references/worksheet.md"
+    ],
+    "tools": []
+  },
+  "creativeclaw-content-review": {
+    "needs": "Connected worksheet + supplied brief or evidence",
+    "plugin_refs": [
+      "references/worksheet.md"
+    ],
+    "tools": []
+  },
+  "creativeclaw-create-3d-model": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "image_to_3d",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "search_assets",
+      "submit_feedback",
+      "upload_asset"
+    ],
+    "workflow": "3d-model",
+    "guides": [
+      "3d-model/guides/rigging.md",
+      "3d-model/guides/source-images.md"
+    ]
+  },
+  "creativeclaw-create-avatar": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "clone_voice",
+      "confirm_upload",
+      "create_character",
+      "delete_character",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "search_voices",
+      "submit_feedback",
+      "update_asset",
+      "update_character",
+      "upload_asset"
+    ],
+    "workflow": "character",
+    "guides": [
+      "character/guides/identity.md",
+      "character/guides/manage.md",
+      "character/guides/reuse.md",
+      "character/guides/sheet.md",
+      "character/guides/voice.md"
+    ]
+  },
+  "creativeclaw-create-character": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "clone_voice",
+      "confirm_upload",
+      "create_character",
+      "delete_character",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "search_voices",
+      "submit_feedback",
+      "update_asset",
+      "update_character",
+      "upload_asset"
+    ],
+    "workflow": "character",
+    "guides": [
+      "character/guides/identity.md",
+      "character/guides/manage.md",
+      "character/guides/reuse.md",
+      "character/guides/sheet.md",
+      "character/guides/voice.md"
+    ]
+  },
+  "creativeclaw-create-reels": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_subtitles",
+      "check_job",
+      "confirm_upload",
+      "cut_and_reframe_video",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "submit_feedback",
+      "transcribe",
+      "update_asset",
+      "upload_asset"
+    ],
+    "workflow": "highlight-clips",
+    "guides": [
+      "highlight-clips/guides/editorial-guidance.md"
+    ]
+  },
+  "creativeclaw-create-ugc-ad": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "overlay_images",
+      "search_voices",
+      "stitch_clips",
+      "submit_feedback",
+      "transcribe",
+      "upload_asset"
+    ],
+    "workflow": "ugc-ad",
+    "guides": [
+      "ugc-ad/guides/clip-prompt.md",
+      "ugc-ad/guides/formats/app-or-website.md",
+      "ugc-ad/guides/formats/product-only.md",
+      "ugc-ad/guides/formats/review.md",
+      "ugc-ad/guides/formats/try-on.md",
+      "ugc-ad/guides/formats/tutorial.md",
+      "ugc-ad/guides/formats/unboxing.md",
+      "ugc-ad/guides/product-and-creator.md",
+      "ugc-ad/guides/script.md",
+      "ugc-ad/guides/storyboard-strip.md"
+    ]
+  },
+  "creativeclaw-creative-test-planner": {
+    "needs": "Connected worksheet + supplied brief or evidence",
+    "plugin_refs": [
+      "references/worksheet.md"
+    ],
+    "tools": [
+      "estimate_generation",
+      "get_workflow",
+      "submit_feedback"
+    ],
+    "workflow": "creative-test-planner"
+  },
+  "creativeclaw-depth-graphics": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "remove_background",
+      "run_video_box_agent",
+      "submit_feedback",
+      "transcribe",
+      "trim_video",
+      "upload_asset"
+    ],
+    "workflow": "depth-graphics",
+    "guides": [
+      "depth-graphics/guides/agent-brief.md",
+      "depth-graphics/guides/cutout-fit.md"
+    ]
+  },
+  "creativeclaw-dub-video": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_speech_pronunciations",
+      "add_subtitles",
+      "check_job",
+      "clone_voice",
+      "confirm_upload",
+      "design_voice",
+      "dub_video",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_speech",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "isolate_audio",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "merge_media",
+      "open_studio",
+      "search_voices",
+      "separate_music_stems",
+      "submit_feedback",
+      "transcribe",
+      "trim_video",
+      "update_asset",
+      "upload_asset"
+    ],
+    "workflow": "dub-video",
+    "guides": [
+      "dub-video/guides/build-the-track.md",
+      "dub-video/guides/translate-and-fit.md",
+      "dub-video/guides/voices.md"
+    ]
+  },
+  "creativeclaw-edit-media": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "assemble_film",
+      "check_job",
+      "confirm_upload",
+      "cut_and_reframe_video",
+      "delete_asset",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_sound_effect",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "increase_frame_rate",
+      "isolate_audio",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "merge_media",
+      "mix_audio",
+      "open_studio",
+      "overlay_images",
+      "remove_background",
+      "render_html_image",
+      "render_html_video",
+      "replace_music_track",
+      "scale_video",
+      "search_assets",
+      "separate_music_stems",
+      "stitch_clips",
+      "submit_feedback",
+      "swap_video_characters",
+      "swap_video_objects",
+      "transcribe",
+      "trim_video",
+      "update_asset",
+      "update_film_project",
+      "upload_asset",
+      "upscale_image",
+      "upscale_video"
+    ],
+    "workflow": "edit-video",
+    "guides": [
+      "edit-video/guides/asset-library.md",
+      "edit-video/guides/chosen-cuts.md",
+      "edit-video/guides/edit-contract.md",
+      "edit-video/guides/intros-and-outros.md",
+      "edit-video/guides/media-assembly.md",
+      "edit-video/guides/new-footage.md",
+      "edit-video/guides/sound-across-cuts.md",
+      "edit-video/guides/specialist-tools.md",
+      "edit-video/guides/stitch-and-overlay.md"
+    ]
+  },
+  "creativeclaw-faceless-video": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "assemble_film",
+      "check_job",
+      "confirm_upload",
+      "create_film_project",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_sound_effect",
+      "generate_speech",
+      "generate_video",
+      "get_film_project",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "render_film_shots",
+      "run_video_box_agent",
+      "search_voices",
+      "stitch_clips",
+      "submit_feedback",
+      "transcribe",
+      "update_film_project",
+      "upload_asset"
+    ],
+    "workflow": "faceless-video",
+    "guides": [
+      "faceless-video/guides/block-prompts.md",
+      "faceless-video/guides/narration-and-assembly.md",
+      "faceless-video/guides/script-and-blocks.md",
+      "faceless-video/guides/style-and-cast.md",
+      "faceless-video/guides/styles/editorial-mixed-media.md",
+      "faceless-video/guides/styles/flat-2d.md",
+      "faceless-video/guides/styles/hand-drawn.md",
+      "faceless-video/guides/styles/paper-diorama.md",
+      "faceless-video/guides/styles/picture-story.md",
+      "faceless-video/guides/styles/stickman.md",
+      "faceless-video/guides/styles/storybook.md",
+      "faceless-video/guides/styles/whiteboard.md",
+      "faceless-video/guides/what-if/narration.md",
+      "faceless-video/guides/what-if/question-and-facts.md",
+      "faceless-video/guides/what-if/render-and-check.md",
+      "faceless-video/guides/what-if/script.md",
+      "faceless-video/guides/what-if/visual-brief.md"
+    ]
+  },
+  "creativeclaw-generate-image": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "remove_background",
+      "search_assets",
+      "search_examples",
+      "search_images",
+      "submit_feedback",
+      "update_asset",
+      "upload_asset",
+      "upscale_image"
+    ],
+    "workflow": "image",
+    "guides": [
+      "image/guides/choose-model.md",
+      "image/guides/prompt.md",
+      "image/guides/references.md"
+    ]
+  },
+  "creativeclaw-generate-music": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "analyze_music",
+      "check_job",
+      "clone_voice",
+      "confirm_upload",
+      "describe_music",
+      "design_voice",
+      "dub_video",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_speech",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "merge_media",
+      "mix_audio",
+      "open_studio",
+      "replace_music_track",
+      "separate_music_stems",
+      "submit_feedback",
+      "transcribe",
+      "upload_asset"
+    ],
+    "workflow": "music",
+    "guides": [
+      "music/guides/beat-map.md",
+      "music/guides/edit-a-song.md",
+      "music/guides/for-picture.md",
+      "music/guides/prompting.md",
+      "music/guides/review.md",
+      "music/guides/songs-and-lyrics.md"
+    ],
+    "if_singing": "singing-voice"
+  },
+  "creativeclaw-generate-sound-effects": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_sound_effect",
+      "generate_speech",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "open_studio",
+      "submit_feedback",
+      "transcribe",
+      "upload_asset"
+    ],
+    "workflow": "sound-effects",
+    "guides": [
+      "sound-effects/guides/picture-and-loops.md",
+      "sound-effects/guides/prompt.md",
+      "sound-effects/guides/troubleshooting.md"
+    ]
+  },
+  "creativeclaw-generate-video": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "assemble_film",
+      "check_job",
+      "clone_voice",
+      "confirm_upload",
+      "create_character",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_sound_effect",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "merge_media",
+      "open_studio",
+      "overlay_images",
+      "search_assets",
+      "search_examples",
+      "search_images",
+      "search_voices",
+      "stitch_clips",
+      "submit_feedback",
+      "swap_video_characters",
+      "swap_video_objects",
+      "transcribe",
+      "trim_video",
+      "update_character",
+      "upload_asset"
+    ],
+    "workflow": "video-clip",
+    "guides": [
+      "video-clip/guides/choose-model.md",
+      "video-clip/guides/other-models.md",
+      "video-clip/guides/recipes/character-scene.md",
+      "video-clip/guides/recipes/house-tour.md",
+      "video-clip/guides/recipes/product-ad.md",
+      "video-clip/guides/recipes/replace-person.md",
+      "video-clip/guides/recipes/source-edit.md",
+      "video-clip/guides/reference-production.md",
+      "video-clip/guides/review.md",
+      "video-clip/guides/sound-and-mix.md",
+      "video-clip/guides/spoken-languages.md",
+      "video-clip/guides/talking-face-shots.md",
+      "video-clip/guides/voice-in-video.md",
+      "video-clip/guides/whose-voice.md"
+    ]
+  },
+  "creativeclaw-generate-voiceover": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_speech_pronunciations",
+      "check_job",
+      "clone_voice",
+      "confirm_upload",
+      "create_character",
+      "delete_speech_pronunciations",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "isolate_audio",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "list_speech_pronunciations",
+      "merge_media",
+      "open_studio",
+      "search_voices",
+      "submit_feedback",
+      "transcribe",
+      "update_character",
+      "upload_asset"
+    ],
+    "workflow": "voiceover",
+    "guides": [
+      "voiceover/guides/alternatives.md",
+      "voiceover/guides/choose-voice.md",
+      "voiceover/guides/dialogue-and-long-scripts.md",
+      "voiceover/guides/languages.md",
+      "voiceover/guides/phonetic-syntax.md",
+      "voiceover/guides/pronunciation.md",
+      "voiceover/guides/saved-pronunciations.md",
+      "voiceover/guides/speech-localization.md",
+      "voiceover/guides/voice-design.md"
+    ]
+  },
+  "creativeclaw-meta-ads-analyst": {
+    "needs": "Connected worksheet + supplied brief or evidence",
+    "plugin_refs": [
+      "references/worksheet.md"
+    ],
+    "tools": [
+      "get_workflow",
+      "submit_feedback"
+    ],
+    "workflow": "meta-ads-analyst"
+  },
+  "creativeclaw-motion-transfer": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "check_job",
+      "confirm_upload",
+      "cut_and_reframe_video",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "submit_feedback",
+      "swap_video_characters",
+      "swap_video_objects",
+      "transcribe",
+      "trim_video",
+      "update_asset",
+      "upload_asset"
+    ],
+    "workflow": "motion-transfer",
+    "guides": [
+      "motion-transfer/guides/appearance-image.md",
+      "motion-transfer/guides/camera-move.md"
+    ]
+  },
+  "creativeclaw-music-video": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "assemble_film",
+      "check_job",
+      "confirm_upload",
+      "create_film_project",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "get_film_project",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_film_projects",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "render_film_shots",
+      "separate_music_stems",
+      "submit_feedback",
+      "transcribe",
+      "trim_video",
+      "update_film_project",
+      "upload_asset"
+    ],
+    "workflow": "music-video",
+    "guides": [
+      "music-video/guides/check.md",
+      "music-video/guides/clips-and-sync.md",
+      "music-video/guides/keep-audio.md",
+      "music-video/guides/shot-plan.md",
+      "music-video/guides/song.md"
+    ]
+  },
+  "creativeclaw-photo-effects": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "submit_feedback",
+      "upload_asset"
+    ],
+    "workflow": "photo-effects",
+    "guides": [
+      "photo-effects/guides/presets/candlelit-window.md",
+      "photo-effects/guides/presets/fireworks-midnight.md",
+      "photo-effects/guides/presets/frost-monarch.md",
+      "photo-effects/guides/presets/gingerbread-village.md",
+      "photo-effects/guides/presets/northern-lights.md",
+      "photo-effects/guides/presets/snow-globe.md",
+      "photo-effects/guides/presets/toy-workshop.md",
+      "photo-effects/guides/presets/winter-forest-spirit.md"
+    ]
+  },
+  "creativeclaw-plan-video": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "assemble_film",
+      "check_job",
+      "confirm_upload",
+      "create_film_project",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_sound_effect",
+      "generate_speech",
+      "generate_video",
+      "get_film_project",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "inspect_film",
+      "lip_sync_video",
+      "list_characters",
+      "list_film_projects",
+      "list_models",
+      "load_image",
+      "merge_media",
+      "open_studio",
+      "render_film_shots",
+      "render_html_video",
+      "search_images",
+      "search_voices",
+      "show_film",
+      "submit_feedback",
+      "transcribe",
+      "update_asset",
+      "update_character",
+      "update_film_project",
+      "upload_asset"
+    ],
+    "workflow": "film",
+    "guides": [
+      "film/guides/cast-and-sets.md",
+      "film/guides/film-project.md",
+      "film/guides/music-video.md",
+      "film/guides/plan.md",
+      "film/guides/sound.md",
+      "film/guides/storyboard-board.md",
+      "film/guides/voices-and-lines.md"
+    ]
+  },
+  "creativeclaw-post-copy": {
+    "needs": "Connected worksheet + supplied brief or evidence",
+    "plugin_refs": [
+      "references/worksheet.md"
+    ],
+    "tools": []
+  },
+  "creativeclaw-product-photoshoot": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "render_html_image",
+      "search_assets",
+      "submit_feedback",
+      "update_asset",
+      "upload_asset"
+    ],
+    "workflow": "product-photoshoot",
+    "guides": [
+      "product-photoshoot/guides/cards-with-text.md",
+      "product-photoshoot/guides/presets/angles-sheet.md",
+      "product-photoshoot/guides/presets/before-after.md",
+      "product-photoshoot/guides/presets/benefits.md",
+      "product-photoshoot/guides/presets/clean-white.md",
+      "product-photoshoot/guides/presets/colour-pop.md",
+      "product-photoshoot/guides/presets/desk.md",
+      "product-photoshoot/guides/presets/fabric-wave.md",
+      "product-photoshoot/guides/presets/flat-lay.md",
+      "product-photoshoot/guides/presets/gym-bag.md",
+      "product-photoshoot/guides/presets/hero-shot.md",
+      "product-photoshoot/guides/presets/how-it-works.md",
+      "product-photoshoot/guides/presets/ice-block.md",
+      "product-photoshoot/guides/presets/in-hand.md",
+      "product-photoshoot/guides/presets/kitchen.md",
+      "product-photoshoot/guides/presets/luxury-glow.md",
+      "product-photoshoot/guides/presets/new-drop.md",
+      "product-photoshoot/guides/presets/pedestal.md",
+      "product-photoshoot/guides/presets/powder-cloud.md",
+      "product-photoshoot/guides/presets/reel-cover.md",
+      "product-photoshoot/guides/presets/specs.md",
+      "product-photoshoot/guides/presets/three-reasons.md",
+      "product-photoshoot/guides/presets/travel.md",
+      "product-photoshoot/guides/presets/water-splash.md",
+      "product-photoshoot/guides/presets/whats-inside.md"
+    ]
+  },
+  "creativeclaw-product-video": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "search_assets",
+      "stitch_clips",
+      "submit_feedback",
+      "upload_asset"
+    ],
+    "workflow": "product-video",
+    "guides": [
+      "product-video/guides/moves/crane-reveal.md",
+      "product-video/guides/moves/floating-roll.md",
+      "product-video/guides/moves/half-turn.md",
+      "product-video/guides/moves/label-trace.md",
+      "product-video/guides/moves/light-sweep.md",
+      "product-video/guides/moves/liquid-wrap.md",
+      "product-video/guides/moves/macro-glide.md",
+      "product-video/guides/moves/product-spin.md",
+      "product-video/guides/moves/pull-back.md",
+      "product-video/guides/moves/push-in.md"
+    ]
+  },
+  "creativeclaw-render-html": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "create_template",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "list_templates",
+      "load_image",
+      "open_studio",
+      "overlay_images",
+      "render_html_image",
+      "render_html_video",
+      "render_template",
+      "run_video_box_agent",
+      "search_assets",
+      "search_examples",
+      "submit_feedback",
+      "transcribe",
+      "update_template",
+      "upload_asset"
+    ],
+    "workflow": "motion-graphics",
+    "guides": [
+      "motion-graphics/guides/audio-media.md",
+      "motion-graphics/guides/canvas-webgl.md",
+      "motion-graphics/guides/composition-contract.md",
+      "motion-graphics/guides/dom-product-motion.md",
+      "motion-graphics/guides/example-discovery.md",
+      "motion-graphics/guides/image.md",
+      "motion-graphics/guides/project-packaging.md",
+      "motion-graphics/guides/verification.md",
+      "motion-graphics/guides/video-agent.md",
+      "motion-graphics/guides/webgl-orbit-example.md"
+    ]
+  },
+  "creativeclaw-restyle-video": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "overlay_images",
+      "stitch_clips",
+      "submit_feedback",
+      "swap_video_characters",
+      "transcribe",
+      "trim_video",
+      "update_asset",
+      "upload_asset"
+    ],
+    "workflow": "restyle-video",
+    "guides": [
+      "restyle-video/guides/checks.md",
+      "restyle-video/guides/lighting-looks.md",
+      "restyle-video/guides/relight-prompt.md",
+      "restyle-video/guides/restyle-prompt.md",
+      "restyle-video/guides/styles.md"
+    ]
+  },
+  "creativeclaw-setup": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "create_character",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "list_themes",
+      "load_image",
+      "manage_account",
+      "open_studio",
+      "search_assets",
+      "search_examples",
+      "search_voices",
+      "submit_feedback",
+      "transcribe",
+      "update_asset",
+      "update_character",
+      "upload_asset"
+    ],
+    "workflow": "getting-started",
+    "guides": [
+      "getting-started/guides/chatgpt-and-codex.md",
+      "getting-started/guides/examples.md",
+      "getting-started/guides/finish.md",
+      "getting-started/guides/voice.md",
+      "getting-started/guides/welcome.md"
+    ]
+  },
+  "creativeclaw-static-ads": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "render_html_image",
+      "search_assets",
+      "show_media",
+      "submit_feedback",
+      "update_asset",
+      "upload_asset"
+    ],
+    "workflow": "static-ads",
+    "guides": [
+      "static-ads/guides/flat-source.md",
+      "static-ads/guides/layout.md",
+      "static-ads/guides/modes/from-research.md",
+      "static-ads/guides/modes/from-reviews.md",
+      "static-ads/guides/modes/headline-variants.md",
+      "static-ads/guides/modes/localize.md",
+      "static-ads/guides/modes/resize.md",
+      "static-ads/guides/picture.md",
+      "static-ads/guides/placements.md"
+    ]
+  },
+  "creativeclaw-submit-feedback": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "manage_account",
+      "open_studio",
+      "submit_feedback",
+      "upload_asset"
+    ]
+  },
+  "creativeclaw-swap-characters": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "isolate_audio",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "open_studio",
+      "submit_feedback",
+      "swap_video_characters",
+      "swap_video_objects",
+      "trim_video",
+      "update_video_workflow",
+      "upload_asset"
+    ],
+    "workflow": "video-swap",
+    "guides": [
+      "video-swap/guides/engines.md",
+      "video-swap/guides/objects.md",
+      "video-swap/guides/voice-after-swap.md"
+    ]
+  },
+  "creativeclaw-talking-head-effects": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "remove_background",
+      "run_video_box_agent",
+      "submit_feedback",
+      "transcribe",
+      "trim_video",
+      "upload_asset"
+    ],
+    "workflow": "talking-head-effects",
+    "guides": [
+      "talking-head-effects/guides/agent-brief.md",
+      "talking-head-effects/guides/effects/freeze-frame.md",
+      "talking-head-effects/guides/effects/kinetic-words.md",
+      "talking-head-effects/guides/effects/stat-callout.md",
+      "talking-head-effects/guides/effects/text-behind.md"
+    ]
+  },
+  "creativeclaw-talking-head-reel": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "add_subtitles",
+      "check_job",
+      "clone_voice",
+      "confirm_upload",
+      "create_character",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_speech",
+      "generate_video",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "lip_sync_video",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "run_video_box_agent",
+      "search_voices",
+      "stitch_clips",
+      "submit_feedback",
+      "transcribe",
+      "trim_video",
+      "upload_asset"
+    ],
+    "workflow": "talking-head-reel",
+    "guides": [
+      "talking-head-reel/guides/cutaways-and-music.md",
+      "talking-head-reel/guides/edit.md",
+      "talking-head-reel/guides/presenter-and-room.md",
+      "talking-head-reel/guides/script.md",
+      "talking-head-reel/guides/takes.md"
+    ]
+  },
+  "creativeclaw-thumbnail": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "check_job",
+      "confirm_upload",
+      "design_voice",
+      "estimate_generation",
+      "find_workflows",
+      "generate_image",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "load_image",
+      "open_studio",
+      "render_html_image",
+      "show_media",
+      "submit_feedback",
+      "upload_asset"
+    ],
+    "workflow": "thumbnail",
+    "guides": [
+      "thumbnail/guides/concepts.md",
+      "thumbnail/guides/headline.md"
+    ]
+  },
+  "creativeclaw-video-box": {
+    "needs": "Claw MCP + account",
+    "plugin_refs": [
+      "references/chatgpt-and-codex.md"
+    ],
+    "tools": [
+      "add_audio_to_video",
+      "check_job",
+      "confirm_upload",
+      "create_video_box",
+      "design_voice",
+      "estimate_generation",
+      "extract_frames",
+      "find_workflows",
+      "generate_image",
+      "generate_music",
+      "generate_sound_effect",
+      "generate_speech",
+      "get_model_params",
+      "get_theme",
+      "get_upload_url",
+      "get_workflow",
+      "import_chatgpt_media",
+      "import_media",
+      "list_characters",
+      "list_models",
+      "list_video_boxes",
+      "merge_media",
+      "open_studio",
+      "remove_background",
+      "render_video_box",
+      "review_video_box",
+      "run_video_box_agent",
+      "search_examples",
+      "show_video_box",
+      "submit_feedback",
+      "transcribe",
+      "trim_video",
+      "update_video_box",
+      "upload_asset",
+      "video_box_exec"
+    ],
+    "workflow": "video-box",
+    "guides": [
+      "video-box/guides/3d.md",
+      "video-box/guides/card-and-exports.md",
+      "video-box/guides/characters.md",
+      "video-box/guides/composition.md",
+      "video-box/guides/hyperframes-skills.md",
+      "video-box/guides/media.md",
+      "video-box/guides/starting-points.md"
+    ],
+    "if_agent_edit": "motion-graphics",
+    "related": [
+      "creativeclaw-render-html"
+    ]
+  },
+  "creativeclaw-weekly-ad-optimizer": {
+    "needs": "Connected worksheet + supplied brief or evidence",
+    "plugin_refs": [
+      "references/worksheet.md"
+    ],
+    "tools": [
+      "get_workflow",
+      "submit_feedback"
+    ],
+    "workflow": "weekly-ad-optimizer"
+  },
+  "ab-hook-tester": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "cover-thumbnail-brief",
+      "reel-scripter"
+    ]
+  },
+  "agent-reach": {
+    "needs": "Supplied sources or platform-specific retrieval tools, credentials and permissions",
+    "related": [
+      "reel-analyzer"
+    ],
+    "files": [
+      "vendor/ootto/skills/agent-reach/references/career.md",
+      "vendor/ootto/skills/agent-reach/references/dev.md",
+      "vendor/ootto/skills/agent-reach/references/search.md",
+      "vendor/ootto/skills/agent-reach/references/social.md",
+      "vendor/ootto/skills/agent-reach/references/video.md",
+      "vendor/ootto/skills/agent-reach/references/web.md"
+    ]
+  },
+  "ai-brain": {
+    "needs": "Approved Obsidian vault and filesystem access"
+  },
+  "analytics-readout": {
+    "needs": "Export or optional Ootto MCP",
+    "related": [
+      "content-audit"
+    ]
+  },
+  "audience-personas": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "positioning-audit",
+      "social-listening"
+    ]
+  },
+  "b-roll-shot-list": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "reel-builder"
+    ]
+  },
+  "best-time-scheduler": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "content-calendar"
+    ]
+  },
+  "bio-profile-optimizer": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "cta-writer"
+    ]
+  },
+  "campaign-brief": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "audience-personas",
+      "caption-and-hashtags",
+      "content-calendar",
+      "cross-platform-distribution",
+      "influencer-partnerships",
+      "launch-retrospective",
+      "paid-social-brief",
+      "positioning-audit",
+      "social-listening"
+    ]
+  },
+  "caption-and-hashtags": {
+    "needs": "Writer + supplied brief or evidence"
+  },
+  "carousel-builder": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "caption-and-hashtags",
+      "cover-thumbnail-brief"
+    ]
+  },
+  "collab-outreach": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "dm-script-writer"
+    ]
+  },
+  "comment-mining": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "reel-scripter",
+      "viral-hook-writer"
+    ]
+  },
+  "comment-responder": {
+    "needs": "Comments for drafting. Automation requires separate authorized monitor and messaging access",
+    "related": [
+      "reel-builder"
+    ]
+  },
+  "community-engagement-plan": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "audience-personas",
+      "campaign-brief",
+      "comment-responder",
+      "positioning-audit",
+      "social-listening"
+    ]
+  },
+  "competitor-positioning": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "agent-reach",
+      "audience-personas",
+      "campaign-brief",
+      "cross-platform-distribution",
+      "positioning-audit",
+      "social-listening"
+    ]
+  },
+  "competitor-teardown": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "agent-reach",
+      "comment-mining",
+      "viral-hook-writer"
+    ]
+  },
+  "content-audit": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "content-calendar",
+      "content-pillar-builder"
+    ]
+  },
+  "content-calendar": {
+    "needs": "Writer + supplied brief or evidence"
+  },
+  "content-factory": {
+    "needs": "Orchestration only. Live pipeline requires Obsidian, Apify, Remotion, Composio/Instagram, scheduling and approvals",
+    "related": [
+      "ab-hook-tester",
+      "agent-reach",
+      "ai-brain",
+      "analytics-readout",
+      "b-roll-shot-list",
+      "caption-and-hashtags",
+      "comment-responder",
+      "cta-writer",
+      "going-viral",
+      "hook-mining",
+      "humanizer",
+      "on-screen-text-writer",
+      "reel-analyzer",
+      "reel-builder",
+      "reel-scripter",
+      "viral-hook-writer",
+      "virality"
+    ]
+  },
+  "content-pillar-builder": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "content-calendar",
+      "series-planner"
+    ]
+  },
+  "content-repurposer": {
+    "needs": "Writer + supplied brief or evidence"
+  },
+  "content-research": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "going-viral",
+      "reel-analyzer",
+      "reel-scripter"
+    ]
+  },
+  "cover-thumbnail-brief": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "caption-and-hashtags"
+    ]
+  },
+  "creator-outreach": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "influencer-partnerships",
+      "launch-retrospective",
+      "utm-campaign-plan"
+    ]
+  },
+  "cross-platform-distribution": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "content-calendar",
+      "content-repurposer",
+      "launch-retrospective",
+      "linkedin-thought-leadership",
+      "positioning-audit",
+      "social-analytics-report",
+      "utm-campaign-plan",
+      "x-thread-strategy"
+    ]
+  },
+  "cross-platform-reformatter": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "caption-and-hashtags"
+    ]
+  },
+  "cta-writer": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "comment-responder",
+      "dm-script-writer"
+    ]
+  },
+  "dm-script-writer": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "comment-responder"
+    ]
+  },
+  "going-viral": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "agent-reach",
+      "caption-and-hashtags",
+      "comment-responder",
+      "content-factory",
+      "reel-analyzer",
+      "reel-builder",
+      "reel-scripter",
+      "viral-hook-writer",
+      "virality"
+    ]
+  },
+  "hashtag-keyword-research": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "caption-and-hashtags"
+    ]
+  },
+  "hook-mining": {
+    "needs": "Python 3 stdlib + CSV",
+    "related": [
+      "agent-reach",
+      "reel-analyzer",
+      "reel-builder",
+      "reel-scripter",
+      "viral-hook-writer"
+    ],
+    "files": [
+      "vendor/ootto/skills/hook-mining/mine_hooks.py",
+      "src/hooks.rs"
+    ]
+  },
+  "humanizer": {
+    "needs": "Writer + supplied brief or evidence",
+    "files": [
+      "vendor/ootto/skills/humanizer/LICENSE"
+    ]
+  },
+  "influencer-partnerships": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "creator-outreach",
+      "launch-retrospective",
+      "social-proof-mining",
+      "utm-campaign-plan"
+    ]
+  },
+  "launch-retrospective": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "influencer-partnerships",
+      "paid-social-brief",
+      "social-analytics-report",
+      "utm-campaign-plan"
+    ]
+  },
+  "linkedin-thought-leadership": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "cross-platform-distribution",
+      "paid-social-brief",
+      "positioning-audit",
+      "social-listening",
+      "social-proof-mining"
+    ]
+  },
+  "on-screen-text-writer": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "reel-builder"
+    ]
+  },
+  "paid-social-brief": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "cross-platform-distribution",
+      "launch-retrospective",
+      "positioning-audit",
+      "social-analytics-report",
+      "utm-campaign-plan"
+    ]
+  },
+  "positioning-audit": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "audience-personas",
+      "campaign-brief",
+      "profile-conversion-audit",
+      "social-listening",
+      "social-proof-mining"
+    ]
+  },
+  "profile-conversion-audit": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "positioning-audit",
+      "social-analytics-report",
+      "social-proof-mining"
+    ]
+  },
+  "reel-analyzer": {
+    "needs": "Video or frames + transcript",
+    "related": [
+      "agent-reach",
+      "reel-builder",
+      "reel-scripter",
+      "viral-hook-writer"
+    ]
+  },
+  "reel-builder": {
+    "needs": "Writer, optional Remotion / Runway",
+    "related": [
+      "ai-brain",
+      "caption-and-hashtags",
+      "comment-responder",
+      "reel-analyzer",
+      "viral-hook-writer"
+    ]
+  },
+  "reel-scripter": {
+    "needs": "Writer + supplied brief or evidence"
+  },
+  "series-planner": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "content-calendar"
+    ]
+  },
+  "social-analytics-report": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "launch-retrospective",
+      "utm-campaign-plan"
+    ]
+  },
+  "social-listening": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "agent-reach",
+      "audience-personas",
+      "positioning-audit",
+      "social-proof-mining"
+    ]
+  },
+  "social-proof-mining": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "audience-personas",
+      "campaign-brief",
+      "influencer-partnerships",
+      "linkedin-thought-leadership",
+      "positioning-audit",
+      "social-listening"
+    ]
+  },
+  "story-sequencer": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "cta-writer",
+      "dm-script-writer"
+    ]
+  },
+  "trend-spotter": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "agent-reach",
+      "reel-scripter",
+      "viral-hook-writer"
+    ]
+  },
+  "ugc-creator-brief": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "b-roll-shot-list"
+    ]
+  },
+  "utm-campaign-plan": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "cross-platform-distribution",
+      "influencer-partnerships",
+      "launch-retrospective",
+      "paid-social-brief",
+      "social-analytics-report"
+    ]
+  },
+  "viral-carousel": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "caption-and-hashtags",
+      "carousel-builder"
+    ]
+  },
+  "viral-hook-writer": {
+    "needs": "Writer + supplied brief or evidence"
+  },
+  "virality": {
+    "needs": "Writer + supplied brief or evidence"
+  },
+  "x-thread-strategy": {
+    "needs": "Writer + supplied brief or evidence",
+    "related": [
+      "campaign-brief",
+      "content-repurposer",
+      "content-research",
+      "cross-platform-distribution",
+      "linkedin-thought-leadership",
+      "social-analytics-report",
+      "social-listening"
+    ]
+  }
+}

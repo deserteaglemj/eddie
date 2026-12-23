@@ -1,0 +1,1475 @@
+[
+  {
+    "id": "eddie-claw-creativeclaw",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Choose a production tool",
+    "terms": [
+      "creative claw overview"
+    ],
+    "source": "creativeclaw",
+    "target": "vendor/creative-claw/skills/creativeclaw/SKILL.md",
+    "stage": "operations",
+    "group": "Workspace and brand",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-ad-copy",
+    "system": "creative-claw",
+    "area": "Paid ads",
+    "job": "Write ad headlines and body copy",
+    "terms": [
+      "ad copy",
+      "ad headlines"
+    ],
+    "source": "creativeclaw-ad-copy",
+    "target": "creative-claw:creativeclaw-ad-copy",
+    "stage": "planning",
+    "group": "Creative briefs and ad copy",
+    "order": 3
+  },
+  {
+    "id": "eddie-claw-ad-variations",
+    "system": "creative-claw",
+    "area": "Paid ads",
+    "job": "Make ad variants",
+    "terms": [
+      "ad variations",
+      "ad variants"
+    ],
+    "source": "creativeclaw-ad-variations",
+    "target": "vendor/creative-claw/skills/creativeclaw-ad-variations/SKILL.md",
+    "stage": "performance",
+    "group": "Experiment design and variants",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-adapt-ad",
+    "system": "creative-claw",
+    "area": "Paid ads",
+    "job": "Adapt a reference ad",
+    "terms": [
+      "adapt ad",
+      "adapt an ad"
+    ],
+    "source": "creativeclaw-adapt-ad",
+    "target": "vendor/creative-claw/skills/creativeclaw-adapt-ad/SKILL.md",
+    "stage": "planning",
+    "group": "Creative briefs and ad copy",
+    "order": 4
+  },
+  {
+    "id": "eddie-claw-brand-kit",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Define brand assets",
+    "terms": [
+      "brand kit"
+    ],
+    "source": "creativeclaw-brand-kit",
+    "target": "vendor/creative-claw/skills/creativeclaw-brand-kit/SKILL.md",
+    "stage": "operations",
+    "group": "Workspace and brand",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-budget-projects",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Track production costs",
+    "terms": [
+      "production budget",
+      "budget projects"
+    ],
+    "source": "creativeclaw-budget-projects",
+    "target": "vendor/creative-claw/skills/creativeclaw-budget-projects/SKILL.md",
+    "stage": "operations",
+    "group": "Production management and automation",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-build-film",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Assemble a film",
+    "terms": [
+      "build film",
+      "build a film"
+    ],
+    "source": "creativeclaw-build-film",
+    "target": "vendor/creative-claw/skills/creativeclaw-build-film/SKILL.md",
+    "stage": "production",
+    "group": "Video and product shoots",
+    "order": 3
+  },
+  {
+    "id": "eddie-claw-captions",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Time and style subtitles",
+    "terms": [
+      "subtitles",
+      "captions",
+      "burn in captions"
+    ],
+    "source": "creativeclaw-captions",
+    "target": "vendor/creative-claw/skills/creativeclaw-captions/SKILL.md",
+    "stage": "editing",
+    "group": "Captions and localization",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-client-production",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Manage client deliverables",
+    "terms": [
+      "client production"
+    ],
+    "source": "creativeclaw-client-production",
+    "target": "creative-claw:creativeclaw-client-production",
+    "stage": "operations",
+    "group": "Production management and automation",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-clone-voice",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Clone an authorized voice",
+    "terms": [
+      "clone voice",
+      "voice cloning"
+    ],
+    "source": "creativeclaw-clone-voice",
+    "target": "vendor/creative-claw/skills/creativeclaw-clone-voice/SKILL.md",
+    "stage": "production",
+    "group": "Voice and sound",
+    "order": 3
+  },
+  {
+    "id": "eddie-claw-content-calendar",
+    "system": "creative-claw",
+    "area": "Organic",
+    "job": "Plan a social publishing calendar",
+    "terms": [
+      "posting calendar"
+    ],
+    "source": "creativeclaw-content-calendar",
+    "target": "creative-claw:creativeclaw-content-calendar",
+    "stage": "planning",
+    "group": "Post layouts and calendar",
+    "order": 3
+  },
+  {
+    "id": "eddie-claw-content-review",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Review a draft before release",
+    "terms": [
+      "content review",
+      "review a draft"
+    ],
+    "source": "creativeclaw-content-review",
+    "target": "creative-claw:creativeclaw-content-review",
+    "stage": "review",
+    "group": "Draft quality and watchability",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-create-3d-model",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Make a 3D asset",
+    "terms": [
+      "3d model"
+    ],
+    "source": "creativeclaw-create-3d-model",
+    "target": "vendor/creative-claw/skills/creativeclaw-create-3d-model/SKILL.md",
+    "stage": "production",
+    "group": "Stills and design",
+    "order": 4
+  },
+  {
+    "id": "eddie-claw-create-avatar",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Create a presenter avatar",
+    "terms": [
+      "avatar"
+    ],
+    "source": "creativeclaw-create-avatar",
+    "target": "vendor/creative-claw/skills/creativeclaw-create-avatar/SKILL.md",
+    "stage": "production",
+    "group": "Characters and animation",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-create-character",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Design a recurring character",
+    "terms": [
+      "create character"
+    ],
+    "source": "creativeclaw-create-character",
+    "target": "vendor/creative-claw/skills/creativeclaw-create-character/SKILL.md",
+    "stage": "production",
+    "group": "Characters and animation",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-create-reels",
+    "system": "creative-claw",
+    "area": "Organic",
+    "job": "Cut long footage into reels",
+    "terms": [
+      "create reels",
+      "clip long footage"
+    ],
+    "source": "creativeclaw-create-reels",
+    "target": "vendor/creative-claw/skills/creativeclaw-create-reels/SKILL.md",
+    "stage": "editing",
+    "group": "Cutting and assembly",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-create-ugc-ad",
+    "system": "creative-claw",
+    "area": "Paid ads",
+    "job": "Produce a creator-style ad",
+    "terms": [
+      "ugc ad"
+    ],
+    "source": "creativeclaw-create-ugc-ad",
+    "target": "vendor/creative-claw/skills/creativeclaw-create-ugc-ad/SKILL.md",
+    "stage": "production",
+    "group": "Video and product shoots",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-creative-test-planner",
+    "system": "creative-claw",
+    "area": "Paid ads",
+    "job": "Plan a controlled ad test",
+    "terms": [
+      "creative test",
+      "ad test"
+    ],
+    "source": "creativeclaw-creative-test-planner",
+    "target": "creative-claw:creativeclaw-creative-test-planner",
+    "stage": "performance",
+    "group": "Experiment design and variants",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-depth-graphics",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Add depth to graphics",
+    "terms": [
+      "depth graphics"
+    ],
+    "source": "creativeclaw-depth-graphics",
+    "target": "vendor/creative-claw/skills/creativeclaw-depth-graphics/SKILL.md",
+    "stage": "editing",
+    "group": "Effects and transformations",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-dub-video",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Localize dialogue",
+    "terms": [
+      "dub video",
+      "dubbing"
+    ],
+    "source": "creativeclaw-dub-video",
+    "target": "vendor/creative-claw/skills/creativeclaw-dub-video/SKILL.md",
+    "stage": "editing",
+    "group": "Captions and localization",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-edit-media",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Edit existing footage",
+    "terms": [
+      "edit footage",
+      "edit existing footage",
+      "edit video",
+      "trim video"
+    ],
+    "source": "creativeclaw-edit-media",
+    "target": "vendor/creative-claw/skills/creativeclaw-edit-media/SKILL.md",
+    "stage": "editing",
+    "group": "Cutting and assembly",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-faceless-video",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Produce a faceless video",
+    "terms": [
+      "faceless video"
+    ],
+    "source": "creativeclaw-faceless-video",
+    "target": "vendor/creative-claw/skills/creativeclaw-faceless-video/SKILL.md",
+    "stage": "production",
+    "group": "Video and product shoots",
+    "order": 5
+  },
+  {
+    "id": "eddie-claw-generate-image",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Generate a still",
+    "terms": [
+      "generate image",
+      "generate an image"
+    ],
+    "source": "creativeclaw-generate-image",
+    "target": "vendor/creative-claw/skills/creativeclaw-generate-image/SKILL.md",
+    "stage": "production",
+    "group": "Stills and design",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-generate-music",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Make a music track",
+    "terms": [
+      "generate music"
+    ],
+    "source": "creativeclaw-generate-music",
+    "target": "vendor/creative-claw/skills/creativeclaw-generate-music/SKILL.md",
+    "stage": "production",
+    "group": "Voice and sound",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-generate-sound-effects",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Create audio effects",
+    "terms": [
+      "sound effects"
+    ],
+    "source": "creativeclaw-generate-sound-effects",
+    "target": "vendor/creative-claw/skills/creativeclaw-generate-sound-effects/SKILL.md",
+    "stage": "production",
+    "group": "Voice and sound",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-generate-video",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Generate video from a prompt",
+    "terms": [
+      "generate video"
+    ],
+    "source": "creativeclaw-generate-video",
+    "target": "vendor/creative-claw/skills/creativeclaw-generate-video/SKILL.md",
+    "stage": "production",
+    "group": "Video and product shoots",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-generate-voiceover",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Record synthetic narration",
+    "terms": [
+      "voiceover"
+    ],
+    "source": "creativeclaw-generate-voiceover",
+    "target": "vendor/creative-claw/skills/creativeclaw-generate-voiceover/SKILL.md",
+    "stage": "production",
+    "group": "Voice and sound",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-meta-ads-analyst",
+    "system": "creative-claw",
+    "area": "Paid ads",
+    "job": "Diagnose Meta ad results",
+    "terms": [
+      "meta ads",
+      "paid performance",
+      "meta export",
+      "roas"
+    ],
+    "source": "creativeclaw-meta-ads-analyst",
+    "target": "creative-claw:creativeclaw-meta-ads-analyst",
+    "stage": "performance",
+    "group": "Paid performance",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-motion-transfer",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Transfer motion",
+    "terms": [
+      "motion transfer"
+    ],
+    "source": "creativeclaw-motion-transfer",
+    "target": "vendor/creative-claw/skills/creativeclaw-motion-transfer/SKILL.md",
+    "stage": "editing",
+    "group": "Effects and transformations",
+    "order": 3
+  },
+  {
+    "id": "eddie-claw-music-video",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Produce a music video",
+    "terms": [
+      "music video"
+    ],
+    "source": "creativeclaw-music-video",
+    "target": "vendor/creative-claw/skills/creativeclaw-music-video/SKILL.md",
+    "stage": "production",
+    "group": "Video and product shoots",
+    "order": 6
+  },
+  {
+    "id": "eddie-claw-photo-effects",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Apply photo effects",
+    "terms": [
+      "photo effects"
+    ],
+    "source": "creativeclaw-photo-effects",
+    "target": "vendor/creative-claw/skills/creativeclaw-photo-effects/SKILL.md",
+    "stage": "editing",
+    "group": "Effects and transformations",
+    "order": 5
+  },
+  {
+    "id": "eddie-claw-plan-video",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Plan scenes and shots",
+    "terms": [
+      "plan video",
+      "storyboard",
+      "shot plan"
+    ],
+    "source": "creativeclaw-plan-video",
+    "target": "vendor/creative-claw/skills/creativeclaw-plan-video/SKILL.md",
+    "stage": "planning",
+    "group": "Scripts and storyboards",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-post-copy",
+    "system": "creative-claw",
+    "area": "Organic",
+    "job": "Write the social post",
+    "terms": [
+      "post copy",
+      "post caption"
+    ],
+    "source": "creativeclaw-post-copy",
+    "target": "creative-claw:creativeclaw-post-copy",
+    "stage": "publishing",
+    "group": "Post copy and packaging",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-product-photoshoot",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Stage product stills",
+    "terms": [
+      "product photoshoot",
+      "product photography"
+    ],
+    "source": "creativeclaw-product-photoshoot",
+    "target": "vendor/creative-claw/skills/creativeclaw-product-photoshoot/SKILL.md",
+    "stage": "production",
+    "group": "Stills and design",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-product-video",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Animate a product image",
+    "terms": [
+      "product video"
+    ],
+    "source": "creativeclaw-product-video",
+    "target": "vendor/creative-claw/skills/creativeclaw-product-video/SKILL.md",
+    "stage": "production",
+    "group": "Video and product shoots",
+    "order": 1
+  },
+  {
+    "id": "eddie-claw-render-html",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Render HTML motion graphics",
+    "terms": [
+      "render html"
+    ],
+    "source": "creativeclaw-render-html",
+    "target": "vendor/creative-claw/skills/creativeclaw-render-html/SKILL.md",
+    "stage": "production",
+    "group": "Characters and animation",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-restyle-video",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Restyle a clip",
+    "terms": [
+      "restyle video"
+    ],
+    "source": "creativeclaw-restyle-video",
+    "target": "vendor/creative-claw/skills/creativeclaw-restyle-video/SKILL.md",
+    "stage": "editing",
+    "group": "Effects and transformations",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-setup",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Connect production tools",
+    "terms": [
+      "creative claw setup"
+    ],
+    "source": "creativeclaw-setup",
+    "target": "vendor/creative-claw/skills/creativeclaw-setup/SKILL.md",
+    "stage": "operations",
+    "group": "Workspace and brand",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-static-ads",
+    "system": "creative-claw",
+    "area": "Paid ads",
+    "job": "Design static ads",
+    "terms": [
+      "static ads",
+      "static ad"
+    ],
+    "source": "creativeclaw-static-ads",
+    "target": "vendor/creative-claw/skills/creativeclaw-static-ads/SKILL.md",
+    "stage": "production",
+    "group": "Stills and design",
+    "order": 3
+  },
+  {
+    "id": "eddie-claw-submit-feedback",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Prepare product feedback",
+    "terms": [
+      "submit feedback"
+    ],
+    "source": "creativeclaw-submit-feedback",
+    "target": "vendor/creative-claw/skills/creativeclaw-submit-feedback/SKILL.md",
+    "stage": "operations",
+    "group": "Production management and automation",
+    "order": 3
+  },
+  {
+    "id": "eddie-claw-swap-characters",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Replace a character",
+    "terms": [
+      "swap characters"
+    ],
+    "source": "creativeclaw-swap-characters",
+    "target": "vendor/creative-claw/skills/creativeclaw-swap-characters/SKILL.md",
+    "stage": "editing",
+    "group": "Effects and transformations",
+    "order": 4
+  },
+  {
+    "id": "eddie-claw-talking-head-effects",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Polish talking-head footage",
+    "terms": [
+      "talking head effects"
+    ],
+    "source": "creativeclaw-talking-head-effects",
+    "target": "vendor/creative-claw/skills/creativeclaw-talking-head-effects/SKILL.md",
+    "stage": "editing",
+    "group": "Effects and transformations",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-talking-head-reel",
+    "system": "creative-claw",
+    "area": "Organic",
+    "job": "Build a talking-head reel",
+    "terms": [
+      "talking head reel"
+    ],
+    "source": "creativeclaw-talking-head-reel",
+    "target": "vendor/creative-claw/skills/creativeclaw-talking-head-reel/SKILL.md",
+    "stage": "production",
+    "group": "Video and product shoots",
+    "order": 4
+  },
+  {
+    "id": "eddie-claw-thumbnail",
+    "system": "creative-claw",
+    "area": "Shared creative",
+    "job": "Create a finished cover",
+    "terms": [
+      "thumbnail",
+      "make a cover"
+    ],
+    "source": "creativeclaw-thumbnail",
+    "target": "vendor/creative-claw/skills/creativeclaw-thumbnail/SKILL.md",
+    "stage": "production",
+    "group": "Stills and design",
+    "order": 0
+  },
+  {
+    "id": "eddie-claw-video-box",
+    "system": "creative-claw",
+    "area": "Specialized",
+    "job": "Work in the hosted editor",
+    "terms": [
+      "video box"
+    ],
+    "source": "creativeclaw-video-box",
+    "target": "creative-claw:creativeclaw-video-box",
+    "stage": "editing",
+    "group": "Cutting and assembly",
+    "order": 2
+  },
+  {
+    "id": "eddie-claw-weekly-ad-optimizer",
+    "system": "creative-claw",
+    "area": "Paid ads",
+    "job": "Review weekly ad results and priorities",
+    "terms": [
+      "weekly ad",
+      "weekly optimization"
+    ],
+    "source": "creativeclaw-weekly-ad-optimizer",
+    "target": "creative-claw:creativeclaw-weekly-ad-optimizer",
+    "stage": "performance",
+    "group": "Paid performance",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-ab-hook-tester",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Compare two reel openings",
+    "terms": [
+      "ab hook",
+      "a b hooks",
+      "test two hooks"
+    ],
+    "source": "ab-hook-tester",
+    "target": "vendor/ootto/skills/ab-hook-tester/SKILL.md",
+    "stage": "performance",
+    "group": "Experiment design and variants",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-agent-reach",
+    "system": "ootto",
+    "area": "Specialized",
+    "job": "Research online sources",
+    "terms": [
+      "agent reach"
+    ],
+    "source": "agent-reach",
+    "target": "vendor/ootto/skills/agent-reach/SKILL.md",
+    "stage": "research",
+    "group": "Trends and reference videos",
+    "order": 4
+  },
+  {
+    "id": "eddie-ootto-ai-brain",
+    "system": "ootto",
+    "area": "Specialized",
+    "job": "Organize an Obsidian knowledge base",
+    "terms": [
+      "obsidian"
+    ],
+    "source": "ai-brain",
+    "target": "vendor/ootto/skills/ai-brain/SKILL.md",
+    "stage": "operations",
+    "group": "Workspace and brand",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-analytics-readout",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Read individual reel insights",
+    "terms": [
+      "organic performance",
+      "organic retention",
+      "reel insights",
+      "retention"
+    ],
+    "source": "analytics-readout",
+    "target": "vendor/ootto/skills/analytics-readout/SKILL.md",
+    "stage": "performance",
+    "group": "Organic results and historical hooks",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-audience-personas",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Define audience segments",
+    "terms": [
+      "audience personas"
+    ],
+    "source": "audience-personas",
+    "target": "vendor/ootto/skills/audience-personas/SKILL.md",
+    "stage": "research",
+    "group": "Audience signals",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-b-roll-shot-list",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Plan cutaways",
+    "terms": [
+      "b roll"
+    ],
+    "source": "b-roll-shot-list",
+    "target": "vendor/ootto/skills/b-roll-shot-list/SKILL.md",
+    "stage": "planning",
+    "group": "Scripts and storyboards",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-best-time-scheduler",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Choose a posting time",
+    "terms": [
+      "best time",
+      "posting time"
+    ],
+    "source": "best-time-scheduler",
+    "target": "vendor/ootto/skills/best-time-scheduler/SKILL.md",
+    "stage": "publishing",
+    "group": "Distribution and timing",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-bio-profile-optimizer",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Improve a profile bio",
+    "terms": [
+      "profile bio",
+      "bio rewrite"
+    ],
+    "source": "bio-profile-optimizer",
+    "target": "vendor/ootto/skills/bio-profile-optimizer/SKILL.md",
+    "stage": "publishing",
+    "group": "Post copy and packaging",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-campaign-brief",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Outline a campaign",
+    "terms": [
+      "campaign brief"
+    ],
+    "source": "campaign-brief",
+    "target": "vendor/ootto/skills/campaign-brief/SKILL.md",
+    "stage": "planning",
+    "group": "Creative briefs and ad copy",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-caption-and-hashtags",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Draft post captions and tags",
+    "terms": [
+      "caption and hashtags",
+      "captions and hashtags"
+    ],
+    "source": "caption-and-hashtags",
+    "target": "vendor/ootto/skills/caption-and-hashtags/SKILL.md",
+    "stage": "publishing",
+    "group": "Post copy and packaging",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-carousel-builder",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Outline a slide sequence",
+    "terms": [
+      "carousel"
+    ],
+    "source": "carousel-builder",
+    "target": "vendor/ootto/skills/carousel-builder/SKILL.md",
+    "stage": "planning",
+    "group": "Post layouts and calendar",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-collab-outreach",
+    "system": "ootto",
+    "area": "Specialized",
+    "job": "Draft a collaboration pitch",
+    "terms": [
+      "collab outreach"
+    ],
+    "source": "collab-outreach",
+    "target": "vendor/ootto/skills/collab-outreach/SKILL.md",
+    "stage": "publishing",
+    "group": "Community and partnerships",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-comment-mining",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Turn comments into ideas",
+    "terms": [
+      "mine comments",
+      "comment mining",
+      "comments for content ideas",
+      "ideas from comments"
+    ],
+    "source": "comment-mining",
+    "target": "vendor/ootto/skills/comment-mining/SKILL.md",
+    "stage": "research",
+    "group": "Audience signals",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-comment-responder",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Draft comment replies",
+    "terms": [
+      "reply to comments",
+      "comment replies",
+      "respond to comments"
+    ],
+    "source": "comment-responder",
+    "target": "vendor/ootto/skills/comment-responder/SKILL.md",
+    "stage": "publishing",
+    "group": "Community and partnerships",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-community-engagement-plan",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Plan community engagement",
+    "terms": [
+      "community engagement"
+    ],
+    "source": "community-engagement-plan",
+    "target": "vendor/ootto/skills/community-engagement-plan/SKILL.md",
+    "stage": "publishing",
+    "group": "Community and partnerships",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-competitor-positioning",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Map competitor positioning",
+    "terms": [
+      "competitor positioning"
+    ],
+    "source": "competitor-positioning",
+    "target": "vendor/ootto/skills/competitor-positioning/SKILL.md",
+    "stage": "research",
+    "group": "Competitors",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-competitor-teardown",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Break down competitor content",
+    "terms": [
+      "competitor teardown"
+    ],
+    "source": "competitor-teardown",
+    "target": "vendor/ootto/skills/competitor-teardown/SKILL.md",
+    "stage": "research",
+    "group": "Competitors",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-content-audit",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Audit the back catalog",
+    "terms": [
+      "content audit"
+    ],
+    "source": "content-audit",
+    "target": "vendor/ootto/skills/content-audit/SKILL.md",
+    "stage": "performance",
+    "group": "Organic results and historical hooks",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-content-calendar",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Schedule an editorial calendar",
+    "terms": [
+      "content calendar"
+    ],
+    "source": "content-calendar",
+    "target": "vendor/ootto/skills/content-calendar/SKILL.md",
+    "stage": "planning",
+    "group": "Post layouts and calendar",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-content-factory",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Plan a reel from a reference",
+    "terms": [
+      "content factory"
+    ],
+    "source": "content-factory",
+    "target": "vendor/ootto/skills/content-factory/SKILL.md",
+    "stage": "operations",
+    "group": "Production management and automation",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-content-pillar-builder",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Define repeatable themes",
+    "terms": [
+      "content pillars"
+    ],
+    "source": "content-pillar-builder",
+    "target": "vendor/ootto/skills/content-pillar-builder/SKILL.md",
+    "stage": "ideation",
+    "group": "Angles and hooks",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-content-repurposer",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Reuse a post in new formats",
+    "terms": [
+      "repurpose"
+    ],
+    "source": "content-repurposer",
+    "target": "vendor/ootto/skills/content-repurposer/SKILL.md",
+    "stage": "ideation",
+    "group": "Series and formats",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-content-research",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Research a topic",
+    "terms": [
+      "content research"
+    ],
+    "source": "content-research",
+    "target": "vendor/ootto/skills/content-research/SKILL.md",
+    "stage": "research",
+    "group": "Trends and reference videos",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-cover-thumbnail-brief",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Brief a cover designer",
+    "terms": [
+      "thumbnail brief",
+      "cover brief"
+    ],
+    "source": "cover-thumbnail-brief",
+    "target": "vendor/ootto/skills/cover-thumbnail-brief/SKILL.md",
+    "stage": "planning",
+    "group": "Post layouts and calendar",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-creator-outreach",
+    "system": "ootto",
+    "area": "Specialized",
+    "job": "Draft a creator pitch",
+    "terms": [
+      "creator outreach"
+    ],
+    "source": "creator-outreach",
+    "target": "vendor/ootto/skills/creator-outreach/SKILL.md",
+    "stage": "publishing",
+    "group": "Community and partnerships",
+    "order": 4
+  },
+  {
+    "id": "eddie-ootto-cross-platform-distribution",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Plan channel distribution",
+    "terms": [
+      "cross platform distribution"
+    ],
+    "source": "cross-platform-distribution",
+    "target": "vendor/ootto/skills/cross-platform-distribution/SKILL.md",
+    "stage": "publishing",
+    "group": "Distribution and timing",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-cross-platform-reformatter",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Reformat for other platforms",
+    "terms": [
+      "cross platform reformatter"
+    ],
+    "source": "cross-platform-reformatter",
+    "target": "vendor/ootto/skills/cross-platform-reformatter/SKILL.md",
+    "stage": "editing",
+    "group": "Cutting and assembly",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-cta-writer",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Write a closing prompt",
+    "terms": [
+      "cta",
+      "call to action"
+    ],
+    "source": "cta-writer",
+    "target": "vendor/ootto/skills/cta-writer/SKILL.md",
+    "stage": "planning",
+    "group": "Scripts and storyboards",
+    "order": 4
+  },
+  {
+    "id": "eddie-ootto-dm-script-writer",
+    "system": "ootto",
+    "area": "Specialized",
+    "job": "Draft direct messages",
+    "terms": [
+      "dm script"
+    ],
+    "source": "dm-script-writer",
+    "target": "vendor/ootto/skills/dm-script-writer/SKILL.md",
+    "stage": "publishing",
+    "group": "Community and partnerships",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-going-viral",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Choose the emotion and payoff",
+    "terms": [
+      "going viral"
+    ],
+    "source": "going-viral",
+    "target": "vendor/ootto/skills/going-viral/SKILL.md",
+    "stage": "ideation",
+    "group": "Angles and hooks",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-hashtag-keyword-research",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Find searchable terms",
+    "terms": [
+      "hashtag research",
+      "keyword research"
+    ],
+    "source": "hashtag-keyword-research",
+    "target": "vendor/ootto/skills/hashtag-keyword-research/SKILL.md",
+    "stage": "research",
+    "group": "Trends and reference videos",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-hook-mining",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Analyze past opening lines",
+    "terms": [
+      "historical hooks",
+      "hook mining",
+      "past hooks",
+      "mine hooks",
+      "hook history"
+    ],
+    "source": "hook-mining",
+    "target": "vendor/ootto/skills/hook-mining/SKILL.md",
+    "stage": "performance",
+    "group": "Organic results and historical hooks",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-humanizer",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Polish unnatural wording",
+    "terms": [
+      "humanize"
+    ],
+    "source": "humanizer",
+    "target": "vendor/ootto/skills/humanizer/SKILL.md",
+    "stage": "review",
+    "group": "Draft quality and watchability",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-influencer-partnerships",
+    "system": "ootto",
+    "area": "Specialized",
+    "job": "Plan influencer partnerships",
+    "terms": [
+      "influencer partnerships"
+    ],
+    "source": "influencer-partnerships",
+    "target": "vendor/ootto/skills/influencer-partnerships/SKILL.md",
+    "stage": "publishing",
+    "group": "Community and partnerships",
+    "order": 5
+  },
+  {
+    "id": "eddie-ootto-launch-retrospective",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Review a campaign launch",
+    "terms": [
+      "launch retrospective"
+    ],
+    "source": "launch-retrospective",
+    "target": "vendor/ootto/skills/launch-retrospective/SKILL.md",
+    "stage": "performance",
+    "group": "Organic results and historical hooks",
+    "order": 4
+  },
+  {
+    "id": "eddie-ootto-linkedin-thought-leadership",
+    "system": "ootto",
+    "area": "Specialized",
+    "job": "Draft a LinkedIn perspective",
+    "terms": [
+      "linkedin"
+    ],
+    "source": "linkedin-thought-leadership",
+    "target": "vendor/ootto/skills/linkedin-thought-leadership/SKILL.md",
+    "stage": "publishing",
+    "group": "Post copy and packaging",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-on-screen-text-writer",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Write on-screen cues",
+    "terms": [
+      "on screen text",
+      "title overlay",
+      "opening titles"
+    ],
+    "source": "on-screen-text-writer",
+    "target": "vendor/ootto/skills/on-screen-text-writer/SKILL.md",
+    "stage": "editing",
+    "group": "Captions and localization",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-paid-social-brief",
+    "system": "ootto",
+    "area": "Paid ads",
+    "job": "Brief paid social creative",
+    "terms": [
+      "paid social",
+      "paid creative brief"
+    ],
+    "source": "paid-social-brief",
+    "target": "vendor/ootto/skills/paid-social-brief/SKILL.md",
+    "stage": "planning",
+    "group": "Creative briefs and ad copy",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-positioning-audit",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Review brand positioning",
+    "terms": [
+      "positioning audit"
+    ],
+    "source": "positioning-audit",
+    "target": "vendor/ootto/skills/positioning-audit/SKILL.md",
+    "stage": "review",
+    "group": "Brand and profile checks",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-profile-conversion-audit",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Find profile conversion gaps",
+    "terms": [
+      "profile conversion"
+    ],
+    "source": "profile-conversion-audit",
+    "target": "vendor/ootto/skills/profile-conversion-audit/SKILL.md",
+    "stage": "review",
+    "group": "Brand and profile checks",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-reel-analyzer",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Analyze a reference reel",
+    "terms": [
+      "reel analysis",
+      "analyze a reel"
+    ],
+    "source": "reel-analyzer",
+    "target": "vendor/ootto/skills/reel-analyzer/SKILL.md",
+    "stage": "research",
+    "group": "Trends and reference videos",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-reel-builder",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Build a shoot-ready reel plan",
+    "terms": [
+      "reel plan",
+      "reel builder"
+    ],
+    "source": "reel-builder",
+    "target": "vendor/ootto/skills/reel-builder/SKILL.md",
+    "stage": "planning",
+    "group": "Scripts and storyboards",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-reel-scripter",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Write a reel script",
+    "terms": [
+      "reel script",
+      "script a reel"
+    ],
+    "source": "reel-scripter",
+    "target": "vendor/ootto/skills/reel-scripter/SKILL.md",
+    "stage": "planning",
+    "group": "Scripts and storyboards",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-series-planner",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Plan recurring episodes",
+    "terms": [
+      "series plan"
+    ],
+    "source": "series-planner",
+    "target": "vendor/ootto/skills/series-planner/SKILL.md",
+    "stage": "ideation",
+    "group": "Series and formats",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-social-analytics-report",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Report across posts",
+    "terms": [
+      "social analytics",
+      "organic report"
+    ],
+    "source": "social-analytics-report",
+    "target": "vendor/ootto/skills/social-analytics-report/SKILL.md",
+    "stage": "performance",
+    "group": "Organic results and historical hooks",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-social-listening",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Identify audience conversations",
+    "terms": [
+      "social listening"
+    ],
+    "source": "social-listening",
+    "target": "vendor/ootto/skills/social-listening/SKILL.md",
+    "stage": "research",
+    "group": "Audience signals",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-social-proof-mining",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Find credible audience quotes",
+    "terms": [
+      "social proof"
+    ],
+    "source": "social-proof-mining",
+    "target": "vendor/ootto/skills/social-proof-mining/SKILL.md",
+    "stage": "research",
+    "group": "Audience signals",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-story-sequencer",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Sequence stories",
+    "terms": [
+      "story sequence"
+    ],
+    "source": "story-sequencer",
+    "target": "vendor/ootto/skills/story-sequencer/SKILL.md",
+    "stage": "ideation",
+    "group": "Series and formats",
+    "order": 3
+  },
+  {
+    "id": "eddie-ootto-trend-spotter",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Find emerging formats",
+    "terms": [
+      "trend spotting",
+      "trends"
+    ],
+    "source": "trend-spotter",
+    "target": "vendor/ootto/skills/trend-spotter/SKILL.md",
+    "stage": "research",
+    "group": "Trends and reference videos",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-ugc-creator-brief",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Brief a creator shoot",
+    "terms": [
+      "ugc brief",
+      "creator brief"
+    ],
+    "source": "ugc-creator-brief",
+    "target": "vendor/ootto/skills/ugc-creator-brief/SKILL.md",
+    "stage": "planning",
+    "group": "Creative briefs and ad copy",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-utm-campaign-plan",
+    "system": "ootto",
+    "area": "Shared creative",
+    "job": "Plan attribution links",
+    "terms": [
+      "utm"
+    ],
+    "source": "utm-campaign-plan",
+    "target": "vendor/ootto/skills/utm-campaign-plan/SKILL.md",
+    "stage": "publishing",
+    "group": "Distribution and timing",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-viral-carousel",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Design a shareable carousel",
+    "terms": [
+      "viral carousel"
+    ],
+    "source": "viral-carousel",
+    "target": "vendor/ootto/skills/viral-carousel/SKILL.md",
+    "stage": "ideation",
+    "group": "Series and formats",
+    "order": 2
+  },
+  {
+    "id": "eddie-ootto-viral-hook-writer",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Write new hooks",
+    "terms": [
+      "write hooks",
+      "new hooks",
+      "hook ideas",
+      "hooks"
+    ],
+    "source": "viral-hook-writer",
+    "target": "vendor/ootto/skills/viral-hook-writer/SKILL.md",
+    "stage": "ideation",
+    "group": "Angles and hooks",
+    "order": 0
+  },
+  {
+    "id": "eddie-ootto-virality",
+    "system": "ootto",
+    "area": "Organic",
+    "job": "Review short-form watchability",
+    "terms": [
+      "virality",
+      "watchability"
+    ],
+    "source": "virality",
+    "target": "vendor/ootto/skills/virality/SKILL.md",
+    "stage": "review",
+    "group": "Draft quality and watchability",
+    "order": 1
+  },
+  {
+    "id": "eddie-ootto-x-thread-strategy",
+    "system": "ootto",
+    "area": "Specialized",
+    "job": "Plan a thread on X",
+    "terms": [
+      "x thread"
+    ],
+    "source": "x-thread-strategy",
+    "target": "vendor/ootto/skills/x-thread-strategy/SKILL.md",
+    "stage": "publishing",
+    "group": "Post copy and packaging",
+    "order": 4
+  }
+]

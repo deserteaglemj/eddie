@@ -1,0 +1,56 @@
+{
+  "research": {
+    "title": "Research",
+    "question": "What are viewers asking for?",
+    "description": "Mine audience questions and study reference videos. Save examples, sources and unanswered questions.",
+    "handoff": "Turn recurring questions into concepts in [Ideation](../02-ideation/). For your own post results, use [Performance and testing](../08-performance/)."
+  },
+  "ideation": {
+    "title": "Ideation",
+    "question": "What is the idea and why would someone watch?",
+    "description": "Choose a premise, a reason to keep watching and a payoff. For blind comparisons or taste tests, let viewers pick a winner before the reveal.",
+    "handoff": "For a single game opening start with Ootto. For five alternatives try [Creative Claw ad copy](../03-planning/). See [your votes](../../docs/audit.md)."
+  },
+  "planning": {
+    "title": "Scripting and planning",
+    "question": "What do I say, shoot and prepare?",
+    "description": "Write the host lines, plan shots and agree on the order of the reveal. Leave genuine reactions unscripted.",
+    "handoff": "Take an approved shot list into [Production](../04-production/). If the footage exists, go straight to [Editing](../05-editing/)."
+  },
+  "production": {
+    "title": "Production",
+    "question": "What assets do I need to create?",
+    "description": "Create the missing footage, stills or audio. Check rights, cost and the approved brief before using a generation service.",
+    "handoff": "To cut a recording, use [Editing](../05-editing/). For a cover concept, use [Scripting and planning](../03-planning/)."
+  },
+  "editing": {
+    "title": "Editing",
+    "question": "How do I turn existing footage into a finished cut?",
+    "description": "Start with the source and timeline. Preserve real reactions, lead the next shot with audio and keep on-screen cues high-contrast and readable on mobile. Get the timecoded cut plan approved before export.",
+    "handoff": "Use subtitles for exact speech and on-screen cues for extra context. For written post captions use [Publishing and community](../07-publishing/). Check the render in [Review](../06-review/)."
+  },
+  "review": {
+    "title": "Review",
+    "question": "Is the draft ready to post?",
+    "description": "Watch the actual render at phone size, with sound and muted. Check the first two seconds, caption timing, contrast, safe areas, pacing and reveal. Record fixes with timestamps.",
+    "handoff": "For shop content check product match, disclosures, claims and authentic reactions. Return fixes to [Editing](../05-editing/). Approval to review never authorizes publishing. For posted results use [Performance and testing](../08-performance/)."
+  },
+  "publishing": {
+    "title": "Publishing and community",
+    "question": "How do I package the post and engage viewers?",
+    "description": "Prepare the post copy, distribution plan and replies. Keep these as drafts until posting or outreach is authorized.",
+    "handoff": "For a pinned comment use the [CTA writer](../../vendor/ootto/skills/cta-writer/SKILL.md). Send recurring questions back to [Research](../01-research/)."
+  },
+  "performance": {
+    "title": "Performance and testing",
+    "question": "What worked and what should I test next?",
+    "description": "Separate organic and paid traffic. Match reporting windows and compare retention, clicks and orders separately. Change one variable at a time.",
+    "handoff": "Use actual opening text for hook analysis. See the [CSV safeguards](../../docs/audit.md). Feed observations into [Ideation](../02-ideation/) and keep creative preferences separate from sales outcomes."
+  },
+  "operations": {
+    "title": "Operations",
+    "question": "How do I set up and maintain the system?",
+    "description": "Manage tools, production budgets, brand assets and automation separately from active creative work. Check access before running connected tools.",
+    "handoff": "See [dependencies](../../dependencies.json) for external requirements and [the audit](../../docs/audit.md) for verified limits."
+  }
+}
