@@ -106,8 +106,9 @@ fn split_task(task: &str, rows: &[CatalogRow]) -> Vec<String> {
         Regex::new(r"(?i)\b(?:captions? and (?:hashtags|tags)|(?:hashtags|tags) and captions?)\b")
             .unwrap()
     });
-    static BREAK: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r"(?i)[,;+]|\s+(?:and then|after that|then|also)\s+").unwrap());
+    static BREAK: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)[,;+]\s*(?:(?:and(?:\s+then)?|after\s+that|then|also)\s+)?|\s+(?:and\s+then|after\s+that|then|also)\s+").unwrap()
+    });
     let mut parts = vec![];
     for chunk in BREAK.split(task) {
         let chunk = chunk
@@ -186,6 +187,7 @@ pub fn plan(
     };
 
     for part in split_task(task, rows) {
+        let part = part.trim_matches(['.', '!', '?', '"', '\'', '`']);
         if let Some(row) = rows
             .iter()
             .find(|r| part == r.id || part == r.source || part.eq_ignore_ascii_case(&r.target))
@@ -198,13 +200,13 @@ pub fn plan(
         if part.starts_with("eddie-") || part.starts_with("skills/") {
             continue;
         }
-        if let Some(row) = rows.iter().find(|r| r.job.eq_ignore_ascii_case(&part)) {
+        if let Some(row) = rows.iter().find(|r| r.job.eq_ignore_ascii_case(part)) {
             if allowed.contains(&row) {
                 add(row, "catalog job".into(), vec![], String::new());
             }
             continue;
         }
-        let query = normalize(&part);
+        let query = normalize(part);
         if let Some(choice) = decide(&query, votes, |name| {
             allowed.iter().any(|r| r.source == name)
         }) {
