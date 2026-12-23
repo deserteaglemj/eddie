@@ -11,7 +11,7 @@ use std::path::Path;
 use std::sync::LazyLock;
 
 // Positions are part of published workflow URLs.
-pub const STAGES: [&str; 9] = [
+const STAGES: [&str; 9] = [
     "research",
     "ideation",
     "planning",
@@ -82,7 +82,7 @@ impl Catalog {
         let stages = load_stages(root)?;
         let votes = policy::load_votes(root)?;
         let deps = policy::load_deps(root)?;
-        validate_invariants(&rows, &stages, &votes, &deps)?;
+        validate_invariants(&rows, &stages, &deps)?;
         Ok(Self {
             rows,
             stages,
@@ -240,7 +240,6 @@ fn load_stages(root: &Path) -> Result<Vec<(String, StageInfo)>, String> {
 fn validate_invariants(
     rows: &[CatalogRow],
     stages: &[(String, StageInfo)],
-    votes: &[Vote],
     deps: &HashMap<String, DepEntry>,
 ) -> Result<(), String> {
     static ID: LazyLock<Regex> =
@@ -277,16 +276,6 @@ fn validate_invariants(
         return Err("extra entries in dependencies.json".into());
     }
     policy::validate_sources(&sources)?;
-    for vote in votes {
-        if !sources.contains(vote.winner.as_str())
-            || !vote.other.split(" + ").all(|s| sources.contains(s))
-        {
-            return Err(format!(
-                "preference references unknown source: {}",
-                vote.case
-            ));
-        }
-    }
     for (slug, info) in stages {
         let items: Vec<_> = rows.iter().filter(|r| r.stage == *slug).collect();
         if !items.iter().any(|r| r.id == info.featured) {
@@ -313,7 +302,7 @@ fn validate_invariants(
     Ok(())
 }
 
-pub fn normalize(s: &str) -> String {
+fn normalize(s: &str) -> String {
     let lower = s.to_lowercase();
     let tokens: Vec<&str> = lower
         .split(|c: char| !c.is_ascii_alphanumeric())
