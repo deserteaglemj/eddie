@@ -1,8 +1,12 @@
 use regex::Regex;
 use serde::Serialize;
 use std::collections::BTreeSet;
+use std::fs::File;
 use std::io::Read;
+use std::path::Path;
 use std::sync::LazyLock;
+
+const MAX_CSV_BYTES: u64 = 32 * 1024 * 1024;
 
 const PATTERNS: &[(&str, &str)] = &[
     (
@@ -123,7 +127,7 @@ fn to_num(raw: &str) -> Option<f64> {
     value.is_finite().then_some(value)
 }
 
-pub fn pattern_of(hook: &str) -> &'static str {
+fn pattern_of(hook: &str) -> &'static str {
     let lower = hook.to_lowercase();
     static CLASSIFIERS: LazyLock<Vec<(&str, Regex)>> = LazyLock::new(|| {
         PATTERNS
@@ -139,7 +143,7 @@ pub fn pattern_of(hook: &str) -> &'static str {
     "plain-statement"
 }
 
-pub fn power_words(hook: &str) -> Vec<String> {
+fn power_words(hook: &str) -> Vec<String> {
     static WORDS: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[a-z']+").unwrap());
     let lower = hook.to_lowercase();
     let mut set = BTreeSet::new();
@@ -149,6 +153,21 @@ pub fn power_words(hook: &str) -> Vec<String> {
         }
     }
     set.into_iter().collect()
+}
+
+pub fn analyze_path(path: &Path, text_col: &str, metric_col: &str) -> Result<Vec<HookRow>, String> {
+    // Opening a named pipe can block before file.metadata() gets a chance to reject it.
+    if !path.is_file() {
+        return Err("Expected an existing regular CSV file".to_string());
+    }
+    let file = File::open(path).map_err(|e| format!("failed to open {}: {e}", path.display()))?;
+    if !file
+        .metadata()
+        .is_ok_and(|m| m.is_file() && m.len() <= MAX_CSV_BYTES)
+    {
+        return Err("Expected a regular CSV up to 32 MiB".to_string());
+    }
+    analyze(file, text_col, metric_col)
 }
 
 pub fn analyze<R: Read>(
@@ -184,15 +203,17 @@ pub fn analyze<R: Read>(
         return Err("Choose distinct, unique text and metric columns".to_string());
     }
 
-    let id_re = Regex::new(r"(?i)\b(?:id|url|link)\b").unwrap();
-    if id_re.is_match(&text_col.replace('_', " ")) {
+    static ID_RE: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)\b(?:id|url|link)\b").unwrap());
+    if ID_RE.is_match(&text_col.replace('_', " ")) {
         return Err("Expected an opening line, not an identifier".to_string());
     }
 
     let text_idx = text_matches[0];
     let metric_idx = metric_matches[0];
-    let bad_hook_re =
-        Regex::new(r"(?i)https?://|www\.|^[a-z0-9_-]*[0-9]{10,}[a-z0-9_-]*$").unwrap();
+    static BAD_HOOK_RE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?i)https?://|www\.|^[a-z0-9_-]*[0-9]{10,}[a-z0-9_-]*$").unwrap()
+    });
 
     let mut out = Vec::new();
     for (idx, record) in rdr.records().enumerate() {
@@ -201,7 +222,7 @@ pub fn analyze<R: Read>(
         let hook = rec.get(text_idx).unwrap_or("").trim();
         let score = rec.get(metric_idx).unwrap_or("").trim();
 
-        if !hook.chars().any(char::is_alphabetic) || bad_hook_re.is_match(hook) {
+        if !hook.chars().any(char::is_alphabetic) || BAD_HOOK_RE.is_match(hook) {
             return Err(format!("Check opening text at row {row_num}"));
         }
         let value = to_num(score)
@@ -281,5 +302,25 @@ mod tests {
         }
         assert!(analyze("Post ID,Views\nexample,1".as_bytes(), "Post ID", "Views").is_err());
         assert!(to_num(&"9".repeat(400)).is_none());
+    }
+
+    #[test]
+    fn hook_classifier_matches_expected_patterns() {
+        assert_eq!(pattern_of("You're using Claude wrong"), "contrarian");
+        assert_eq!(pattern_of("5 skills nobody is using"), "listicle");
+        assert_eq!(
+            power_words("5 skills nobody is using"),
+            vec!["nobody".to_string()]
+        );
+    }
+
+    #[test]
+    fn analyze_path_rejects_missing_file() {
+        let missing =
+            std::env::temp_dir().join(format!("eddie-missing-{}.csv", std::process::id()));
+        assert_eq!(
+            analyze_path(&missing, "Line", "Views").unwrap_err(),
+            "Expected an existing regular CSV file"
+        );
     }
 }

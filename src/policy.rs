@@ -184,12 +184,16 @@ static RULES: LazyLock<Vec<Rule>> = LazyLock::new(|| {
 });
 
 /// Unscored deliverable aliases.
-pub fn aliases(source: &str) -> &'static [&'static str] {
-    match source {
-        "creativeclaw-ad-copy" => &["draft an ad", "write an ad"],
-        "viral-hook-writer" => &["hook", "opening hook", "opening title", "video hook"],
-        "creativeclaw-build-film" => &["into a film"],
-        "creativeclaw-edit-media" => &[
+const ALIASES: &[(&str, &[&str])] = &[
+    ("creativeclaw-ad-copy", &["draft an ad", "write an ad"]),
+    (
+        "viral-hook-writer",
+        &["hook", "opening hook", "opening title", "video hook"],
+    ),
+    ("creativeclaw-build-film", &["into a film"]),
+    (
+        "creativeclaw-edit-media",
+        &[
             "video editing",
             "edit this video",
             "edit my video",
@@ -198,22 +202,50 @@ pub fn aliases(source: &str) -> &'static [&'static str] {
             "edit the footage",
             "trim footage",
         ],
-        "comment-mining" => &[
+    ),
+    (
+        "comment-mining",
+        &[
             "mining comments",
             "analyze comments",
             "mine my comments",
             "content ideas from comments",
         ],
-        "analytics-readout" => &[
+    ),
+    (
+        "analytics-readout",
+        &[
             "organic performance analysis",
             "reel performance",
             "retention analysis",
         ],
-        "creativeclaw-content-review" => &["review my draft"],
-        "creativeclaw-meta-ads-analyst" => &["meta ad results", "analyze meta performance"],
-        "ugc-creator-brief" => &["brief a creator"],
-        _ => &[],
+    ),
+    ("creativeclaw-content-review", &["review my draft"]),
+    (
+        "creativeclaw-meta-ads-analyst",
+        &["meta ad results", "analyze meta performance"],
+    ),
+    ("ugc-creator-brief", &["brief a creator"]),
+];
+
+pub fn aliases(source: &str) -> &'static [&'static str] {
+    ALIASES
+        .iter()
+        .find(|(key, _)| *key == source)
+        .map_or(&[], |(_, values)| *values)
+}
+
+pub fn validate_sources(known: &HashSet<&str>) -> Result<(), String> {
+    for source in RULES
+        .iter()
+        .flat_map(|r| r.sources.iter().copied())
+        .chain(ALIASES.iter().map(|(source, _)| *source))
+    {
+        if !known.contains(source) {
+            return Err(format!("unknown policy source: {source}"));
+        }
     }
+    Ok(())
 }
 
 pub fn load_votes(root: &Path) -> Result<Vec<Vote>, String> {

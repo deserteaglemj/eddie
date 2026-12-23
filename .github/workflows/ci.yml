@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - run: cargo fmt --check
+      - run: git diff --check "$(git hash-object -t tree /dev/null)"
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
       - run: cargo run -q -- check

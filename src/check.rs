@@ -1,11 +1,25 @@
-use crate::directory::{load_stages, pages};
-use crate::policy::{load_deps, load_votes};
-use crate::route::{browse, load_catalog, plan, run_evals};
+use crate::directory::pages;
+use crate::route::Catalog;
 use regex::Regex;
+use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Case {
+    query: String,
+    expected: Vec<String>,
+    evidence: Option<Vec<String>>,
+    reason: Option<String>,
+    system: Option<String>,
+    area: Option<String>,
+    #[serde(default)]
+    #[allow(dead_code)]
+    local: bool,
+}
 
 fn files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
     for entry in fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))? {
@@ -145,47 +159,77 @@ fn links(root: &Path, paths: &[PathBuf], ids: &HashSet<&str>) -> Result<(), Stri
     Ok(())
 }
 
+fn run_evals(root: &Path, catalog: &Catalog) -> Result<String, String> {
+    let text = read(&root.join("evals/routing.json"))
+        .map_err(|e| format!("cannot read routing fixtures: {e}"))?;
+    let cases: Vec<Case> =
+        serde_json::from_str(&text).map_err(|e| format!("invalid routing fixture: {e}"))?;
+    let mut covered = HashSet::new();
+    for case in &cases {
+        let results = catalog.plan(
+            &case.query,
+            case.system.as_deref(),
+            case.area.as_deref(),
+            false,
+        )?;
+        let actual: Vec<_> = results.iter().map(|r| r.row.source.as_str()).collect();
+        if actual != case.expected
+            || results.iter().any(|r| r.selected != r.row.target)
+            || case
+                .reason
+                .as_ref()
+                .is_some_and(|reason| results.first().is_none_or(|r| &r.reason != reason))
+        {
+            return Err(format!(
+                "route {:?}: expected {:?} ({:?}), got {actual:?}",
+                case.query, case.expected, case.reason
+            ));
+        }
+        if let Some(ids) = &case.evidence {
+            let returned: Vec<_> = results
+                .iter()
+                .flat_map(|r| r.evidence.iter().cloned())
+                .collect();
+            if returned != *ids {
+                return Err(format!(
+                    "evidence for {:?}: expected {ids:?}, got {returned:?}",
+                    case.query
+                ));
+            }
+            covered.extend(returned);
+        }
+    }
+    if cases.is_empty() || catalog.votes().iter().any(|v| !covered.contains(&v.case)) {
+        return Err("empty routing suite or untested preference".into());
+    }
+    Ok(format!(
+        "PASS: {} routing cases and {} preference votes",
+        cases.len(),
+        catalog.votes().len()
+    ))
+}
+
 pub fn run_all(root: &Path) -> Result<Vec<String>, String> {
     let root = &root.canonicalize().map_err(|e| e.to_string())?;
-    let rows = load_catalog(root)?;
-    let votes = load_votes(root)?;
-    let deps = load_deps(root)?;
+    let catalog = Catalog::load(root)?;
     let mut paths = Vec::new();
     files(root, &mut paths)?;
     notices(root, &paths)?;
     let mut ids = HashSet::from(["eddie-router"]);
-    let mut sources = HashSet::new();
     let router = "skills/eddie-router/SKILL.md";
     guide(&root.join(router), "eddie-router")?;
     let mut targets = HashSet::from([root.join(router)]);
-    for r in &rows {
-        if !ids.insert(&r.id)
-            || !sources.insert(&r.source)
-            || !matches!(r.system.as_str(), "ootto" | "creative-claw" | "eddie")
-            || r.job.trim().is_empty()
-            || r.terms.is_empty()
-            || r.terms.iter().any(|t| t.trim().is_empty())
-            || !deps
-                .get(&r.source)
-                .is_some_and(|d| !d.needs.trim().is_empty())
-        {
-            return Err(format!(
-                "invalid or duplicate route or missing requirements: {}",
-                r.id
-            ));
-        }
+    for r in catalog.rows() {
+        ids.insert(&r.id);
         let path = root.join(&r.target);
         guide(&path, &r.id)?;
         targets.insert(path);
         for key in [&r.id, &r.source, &r.target] {
-            let result = plan(key, &rows, &votes, &deps, None, None, true);
+            let result = catalog.plan(key, None, None, false)?;
             if result.len() != 1 || result[0].selected != r.target || result[0].row != *r {
                 return Err(format!("incorrect local route for {key}"));
             }
         }
-    }
-    if sources.len() != deps.len() {
-        return Err("extra entries in dependencies.json".into());
     }
     for p in &paths {
         if p.file_name().is_some_and(|n| n == "SKILL.md") && !targets.contains(p) {
@@ -194,18 +238,19 @@ pub fn run_all(root: &Path) -> Result<Vec<String>, String> {
     }
     links(root, &paths, &ids)?;
     let mut listed = HashSet::new();
-    for (stage, _) in load_stages(root)? {
+    for (stage, _) in catalog.stages() {
         listed.extend(
-            browse(&stage, &rows, None, None, true)
+            catalog
+                .browse(stage, None, None, false)?
                 .into_iter()
-                .map(|r| r.id),
+                .map(|r| r.row.id),
         );
     }
-    if listed.len() != rows.len() {
+    if listed.len() != catalog.rows().len() {
         return Err("missing local browse entries".into());
     }
-    let eval = run_evals(root, &rows, &votes, &deps)?;
-    for (page, expected) in pages(root, &rows)? {
+    let eval = run_evals(root, &catalog)?;
+    for (page, expected) in pages(root, &catalog)? {
         if read(&page)? != expected {
             return Err(format!(
                 "stale {}: run cargo run -q -- directory",
@@ -216,7 +261,7 @@ pub fn run_all(root: &Path) -> Result<Vec<String>, String> {
     Ok(vec![
         format!(
             "PASS: {} native routes, router, requirements and exact local lookups",
-            rows.len()
+            catalog.rows().len()
         ),
         eval,
         "PASS: local links, skill headers and license checksums".into(),
