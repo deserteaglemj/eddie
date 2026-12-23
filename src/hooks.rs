@@ -110,12 +110,16 @@ fn to_num(raw: &str) -> Option<f64> {
     if !SCORE.is_match(raw) {
         return None;
     }
-    let (s, mult) = match raw.as_bytes().last() {
-        Some(b'm' | b'M') => (&raw[..raw.len() - 1], 1_000_000.0),
-        Some(b'k' | b'K') => (&raw[..raw.len() - 1], 1_000.0),
-        _ => (raw, 1.0),
-    };
-    let value = s.replace(',', "").parse::<f64>().ok()? * mult;
+    // Parse once so abbreviated and full counts tie even for values like 1.001K.
+    let mut number = raw.replace(',', "");
+    if number.ends_with(['k', 'K', 'm', 'M']) {
+        let exponent = match number.pop()? {
+            'k' | 'K' => "e3",
+            _ => "e6",
+        };
+        number.push_str(exponent);
+    }
+    let value = number.parse::<f64>().ok()?;
     value.is_finite().then_some(value)
 }
 
@@ -239,6 +243,15 @@ mod tests {
         assert_eq!(rows[0].value, 3100000.0);
         assert_eq!(rows[1].value, 1200.0);
         assert_eq!(to_num("64.8k"), Some(64800.0));
+        assert_eq!(to_num("1.000001m"), Some(1000001.0));
+        let tied = analyze(
+            b"Line,Views\nFirst,1.001K\nSecond,1001".as_slice(),
+            "Line",
+            "Views",
+        )
+        .unwrap();
+        assert_eq!(tied[0].hook, "First");
+        assert_eq!(tied[0].value, tied[1].value);
     }
 
     #[test]
